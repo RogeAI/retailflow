@@ -1,0 +1,14 @@
+{
+  "SQLFencesUnchanged": true,
+  "agentPromptsSchemasUnchanged": true,
+  "completeRevisions": 9,
+  "existingIdsPreserved": true,
+  "currentCounts": {
+    "workflows": 17,
+    "nodes": 263,
+    "Code": 103,
+    "evidence": 981,
+    "functional": 850,
+    "openIssues": 3
+  }
+}

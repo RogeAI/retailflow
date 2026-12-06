@@ -1,0 +1,727 @@
+{
+  "scope": "Exact pure adapter source executed in local JavaScript isolate; saved planner drives order fixture. Digest dependency injected fixture only, not actual crypto. No HTTP/n8n/provider/SQL execution.",
+  "config": {
+    "baseId": "appaaaaaaaaaaaaaa",
+    "tableIds": {
+      "Customers": "tbl00000000000001",
+      "Products": "tbl00000000000002",
+      "Orders": "tbl00000000000003",
+      "OrderItems": "tbl00000000000004",
+      "InventoryMovements": "tbl00000000000005",
+      "FinancialDocuments": "tbl00000000000006",
+      "Payments": "tbl00000000000007",
+      "Tasks": "tbl00000000000008"
+    }
+  },
+  "pages": {
+    "Customers": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000001",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000001",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "CustomerID": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+                "Name": "Synthetic Customer",
+                "Email": "customer@example.invalid"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Products": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000002",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000011",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "ProductID": "PRD-001",
+                "Name": "Monitor",
+                "Category": "Accessories",
+                "Model": "Synthetic",
+                "Description": "Educational catalogue",
+                "UnitCost": 350,
+                "SellingPrice": 599,
+                "ReorderLevel": 10,
+                "Status": "Active"
+              }
+            },
+            {
+              "id": "rec00000000000012",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "ProductID": "PRD-002",
+                "Name": "Keyboard",
+                "Category": "Accessories",
+                "Model": "Synthetic",
+                "Description": "Educational catalogue",
+                "UnitCost": 45,
+                "SellingPrice": 89,
+                "ReorderLevel": 10,
+                "Status": "Active"
+              }
+            },
+            {
+              "id": "rec00000000000013",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "ProductID": "PRD-003",
+                "Name": "Mouse",
+                "Category": "Accessories",
+                "Model": "Synthetic",
+                "Description": "Educational catalogue",
+                "UnitCost": 35,
+                "SellingPrice": 69,
+                "ReorderLevel": 10,
+                "Status": "Active"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Orders": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000003",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ],
+    "OrderItems": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000004",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ],
+    "InventoryMovements": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000005",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000021",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "MovementID": "INIT-PRD-001",
+                "ProductID": [
+                  "rec00000000000011"
+                ],
+                "MovementType": "Initial",
+                "QuantityChange": 100,
+                "Date": "2026-11-29T12:30:00.000Z"
+              }
+            },
+            {
+              "id": "rec00000000000022",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "MovementID": "INIT-PRD-002",
+                "ProductID": [
+                  "rec00000000000012"
+                ],
+                "MovementType": "Initial",
+                "QuantityChange": 100,
+                "Date": "2026-11-29T12:30:00.000Z"
+              }
+            },
+            {
+              "id": "rec00000000000023",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "MovementID": "INIT-PRD-003",
+                "ProductID": [
+                  "rec00000000000013"
+                ],
+                "MovementType": "Initial",
+                "QuantityChange": 100,
+                "Date": "2026-11-29T12:30:00.000Z"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "FinancialDocuments": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000006",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ],
+    "Payments": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000007",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ],
+    "Tasks": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000008",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ]
+  },
+  "expectedSnapshot": {
+    "complete": true,
+    "customers": [
+      {
+        "id": "CUST-22345678-1234-4abc-8abc-1234567890ab"
+      }
+    ],
+    "products": [
+      {
+        "id": "PRD-001",
+        "status": "Active",
+        "priceAg": 59900,
+        "costAg": 35000,
+        "threshold": 10,
+        "episode": null
+      },
+      {
+        "id": "PRD-002",
+        "status": "Active",
+        "priceAg": 8900,
+        "costAg": 4500,
+        "threshold": 10,
+        "episode": null
+      },
+      {
+        "id": "PRD-003",
+        "status": "Active",
+        "priceAg": 6900,
+        "costAg": 3500,
+        "threshold": 10,
+        "episode": null
+      }
+    ],
+    "orders": [],
+    "items": [],
+    "payments": [],
+    "movements": [
+      {
+        "id": "INIT-PRD-001",
+        "productId": "PRD-001",
+        "delta": 100,
+        "type": "Initial",
+        "itemId": null
+      },
+      {
+        "id": "INIT-PRD-002",
+        "productId": "PRD-002",
+        "delta": 100,
+        "type": "Initial",
+        "itemId": null
+      },
+      {
+        "id": "INIT-PRD-003",
+        "productId": "PRD-003",
+        "delta": 100,
+        "type": "Initial",
+        "itemId": null
+      }
+    ],
+    "documents": [],
+    "tasks": []
+  },
+  "plannedEffect": {
+    "step": "ORDER_HEADER",
+    "table": "Orders",
+    "mode": "create",
+    "ref": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+    "fields": {
+      "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "OrderDate": "2026-11-29T12:30:00.000Z",
+      "Status": "Preparing",
+      "Subtotal": 77700,
+      "VATRate": 18,
+      "VATAmount": 13986,
+      "Total": 91686
+    },
+    "links": {
+      "CustomerID": "CUST-22345678-1234-4abc-8abc-1234567890ab"
+    },
+    "before": {}
+  },
+  "frozenEntry": {
+    "step": "ORDER_HEADER",
+    "ref": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+    "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "expectedRequest": {
+    "method": "POST",
+    "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000003",
+    "body": {
+      "fields": {
+        "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+        "OrderDate": "2026-11-29T12:30:00.000Z",
+        "Status": "Preparing",
+        "Subtotal": 777,
+        "VATRate": 18,
+        "VATAmount": 139.86,
+        "Total": 916.86,
+        "CustomerID": [
+          "rec00000000000001"
+        ]
+      },
+      "typecast": false
+    },
+    "table": "Orders",
+    "ref": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+    "step": "ORDER_HEADER",
+    "recordId": null
+  },
+  "afterPages": {
+    "Customers": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000001",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000001",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "CustomerID": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+                "Name": "Synthetic Customer",
+                "Email": "customer@example.invalid"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Products": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000002",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000011",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "ProductID": "PRD-001",
+                "Name": "Monitor",
+                "Category": "Accessories",
+                "Model": "Synthetic",
+                "Description": "Educational catalogue",
+                "UnitCost": 350,
+                "SellingPrice": 599,
+                "ReorderLevel": 10,
+                "Status": "Active"
+              }
+            },
+            {
+              "id": "rec00000000000012",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "ProductID": "PRD-002",
+                "Name": "Keyboard",
+                "Category": "Accessories",
+                "Model": "Synthetic",
+                "Description": "Educational catalogue",
+                "UnitCost": 45,
+                "SellingPrice": 89,
+                "ReorderLevel": 10,
+                "Status": "Active"
+              }
+            },
+            {
+              "id": "rec00000000000013",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "ProductID": "PRD-003",
+                "Name": "Mouse",
+                "Category": "Accessories",
+                "Model": "Synthetic",
+                "Description": "Educational catalogue",
+                "UnitCost": 35,
+                "SellingPrice": 69,
+                "ReorderLevel": 10,
+                "Status": "Active"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Orders": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000003",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000030",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+                "OrderDate": "2026-11-29T12:30:00.000Z",
+                "Status": "Preparing",
+                "Subtotal": 777,
+                "VATRate": 18,
+                "VATAmount": 139.86,
+                "Total": 916.86,
+                "CustomerID": [
+                  "rec00000000000001"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "OrderItems": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000004",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ],
+    "InventoryMovements": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000005",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000021",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "MovementID": "INIT-PRD-001",
+                "ProductID": [
+                  "rec00000000000011"
+                ],
+                "MovementType": "Initial",
+                "QuantityChange": 100,
+                "Date": "2026-11-29T12:30:00.000Z"
+              }
+            },
+            {
+              "id": "rec00000000000022",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "MovementID": "INIT-PRD-002",
+                "ProductID": [
+                  "rec00000000000012"
+                ],
+                "MovementType": "Initial",
+                "QuantityChange": 100,
+                "Date": "2026-11-29T12:30:00.000Z"
+              }
+            },
+            {
+              "id": "rec00000000000023",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "MovementID": "INIT-PRD-003",
+                "ProductID": [
+                  "rec00000000000013"
+                ],
+                "MovementType": "Initial",
+                "QuantityChange": 100,
+                "Date": "2026-11-29T12:30:00.000Z"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "FinancialDocuments": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000006",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ],
+    "Payments": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000007",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ],
+    "Tasks": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000008",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ]
+  },
+  "writeResponse": {
+    "statusCode": 200,
+    "body": {
+      "id": "rec00000000000030",
+      "createdTime": "2026-11-29T12:30:00.000Z",
+      "fields": {
+        "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+        "OrderDate": "2026-11-29T12:30:00.000Z",
+        "Status": "Preparing",
+        "Subtotal": 777,
+        "VATRate": 18,
+        "VATAmount": 139.86,
+        "Total": 916.86,
+        "CustomerID": [
+          "rec00000000000001"
+        ]
+      }
+    }
+  },
+  "readback": {
+    "request": {
+      "method": "GET",
+      "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000003/rec00000000000030",
+      "query": {
+        "returnFieldsByFieldId": false
+      }
+    },
+    "statusCode": 200,
+    "body": {
+      "id": "rec00000000000030",
+      "createdTime": "2026-11-29T12:30:00.000Z",
+      "fields": {
+        "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+        "OrderDate": "2026-11-29T12:30:00.000Z",
+        "Status": "Preparing",
+        "Subtotal": 777,
+        "VATRate": 18,
+        "VATAmount": 139.86,
+        "Total": 916.86,
+        "CustomerID": [
+          "rec00000000000001"
+        ]
+      }
+    }
+  },
+  "expectedConfirmation": {
+    "step": "ORDER_HEADER",
+    "ref": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+    "recordId": "rec00000000000030",
+    "evidence": "rec00000000000030"
+  },
+  "checks": [
+    {
+      "id": "AT-ADAPTER-01",
+      "description": "Complete normalized snapshot drives saved planner",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-02",
+      "description": "Offset chain accepted; missing/repeated offset rejected",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-03",
+      "description": "Unexpected filtered request or failed/partial page rejected",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-04",
+      "description": "Duplicate provider or business key rejected",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-05",
+      "description": "Dangling and multiple linked IDs rejected",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-06",
+      "description": "Exact currency conversion, zero and invalid precision",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-07",
+      "description": "Create uses fixed URL, linked record array, ILS and typecast false",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-08",
+      "description": "Changed effect digest and unknown step/table rejected",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-09",
+      "description": "Create collision blocked",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-10",
+      "description": "Patch checks target and before-state",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-11",
+      "description": "Response and fresh correlated GET/list confirm",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-12",
+      "description": "Unknown, partial or stale response cannot confirm",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-13",
+      "description": "Wrong GET identity and absent list record blocked",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-14",
+      "description": "Low-stock reset writes null only for expected marker",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-15",
+      "description": "Missing required amount and malformed record ID rejected",
+      "pass": true
+    },
+    {
+      "id": "AT-ADAPTER-16",
+      "description": "Missing table and malformed base config fail closed",
+      "pass": true
+    }
+  ]
+}

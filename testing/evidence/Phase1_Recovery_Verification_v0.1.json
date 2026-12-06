@@ -1,0 +1,804 @@
+{
+  "version": "0.1",
+  "date": "2026-12-04",
+  "authorization": "Accepted manual Phase1 recovery/client fixes prepared preparation GO",
+  "scope": "Offline original retention and manual tooling; no live target, engine, SQL, provider, deployment or GitHub",
+  "checks": [
+    {
+      "id": "RC-N01",
+      "name": "Actual native CS-04 task then owner alert retain two originals and finish once",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N02",
+      "name": "Actual native WF-CS-01 retains its exact prepared response before send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N03",
+      "name": "Actual native WF-MGR-01 retains its exact prepared response before send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N04",
+      "name": "Actual native WF-MGR-03 retains its exact prepared response before send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N05",
+      "name": "Actual native order creation: private original, bound CORE plan and all business effects confirmed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N06",
+      "name": "Actual native full payment: original retained and every write digest matches frozen root",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N07",
+      "name": "Actual native unpaid cancellation: manual protocol does not alter financial/stock invariants",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N08",
+      "name": "Ambiguous original-store response holds the operation before any business intent",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N09",
+      "name": "Actual native lead registration seals original normalized fields before creation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N10",
+      "name": "Actual native unsubscribe retains consent/history and uses bound journal step",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N11",
+      "name": "Actual native interested-lead conversion retains both original effects and stable links",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N12",
+      "name": "Actual native sales outreach keeps one retained original and only send/state business steps",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N13",
+      "name": "Consent change after harmless retention rejects safely without a send or STORE_ORIGINAL business confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N17",
+      "name": "Actual native one permitted follow-up retains exact original/thread and binds both v2 business steps",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N14",
+      "name": "Actual native direct authenticated synthetic opt-out retains original and applies one guarded transition",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N15",
+      "name": "Actual native document storage retains exact HTML/original document and writes canonical owner URL",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-N16",
+      "name": "Actual native approved document send retains exact MIME and verifies one send before Sent metadata",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G01",
+      "name": "Exact retained bytes reconstruct immutable ordered plan without self-hash fields",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G02",
+      "name": "Changed bytes,request,scope,time,release,provider identity and effect all fail closed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G03",
+      "name": "Missing,reordered,extra or wrong ordered journal effects never authorize recovery",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G04",
+      "name": "Secret fields and oversized original fail before serialization/storage",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G05",
+      "name": "Configured private folder and release are mandatory,never taken from a request",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G06",
+      "name": "Complete paginated ACL detects extra domain/group access and token cycles",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G07",
+      "name": "File owner,parent,type,size,shared drive and exact content independently checked",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G08",
+      "name": "Actual native public ACL failure stops before task/send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G09",
+      "name": "Actual native byte readback tamper prevents first business intent",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-G10",
+      "name": "Unknown freeze response holds without effects or speculative unlock",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-GW01",
+      "name": "Actual gateway freshness/identity and typed manager/inventory responses match the Python boundary",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-GW02",
+      "name": "Actual gateway retains all five private owner projections and fails malformed data closed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-GW03",
+      "name": "Actual gateway validates dashboard ties and zero-revenue ratios against exact ordered product projections",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-M01",
+      "name": "Manual review tool verifies original binding without authorizing provider effects or ownership transfer",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-M02",
+      "name": "Manual evidence locator is bounded exact-byte hash without self-reference",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-M03",
+      "name": "Manual original lookup is fixed-folder,exact operation name and complete-pagination ready",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-M04",
+      "name": "Manual step advice never turns unknown/absent outcomes into retries or authority",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY01",
+      "name": "all twelve expected write references",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY02",
+      "name": "both rejection codes and wrong pairings",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY03",
+      "name": "exact response identity keys and null failure",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY04",
+      "name": "manager schema text and utf16 limits",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY05",
+      "name": "all three summary freshness edges",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY06",
+      "name": "inventory exact three products and stock invariants",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY07",
+      "name": "dashboard ratios exact ties order tasks and fields",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY08",
+      "name": "all eight success contracts fail closed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY09",
+      "name": "receipt before dispatch and owner review required",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY10",
+      "name": "unknown and conflict preserve original and block new uuid",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY11",
+      "name": "busy is only explicit same request retry",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY12",
+      "name": "restore receipt never restores payload or resends",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY13",
+      "name": "receipt strict schema duplicate keys and future time",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY14",
+      "name": "manual ack is only local and requires identity evidence locator",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY15",
+      "name": "transport one attempt tls timeouts redirect and receipt gate",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY16",
+      "name": "transport timeout keeps uncertainty no retry",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY17",
+      "name": "wrong success does not clear pending",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-PY18",
+      "name": "terminal matched success or rejection clears only current pending",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-A03",
+      "name": "Selected n8n 2.49.8 HTTP text body field, Code globals and canonical registry source",
+      "urls": [
+        "https://raw.githubusercontent.com/n8n-io/n8n/n8n%402.49.8/packages/nodes-base/nodes/HttpRequest/V3/Description.ts",
+        "https://raw.githubusercontent.com/n8n-io/n8n/n8n%402.49.8/packages/%40n8n/task-runner/src/js-task-runner/js-task-runner.ts",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/"
+      ],
+      "level": "Authoritative source",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-A04",
+      "name": "Drive original-ID, owner/parent/size/permission pagination and PostgreSQL role separation",
+      "urls": [
+        "https://developers.google.com/workspace/drive/api/guides/create-file",
+        "https://developers.google.com/workspace/drive/api/reference/rest/v3/files",
+        "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/list",
+        "https://developers.google.com/workspace/drive/api/reference/rest/v3/permissions/list",
+        "https://www.postgresql.org/docs/18/sql-grant.html"
+      ],
+      "level": "Authoritative source",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-A05",
+      "name": "Streamlit receipt widgets/session limitations, published pinned packages and Requests timeout meaning",
+      "urls": [
+        "https://docs.streamlit.io/develop/api-reference/widgets/st.download_button",
+        "https://docs.streamlit.io/develop/api-reference/widgets/st.file_uploader",
+        "https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state",
+        "https://pypi.org/project/streamlit/1.67.0/",
+        "https://pypi.org/project/requests/2.34.2/",
+        "https://requests.readthedocs.io/en/latest/user/advanced/#timeouts"
+      ],
+      "level": "Authoritative source",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-S03",
+      "name": "All 17 native candidates: canonical type/versions, compilation, graph reachability, default-off/caller settings, no duplicate IDs/names/edges, specialized helpers",
+      "level": "Static / technical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-S04",
+      "name": "Five SQL function bodies/two-table DDL unchanged; recovery grants and bound signatures; no runtime/DDL mutation",
+      "level": "Static / technical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-S05",
+      "name": "Complete application package, pinned configs and unchanged demo/fixtures; Python parses and mocked contract suites pass",
+      "level": "Static / technical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-S06",
+      "name": "Four full design revisions aligned with release inventory, manual phase and preserved model prompt/schema authority",
+      "level": "Static / technical",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-S07",
+      "name": "17 canvases/236 panels/253 PNGs exactly match current source, parameters, node IDs and graph ports; labels/license/PNG integrity",
+      "level": "Static / technical",
+      "result": "Pass"
+    }
+  ],
+  "newUniqueChecks": 60,
+  "newFunctionalPass": 52,
+  "reusedPythonRegression": 39,
+  "pythonTests": 57,
+  "suiteRuns": {
+    "date": "2026-12-04",
+    "runs": [
+      {
+        "suite": "test_native_recovery.cjs",
+        "exit": 0
+      },
+      {
+        "suite": "test_financial_recovery.cjs",
+        "exit": 0
+      },
+      {
+        "suite": "test_lead_recovery.cjs",
+        "exit": 0
+      },
+      {
+        "suite": "test_sales_recovery.cjs",
+        "exit": 0
+      },
+      {
+        "suite": "test_reply_recovery.cjs",
+        "exit": 0
+      },
+      {
+        "suite": "test_delivery_recovery.cjs",
+        "exit": 0
+      },
+      {
+        "suite": "test_recovery_guards.cjs",
+        "exit": 0
+      },
+      {
+        "suite": "test_gateway_manual.cjs",
+        "exit": 0
+      },
+      {
+        "suite": "Python application",
+        "tests": 57,
+        "exit": 0
+      }
+    ],
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "static": {
+    "date": "2026-12-04",
+    "nodes": 236,
+    "codeNodes": 92,
+    "canonicalTypes": 19,
+    "changedNative": 12,
+    "unchangedNative": 5,
+    "changedCodeNodes": 24,
+    "previousEmbeddedJavaScriptCharacters": 653511,
+    "currentEmbeddedJavaScriptCharacters": 887390,
+    "necessaryAddedCharacters": 233879,
+    "noDuplicateNodeIdsNamesOrEdges": true,
+    "reachability": true,
+    "allCodeCompiles": true,
+    "helperSpecializationIdempotent": true,
+    "nativeSourceHashesRetained": true,
+    "sqlFunctionBodiesChanged": false,
+    "sqlEngineExecuted": false,
+    "countsAreOfflineOnly": true,
+    "records": [
+      {
+        "file": "WF-APP-01_v0.9.json",
+        "nodes": 18,
+        "sha256": "bbaf2798af673ece8a03e7858844625ea8ebc7e3e21d586302ad07ae1c1f221c",
+        "contractRelease": null,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CORE-01_v0.1.json",
+        "nodes": 9,
+        "sha256": "eeb4d1a61e04b4567915473582755e0a455420d22e47f0810e5bf6d0379bd0f2",
+        "contractRelease": null,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CS-01_v0.3.json",
+        "nodes": 21,
+        "sha256": "bca29b87d5220c7751cee76c7d91ea13cba8fe2ce09b651199c2f531c52e5e41",
+        "contractRelease": "baa5f7f9362c5d690d1bd41793ab62020c7eb2eca0a7ddd25da56a3113f0d8c6",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CS-02_v0.2.json",
+        "nodes": 10,
+        "sha256": "c3f5064ece5a95c77696f14185a9d92fa9662b7b1d34094a8c0a6e340057feeb",
+        "contractRelease": null,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CS-03_v0.2.json",
+        "nodes": 10,
+        "sha256": "929d44964062c341043813edc914ca5400cbf898fa0cf36a005d62d7a467c99d",
+        "contractRelease": null,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CS-04_v0.3.json",
+        "nodes": 14,
+        "sha256": "a8d7ea81239fee2774dce5340ac320359132fb0bacce6920a4f8db4186689190",
+        "contractRelease": "026931323ac4506fb93d7d6e58e1218cabce4bea4a19bf0b5ecab1e5eceb01e5",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-FIN-01_v0.1.json",
+        "nodes": 2,
+        "sha256": "677b0829f3210f07f6096afd91aa54cfd24d2ad6661ccef18f589ed4642c17e5",
+        "contractRelease": null,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-FIN-02_v0.3.json",
+        "nodes": 13,
+        "sha256": "e6eced08145af6bf1e2b53befc2b90797a0ce2e401443ba22e1cde7863df68b0",
+        "contractRelease": "7ba2414558c9032d4e8e84f8ab4a05966df68e14510880fc9dd562a1b1ae025b",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-FIN-03_v0.3.json",
+        "nodes": 19,
+        "sha256": "429756b7836833b6415dfb933983b1a43b1e6002f1cf8a51c60b4906ffe3732e",
+        "contractRelease": "8b4a5fa1382262a23299371c3967ce9fc48a40161966d8752d18bf6500cccde8",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-MGR-01_v0.4.json",
+        "nodes": 19,
+        "sha256": "5045ddf659b6bd0ca480f2fa1f3af116611cb61e3d58d48db868fe10e6a8b999",
+        "contractRelease": "43c2101e879df6113f8caa5c95f804b8ad98f65d851553f7f36afb5240d6ae7c",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-MGR-02_v0.4.json",
+        "nodes": 10,
+        "sha256": "0650c3a8c50dee96986013a305faa34be13a0450aac703704607cc496402b31a",
+        "contractRelease": null,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-MGR-03_v0.4.json",
+        "nodes": 13,
+        "sha256": "d759914a6c40888f4385f6cc33a87fd280daecd4a6a398f09530b72b7635b2c9",
+        "contractRelease": "7a872fad02358eefb2a4fea95c1451dc884b1a3def3c9e1c1e9745cf056ed71a",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-01_v0.5.json",
+        "nodes": 13,
+        "sha256": "f774aea4ca046f2bea7f98c7edef265cf3cd6b12dff34514bb71badb3a55cfc5",
+        "contractRelease": "9f5e052430649c867321ae95c0740d48ccf6296cce9befa360d9960824f0bcc9",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-02_v0.3.json",
+        "nodes": 19,
+        "sha256": "146ef7f354bf51d935881693a3be8194fec5bd1a0e46e4b0e06bd01e3930d8a3",
+        "contractRelease": "5439dc75f3ccf1a3558076b30e57a38615b9a1ac327ac6aec688ab7ab8503641",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-03_v0.4.json",
+        "nodes": 18,
+        "sha256": "f99ce838eea5ab7b0d395c32a8032bebec54ed489c1014628f2bb6542bcc8489",
+        "contractRelease": "d5d6198659418aff4d3908f70c95275063b56343ca337fe9035cef8f4309f5d1",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-04_v0.4.json",
+        "nodes": 13,
+        "sha256": "7adce3b5c915d1e74cba8ecebea6247d1b9aa8589af652543ddef3b0ce2d4aee",
+        "contractRelease": "15050fa2e890ffb4ac12a8a8a178388ff80d4998f8c9a1446158a6443cd22982",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-05_v0.3.json",
+        "nodes": 15,
+        "sha256": "27b937b5b43aed8b9328839e0bc6d71c6f5c8d17aaf68061c6280585dd26c014",
+        "contractRelease": "f825e4aace221031b8205ff20930e7c47f7edf2ec6df3e02499469a5e508e317",
+        "result": "Pass"
+      }
+    ]
+  },
+  "screen": {
+    "canvases": 17,
+    "panels": 236,
+    "pngs": 253,
+    "exactJSON": true,
+    "exactParameters": true,
+    "graphParity": true,
+    "labelsAndPNGsChecked": true,
+    "status": "Pass;simulated native format only"
+  },
+  "sourceReview": [
+    {
+      "id": "RC-A03",
+      "name": "Selected n8n 2.49.8 HTTP text body field, Code globals and canonical registry source",
+      "urls": [
+        "https://raw.githubusercontent.com/n8n-io/n8n/n8n%402.49.8/packages/nodes-base/nodes/HttpRequest/V3/Description.ts",
+        "https://raw.githubusercontent.com/n8n-io/n8n/n8n%402.49.8/packages/%40n8n/task-runner/src/js-task-runner/js-task-runner.ts",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/"
+      ]
+    },
+    {
+      "id": "RC-A04",
+      "name": "Drive original-ID, owner/parent/size/permission pagination and PostgreSQL role separation",
+      "urls": [
+        "https://developers.google.com/workspace/drive/api/guides/create-file",
+        "https://developers.google.com/workspace/drive/api/reference/rest/v3/files",
+        "https://developers.google.com/workspace/drive/api/reference/rest/v3/files/list",
+        "https://developers.google.com/workspace/drive/api/reference/rest/v3/permissions/list",
+        "https://www.postgresql.org/docs/18/sql-grant.html"
+      ]
+    },
+    {
+      "id": "RC-A05",
+      "name": "Streamlit receipt widgets/session limitations, published pinned packages and Requests timeout meaning",
+      "urls": [
+        "https://docs.streamlit.io/develop/api-reference/widgets/st.download_button",
+        "https://docs.streamlit.io/develop/api-reference/widgets/st.file_uploader",
+        "https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state",
+        "https://pypi.org/project/streamlit/1.67.0/",
+        "https://pypi.org/project/requests/2.34.2/",
+        "https://requests.readthedocs.io/en/latest/user/advanced/#timeouts"
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "HttpRequest_Description.selected.ts": "2f93165bae3613199ce6ff4b1a6ebe8f27957a8ae7ea132dbd8eab36ea3d634e",
+    "Code_Task_Runner.selected.ts": "46a83b4c189be457d429642c077e1ecfc35e8d162ac71dd3db2a8a30b94b368d"
+  },
+  "releaseInventory": {
+    "version": "0.1",
+    "date": "2026-12-04",
+    "status": "Prepared prepared release inventory;not deployed or runtime verified",
+    "selectedNativeVersion": "n8n@2.49.8",
+    "releases": [
+      {
+        "file": "WF-CS-01_v0.3.json",
+        "nodes": 21,
+        "sha256": "bca29b87d5220c7751cee76c7d91ea13cba8fe2ce09b651199c2f531c52e5e41",
+        "contractRelease": "baa5f7f9362c5d690d1bd41793ab62020c7eb2eca0a7ddd25da56a3113f0d8c6",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CS-04_v0.3.json",
+        "nodes": 14,
+        "sha256": "a8d7ea81239fee2774dce5340ac320359132fb0bacce6920a4f8db4186689190",
+        "contractRelease": "026931323ac4506fb93d7d6e58e1218cabce4bea4a19bf0b5ecab1e5eceb01e5",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-FIN-02_v0.3.json",
+        "nodes": 13,
+        "sha256": "e6eced08145af6bf1e2b53befc2b90797a0ce2e401443ba22e1cde7863df68b0",
+        "contractRelease": "7ba2414558c9032d4e8e84f8ab4a05966df68e14510880fc9dd562a1b1ae025b",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-FIN-03_v0.3.json",
+        "nodes": 19,
+        "sha256": "429756b7836833b6415dfb933983b1a43b1e6002f1cf8a51c60b4906ffe3732e",
+        "contractRelease": "8b4a5fa1382262a23299371c3967ce9fc48a40161966d8752d18bf6500cccde8",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-MGR-01_v0.4.json",
+        "nodes": 19,
+        "sha256": "5045ddf659b6bd0ca480f2fa1f3af116611cb61e3d58d48db868fe10e6a8b999",
+        "contractRelease": "43c2101e879df6113f8caa5c95f804b8ad98f65d851553f7f36afb5240d6ae7c",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-MGR-03_v0.4.json",
+        "nodes": 13,
+        "sha256": "d759914a6c40888f4385f6cc33a87fd280daecd4a6a398f09530b72b7635b2c9",
+        "contractRelease": "7a872fad02358eefb2a4fea95c1451dc884b1a3def3c9e1c1e9745cf056ed71a",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-01_v0.5.json",
+        "nodes": 13,
+        "sha256": "f774aea4ca046f2bea7f98c7edef265cf3cd6b12dff34514bb71badb3a55cfc5",
+        "contractRelease": "9f5e052430649c867321ae95c0740d48ccf6296cce9befa360d9960824f0bcc9",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-02_v0.3.json",
+        "nodes": 19,
+        "sha256": "146ef7f354bf51d935881693a3be8194fec5bd1a0e46e4b0e06bd01e3930d8a3",
+        "contractRelease": "5439dc75f3ccf1a3558076b30e57a38615b9a1ac327ac6aec688ab7ab8503641",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-03_v0.4.json",
+        "nodes": 18,
+        "sha256": "f99ce838eea5ab7b0d395c32a8032bebec54ed489c1014628f2bb6542bcc8489",
+        "contractRelease": "d5d6198659418aff4d3908f70c95275063b56343ca337fe9035cef8f4309f5d1",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-04_v0.4.json",
+        "nodes": 13,
+        "sha256": "7adce3b5c915d1e74cba8ecebea6247d1b9aa8589af652543ddef3b0ce2d4aee",
+        "contractRelease": "15050fa2e890ffb4ac12a8a8a178388ff80d4998f8c9a1446158a6443cd22982",
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-05_v0.3.json",
+        "nodes": 15,
+        "sha256": "27b937b5b43aed8b9328839e0bc6d71c6f5c8d17aaf68061c6280585dd26c014",
+        "contractRelease": "f825e4aace221031b8205ff20930e7c47f7edf2ec6df3e02499469a5e508e317",
+        "result": "Pass"
+      }
+    ],
+    "sharedSourceSha256": {
+      "Recovery_Contract_v0.1.js": "d558080f86cc7eec0a97728cbf8713de3abe27f0097f893990f33fc5547c3c14",
+      "Recovery_Boundary_v0.1.js": "a6419ff88e21b6229c1f52aa2620c25e4198559bd5b7d724be6882614c8987d7",
+      "Recovery_Adapters_v0.1.js": "096a2cbb3f8a384177bf90917e8d7d160ce2bacd78291d524ec04d5df547cc30",
+      "Manual_Recovery_v0.1.js": "92eda62a14caaa8e319536a65d44c860deb3bf72301cf9900c0c003abe65f361",
+      "Manual_Recovery_Provisioning_v0.1.sql": "b09f6dc771ea24dfb491692a79bc7462478210d7126d1d9e50c17a48aa9c9af0",
+      "build_native.cjs": "8225101a3c1c5383ecaece1cb2b971bb1e0e5a7fb64c4296a1fcd7e4cf43aa77"
+    }
+  },
+  "applicationManifest": {
+    "erp_client.py": {
+      "sha256": "2530b043e774d67d86d1612ea5e7761fd5e29129b2a43c4c4ca4f7a1399c49e6",
+      "bytes": 19315
+    },
+    "app.py": {
+      "sha256": "c1968a362c17101685a325ef9e954e0083ede16ea8db35ea2e4b9bec5553866f",
+      "bytes": 13477
+    },
+    ".gitignore": {
+      "sha256": "9925fd9080e55b772bcd59e3d58f3879a00f6b3358163faa3f796c49ab83eb57",
+      "bytes": 59
+    },
+    "test_recovery_contract.py": {
+      "sha256": "fabfb6492fba3e3e9a6e4fc2fd31693f758461452b42b26c71d9460aedd64d41",
+      "bytes": 9161
+    },
+    "offline_test_results.txt": {
+      "sha256": "23039bddfb724413d241d2109d980d7359c4b5c5ca159397d8de0162bfe0380a",
+      "bytes": 7601
+    },
+    "test_app_contract.py": {
+      "sha256": "fb3f3eac24c3c530ff8aa5882b775c858684def18b53018a4ccdd788d40cfe4a",
+      "bytes": 8848
+    },
+    "requirements.txt": {
+      "sha256": "dea06ef6bc3289b01103fdcb74f8448aed6c1424280d847b00de30b1c13ea1c5",
+      "bytes": 41
+    },
+    "demo_gateway.py": {
+      "sha256": "192f773b929790b4e4dcbfb71601189a2b498b42d3c9d05632739943bfb6d342",
+      "bytes": 10815
+    },
+    "test_owner_read_contract.py": {
+      "sha256": "8c5f49a4601a5147c573bd0af437f2355f4589d228341cfe0c5c0855b09354b1",
+      "bytes": 6566
+    },
+    "README.md": {
+      "sha256": "23dff7b4b97fe88fd4cc6b252c7de57e1dc3def425e244fc23ba6fb61038e700",
+      "bytes": 5499
+    },
+    "owner_read_fixture.json": {
+      "sha256": "9e40c45ee810dd2ba6ee70e85f094fea3edd019498d17dcda3a321f6aa031058",
+      "bytes": 5818
+    },
+    ".streamlit/secrets.example.toml": {
+      "sha256": "9556110ed64f11a4b4c4ac67ac6798fdaaedecfb2c2241e8a04868ae926e2ec9",
+      "bytes": 486
+    }
+  },
+  "sqlAndDDLBlocksIdentical": true,
+  "agentPromptSchemaBlocksIdentical": true,
+  "limitations": [
+    "Actual provider permissions/bytes/quiescence require independent authorized observations; fixture assertions are not proof.",
+    "Manual recovery may remain held indefinitely on unknown effects; no safe restoration guarantee.",
+    "SQL engine/driver, OIDC/Streamlit UI and n8n engine/import/provider/model runtime unrun.",
+    "Receipt/manual acknowledgement is local owner attestation only; no automatic forgotten-operation discovery or backend authority.",
+    "Three owner mutations, durable ambiguous review/episode detail and final coverage/guides/demo remain unfinished.",
+    "Future autonomous Phase2 is conceptual and unverified."
+  ],
+  "currentVirtualProjectGate": "NOT PASSED",
+  "workbook": {
+    "file": "Test_and_Verification_v0.37.xlsx",
+    "sha1": "6d2b73205a43f5fefc1aafb1f575776d697491f1",
+    "size": 108731,
+    "uniqueRecords": 900,
+    "priorRecords": 840,
+    "newRecords": 60,
+    "offlineFunctionalPass": 783,
+    "newFunctionalPass": 52,
+    "pythonReusedRegression": 39,
+    "targetRuntimePass": 0,
+    "formalNotRun": 30,
+    "openIssues": 6,
+    "openRisks": 10,
+    "plannedLinks": 99,
+    "gate": "NOT PASSED",
+    "unrelatedCellsAndStylesPreserved": true,
+    "nativeFeaturesAndCalculationMetadataPreserved": true,
+    "historicalFailureResultsPreserved": true
+  },
+  "designSha256": {
+    "Workflow_Design_v0.33.md": "47e29d57f530dad7fad6c05622922aceea92f1fb9a5f10fef6d22e49ae67c0b9",
+    "Database_Design_v0.10.md": "bc9fa2bbc7f0935bb93dccdc5650e517ccf6fe9c4f2646f3179d467d1b426092",
+    "Solution_Architecture_v0.11.md": "3521f838374773c737d38b18676932c3d773e706ddde582fc8470345cbe148e9",
+    "AI_Agent_Design_v0.18.md": "2b7670dc54def9037a426189224a246072596c0bc8a8bd428b99a8bf32f81c89"
+  }
+}

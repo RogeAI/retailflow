@@ -1,0 +1,503 @@
+{
+  "scope": "Exact pure planning source in local JS isolate, injected task UUID fixtures and fixed digest stub for shape tests only. Native crypto adapter, actual n8n runtime, provider adapter and SQL not exercised by these checks.",
+  "input": {
+    "operationId": "12345678-1234-4abc-8abc-1234567890ab",
+    "kind": "order.create",
+    "payload": {
+      "customerId": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+      "lines": [
+        {
+          "productId": "PRD-002",
+          "quantity": 2
+        },
+        {
+          "productId": "PRD-001",
+          "quantity": 1
+        }
+      ]
+    },
+    "effectiveAt": "2026-11-29T12:30:00Z",
+    "snapshot": {
+      "complete": true,
+      "products": [
+        {
+          "id": "PRD-001",
+          "status": "Active",
+          "priceAg": 59900,
+          "costAg": 35000,
+          "threshold": 10,
+          "episode": null
+        },
+        {
+          "id": "PRD-002",
+          "status": "Active",
+          "priceAg": 8900,
+          "costAg": 4500,
+          "threshold": 10,
+          "episode": null
+        },
+        {
+          "id": "PRD-003",
+          "status": "Active",
+          "priceAg": 6900,
+          "costAg": 3500,
+          "threshold": 10,
+          "episode": null
+        }
+      ],
+      "customers": [
+        {
+          "id": "CUST-22345678-1234-4abc-8abc-1234567890ab"
+        }
+      ],
+      "orders": [],
+      "items": [],
+      "payments": [],
+      "documents": [],
+      "tasks": [],
+      "movements": [
+        {
+          "id": "INIT-PRD-001",
+          "productId": "PRD-001",
+          "delta": 100,
+          "type": "Initial",
+          "itemId": null
+        },
+        {
+          "id": "INIT-PRD-002",
+          "productId": "PRD-002",
+          "delta": 100,
+          "type": "Initial",
+          "itemId": null
+        },
+        {
+          "id": "INIT-PRD-003",
+          "productId": "PRD-003",
+          "delta": 100,
+          "type": "Initial",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  "expected": {
+    "resultRef": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+    "effects": [
+      {
+        "step": "ORDER_HEADER",
+        "table": "Orders",
+        "mode": "create",
+        "ref": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+        "fields": {
+          "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "OrderDate": "2026-11-29T12:30:00.000Z",
+          "Status": "Preparing",
+          "Subtotal": 77700,
+          "VATRate": 18,
+          "VATAmount": 13986,
+          "Total": 91686
+        },
+        "links": {
+          "CustomerID": "CUST-22345678-1234-4abc-8abc-1234567890ab"
+        },
+        "before": {}
+      },
+      {
+        "step": "ITEM_PRD-001",
+        "table": "OrderItems",
+        "mode": "create",
+        "ref": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-001",
+        "fields": {
+          "OrderItemID": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-001",
+          "Quantity": 1,
+          "UnitPrice": 59900,
+          "UnitCost": 35000,
+          "LineTotal": 59900
+        },
+        "links": {
+          "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "ProductID": "PRD-001"
+        },
+        "before": {}
+      },
+      {
+        "step": "ITEM_PRD-002",
+        "table": "OrderItems",
+        "mode": "create",
+        "ref": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-002",
+        "fields": {
+          "OrderItemID": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-002",
+          "Quantity": 2,
+          "UnitPrice": 8900,
+          "UnitCost": 4500,
+          "LineTotal": 17800
+        },
+        "links": {
+          "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "ProductID": "PRD-002"
+        },
+        "before": {}
+      },
+      {
+        "step": "INVOICE",
+        "table": "FinancialDocuments",
+        "mode": "create",
+        "ref": "DOC-12345678-1234-4abc-8abc-1234567890ab-INV",
+        "fields": {
+          "DocumentID": "DOC-12345678-1234-4abc-8abc-1234567890ab-INV",
+          "DocumentNumber": 1,
+          "DocumentType": "Invoice",
+          "IssueDate": "2026-11-29T12:30:00.000Z",
+          "Amount": 77700,
+          "VATAmount": 13986,
+          "Total": 91686,
+          "Status": "Pending render"
+        },
+        "links": {
+          "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab"
+        },
+        "before": {}
+      },
+      {
+        "step": "ORDER_RESERVED",
+        "table": "Orders",
+        "mode": "update",
+        "ref": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+        "fields": {
+          "Status": "Reserved"
+        },
+        "links": {},
+        "before": {
+          "Status": "Preparing"
+        }
+      }
+    ],
+    "postStock": {
+      "PRD-001": {
+        "physical": 100,
+        "reserved": 1,
+        "available": 99
+      },
+      "PRD-002": {
+        "physical": 100,
+        "reserved": 2,
+        "available": 98
+      }
+    }
+  },
+  "paymentInput": {
+    "operationId": "32345678-1234-4abc-8abc-1234567890ab",
+    "kind": "order.pay",
+    "payload": {
+      "orderId": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "amountAg": 91686
+    },
+    "effectiveAt": "2026-11-29T12:30:00Z",
+    "snapshot": {
+      "complete": true,
+      "products": [
+        {
+          "id": "PRD-001",
+          "status": "Active",
+          "priceAg": 59900,
+          "costAg": 35000,
+          "threshold": 10,
+          "episode": null
+        },
+        {
+          "id": "PRD-002",
+          "status": "Active",
+          "priceAg": 8900,
+          "costAg": 4500,
+          "threshold": 10,
+          "episode": null
+        },
+        {
+          "id": "PRD-003",
+          "status": "Active",
+          "priceAg": 6900,
+          "costAg": 3500,
+          "threshold": 10,
+          "episode": null
+        }
+      ],
+      "customers": [
+        {
+          "id": "CUST-22345678-1234-4abc-8abc-1234567890ab"
+        }
+      ],
+      "orders": [
+        {
+          "id": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "customerId": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+          "status": "Reserved",
+          "subtotalAg": 77700,
+          "vatAg": 13986,
+          "totalAg": 91686,
+          "vatBps": 1800
+        }
+      ],
+      "items": [
+        {
+          "id": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-001",
+          "orderId": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "productId": "PRD-001",
+          "quantity": 1,
+          "priceAg": 59900,
+          "costAg": 35000
+        },
+        {
+          "id": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-002",
+          "orderId": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "productId": "PRD-002",
+          "quantity": 2,
+          "priceAg": 8900,
+          "costAg": 4500
+        }
+      ],
+      "payments": [],
+      "documents": [
+        {
+          "id": "DOC-12345678-1234-4abc-8abc-1234567890ab-INV",
+          "orderId": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "type": "Invoice",
+          "number": 1,
+          "paymentId": null,
+          "amountAg": 77700,
+          "vatAg": 13986,
+          "totalAg": 91686
+        }
+      ],
+      "tasks": [],
+      "movements": [
+        {
+          "id": "INIT-PRD-001",
+          "productId": "PRD-001",
+          "delta": 100,
+          "type": "Initial",
+          "itemId": null
+        },
+        {
+          "id": "INIT-PRD-002",
+          "productId": "PRD-002",
+          "delta": 100,
+          "type": "Initial",
+          "itemId": null
+        },
+        {
+          "id": "INIT-PRD-003",
+          "productId": "PRD-003",
+          "delta": 100,
+          "type": "Initial",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  "paymentExpected": {
+    "resultRef": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+    "effects": [
+      {
+        "step": "PAYMENT",
+        "table": "Payments",
+        "mode": "create",
+        "ref": "PAY-12345678-1234-4abc-8abc-1234567890ab",
+        "fields": {
+          "PaymentID": "PAY-12345678-1234-4abc-8abc-1234567890ab",
+          "Amount": 91686,
+          "PaymentMethod": "Simulated",
+          "PaymentDate": "2026-11-29T12:30:00.000Z",
+          "Status": "Confirmed",
+          "Reference": "32345678-1234-4abc-8abc-1234567890ab"
+        },
+        "links": {
+          "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab"
+        },
+        "before": {}
+      },
+      {
+        "step": "SALE_PRD-001",
+        "table": "InventoryMovements",
+        "mode": "create",
+        "ref": "MOV-32345678-1234-4abc-8abc-1234567890ab-PRD-001",
+        "fields": {
+          "MovementID": "MOV-32345678-1234-4abc-8abc-1234567890ab-PRD-001",
+          "MovementType": "Sale",
+          "QuantityChange": -1,
+          "Date": "2026-11-29T12:30:00.000Z"
+        },
+        "links": {
+          "ProductID": "PRD-001",
+          "OrderItemID": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-001"
+        },
+        "before": {}
+      },
+      {
+        "step": "SALE_PRD-002",
+        "table": "InventoryMovements",
+        "mode": "create",
+        "ref": "MOV-32345678-1234-4abc-8abc-1234567890ab-PRD-002",
+        "fields": {
+          "MovementID": "MOV-32345678-1234-4abc-8abc-1234567890ab-PRD-002",
+          "MovementType": "Sale",
+          "QuantityChange": -2,
+          "Date": "2026-11-29T12:30:00.000Z"
+        },
+        "links": {
+          "ProductID": "PRD-002",
+          "OrderItemID": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-002"
+        },
+        "before": {}
+      },
+      {
+        "step": "TAX_INVOICE",
+        "table": "FinancialDocuments",
+        "mode": "create",
+        "ref": "DOC-12345678-1234-4abc-8abc-1234567890ab-TAX",
+        "fields": {
+          "DocumentID": "DOC-12345678-1234-4abc-8abc-1234567890ab-TAX",
+          "DocumentNumber": 1,
+          "DocumentType": "Tax invoice",
+          "IssueDate": "2026-11-29T12:30:00.000Z",
+          "Amount": 77700,
+          "VATAmount": 13986,
+          "Total": 91686,
+          "Status": "Pending render"
+        },
+        "links": {
+          "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "PaymentID": "PAY-12345678-1234-4abc-8abc-1234567890ab"
+        },
+        "before": {}
+      },
+      {
+        "step": "RECEIPT",
+        "table": "FinancialDocuments",
+        "mode": "create",
+        "ref": "DOC-12345678-1234-4abc-8abc-1234567890ab-REC",
+        "fields": {
+          "DocumentID": "DOC-12345678-1234-4abc-8abc-1234567890ab-REC",
+          "DocumentNumber": 1,
+          "DocumentType": "Receipt",
+          "IssueDate": "2026-11-29T12:30:00.000Z",
+          "Amount": 77700,
+          "VATAmount": 13986,
+          "Total": 91686,
+          "Status": "Pending render"
+        },
+        "links": {
+          "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "PaymentID": "PAY-12345678-1234-4abc-8abc-1234567890ab"
+        },
+        "before": {}
+      },
+      {
+        "step": "ORDER_PAID",
+        "table": "Orders",
+        "mode": "update",
+        "ref": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+        "fields": {
+          "Status": "Paid"
+        },
+        "links": {},
+        "before": {
+          "Status": "Reserved"
+        }
+      }
+    ],
+    "postStock": {
+      "PRD-001": {
+        "physical": 99,
+        "reserved": 0,
+        "available": 99
+      },
+      "PRD-002": {
+        "physical": 98,
+        "reserved": 0,
+        "available": 98
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "TXPLAN-01",
+      "description": "Order exact header, consolidated lines, invoice and reserved sequence",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-02",
+      "description": "New order reserves without sale or payment effects",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-03",
+      "description": "Order duplicate lines normalize to same plan",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-04",
+      "description": "Full payment creates one payment, per-line sale, two document types then Paid",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-05",
+      "description": "Payment preserves available and uses captured costs/prices",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-06",
+      "description": "Unpaid cancellation releases reservation without movement",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-07",
+      "description": "Wrong amount and oversell rejected before plan",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-08",
+      "description": "Duplicate payment and uncommitted order fail closed",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-09",
+      "description": "Invalid or missing document totals and duplicate numbering blocked",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-10",
+      "description": "Adjustment reaching threshold creates exactly one episode task and marker",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-11",
+      "description": "Completed task while still low does not reopen",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-12",
+      "description": "Replenishment clears episode above threshold",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-13",
+      "description": "Adjustment cannot consume reserved inventory",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-14",
+      "description": "Stable create key collision and incomplete snapshot blocked",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-15",
+      "description": "Canonical effect serialization stable, plan structure and digest guard",
+      "pass": true
+    },
+    {
+      "id": "TXPLAN-16",
+      "description": "Orphaned sale movement and invalid customer link rejected",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "checks": [
+    {
+      "id": "GAP-R01",
+      "name": "Classifier review persists one owner task and exact original before creation",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R02",
+      "name": "Missing authentication creates review without changing lead",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R03",
+      "name": "Unverified trust boundary cannot authorize a lead mutation",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R04",
+      "name": "Forged authentication service is rejected",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R05",
+      "name": "DMARC failure is rejected",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R06",
+      "name": "Duplicate authentication headers require review",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R07",
+      "name": "Quoted instructions require durable review",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R08",
+      "name": "Invalid model output requires durable review",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R09",
+      "name": "Possible refusal never becomes an interested transition",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R10",
+      "name": "Aligned trusted receiver explicit opt-out retains one original and changes consent once",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R11",
+      "name": "Fixture authentication remains explicitly test-only",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R12",
+      "name": "Unknown task creation holds identity; no retry or second task",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R13",
+      "name": "Replayed review event uses its stable completed task identity without another create",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R14",
+      "name": "Mismatched terminal proof cannot certify or recreate a review task",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-R15",
+      "name": "Nonaligned DKIM domain cannot authorize a direct opt-out",
+      "result": "Pass"
+    }
+  ],
+  "limitations": "Actual prepared native Code wrappers with synthetic Gmail, receiver assertions, Airtable and coordinator/Drive transports. No real sender authentication, provider or native n8n execution."
+}

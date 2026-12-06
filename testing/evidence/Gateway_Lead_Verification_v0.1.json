@@ -1,0 +1,98 @@
+{
+  "scope": "WF-SAL-01 v0.2 and WF-APP-01 v0.3 lead integration",
+  "date": "2026-12-01",
+  "method": "Local V8 exact generated modules, wrappers and synthetic child outputs. Not n8n/provider execution. Prior SAL1 and GW-INT records preserved; new assertions targeted to changed contract and previous route regression.",
+  "tests": [
+    {
+      "id": "GW-SAL-01",
+      "scope": "Exactly three existing lead routes select fixed SAL-01 output and match child input",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-02",
+      "scope": "Lead registration normalizes plus tag and rejects unsupported address before child",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-03",
+      "scope": "Untrusted scope and lifecycle/consent injection denied",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-04",
+      "scope": "Exact generated disabled gateway and child wrapper return unavailable without external call, correlated child ID",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-05",
+      "scope": "Same lead but wrong request identity, missing identity, wrong reference or postCommit are rejected",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-06",
+      "scope": "Register/update/unsubscribe correlated success exact stable reference",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-07",
+      "scope": "Rejection, busy, recovery, unavailable and conflict map to safe result with no raw detail",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-08",
+      "scope": "Actual child state machine correlated confirmed replay and busy without provider calls",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-09",
+      "scope": "Actual gateway wrapper projects correlated child success; unsupported lead.convert stays unavailable",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-10",
+      "scope": "Prior seven routes preserve existing branch selection and old finance result compatibility",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-SAL-11",
+      "scope": "Both graphs inactive, unique IDs, valid connections, compilable Code, no credentials/retries; fixed route and child ID",
+      "level": "static",
+      "status": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalLogical": 10,
+    "static": 1,
+    "runtime": 0
+  },
+  "sources": [
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow/",
+      "fact": "database workflow ID, wait, accept-all-data input, configurable caller restriction"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.respondtowebhook/",
+      "fact": "JSON response, HTTP code/headers, default success message if response node skipped"
+    },
+    {
+      "url": "https://support.airtable.com/articles/6292134965-getting-started-with-airtable-s-web-api",
+      "fact": "pagination and omitted false/empty values"
+    }
+  ],
+  "limitations": [
+    "Exact n8n target node versions, caller permissions, transport and runtime behavior remain unverified. Lead v0.2 adds request identity to result, no provider mutation logic changed; full prior synthetic transaction run not repeated.",
+    "Older finance/inventory mutation children do not return operation ID yet; their correlation remains blocking. No approved workflow. Ten of 20 routes bound in configuration only; lead list and conversion remain unavailable. Strict HTTP 400 vs app 422 remains conservative pending correction.",
+    "Durable original-plan reconstruction, evidence of consent, ambiguous duplicate opt-out review and downstream marketing fail-closed behavior, linked-record existence, timezone/clearing behavior, retention and recovery remain open."
+  ],
+  "decision": "Return and validate lead child operationId so same-target updates cannot be mistaken for each other; align lead email validation at both boundaries; preserve existing route contract."
+}

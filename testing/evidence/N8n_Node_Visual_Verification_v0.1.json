@@ -1,0 +1,274 @@
+{
+  "date": "2026-12-03",
+  "checks": [
+    {
+      "id": "NV-01",
+      "level": "Static / technical",
+      "name": "All228nodes across17inactive candidates use exact19canonical native type names and supported selected versions",
+      "result": "Pass"
+    },
+    {
+      "id": "NV-02",
+      "level": "Static / technical",
+      "name": "Eight invalid prefixed identifiers fail registry lookup;corrected2/6identifiers pass;all node IDs,code,parameters,settings and connections unchanged",
+      "result": "Pass"
+    },
+    {
+      "id": "NV-03",
+      "level": "Static / technical",
+      "name": "All17canvas manifests and SVG node IDs match full native main/AI topology and port indexes without omissions",
+      "result": "Pass"
+    },
+    {
+      "id": "NV-04",
+      "level": "Static / technical",
+      "name": "All228node views bind exact name/type/version/config hashes;HTML exposes complete source,credentials placeholders and settings;screen excerpts explicit",
+      "result": "Pass"
+    },
+    {
+      "id": "NV-05",
+      "level": "Static / technical",
+      "name": "All245PNG images decode and corresponding SVGs are explicitly simulated,no runtime counts/results;full original JSON/index/asset license packaged",
+      "result": "Pass"
+    },
+    {
+      "id": "V-67",
+      "level": "Source / authoritative",
+      "name": "Limited n8n@2.49.8 exact native type/version/icon source applicability and existing example screenshots visual review",
+      "result": "Pass"
+    }
+  ],
+  "workflowCount": 17,
+  "nodeCount": 228,
+  "canonicalTypes": 19,
+  "canvasCount": 17,
+  "nodeScreens": 228,
+  "pngCount": 245,
+  "typeCorrections": [
+    {
+      "file": "WF-MGR-01_v0.1.json",
+      "node": "Read saved context",
+      "before": "n8n-nodes-base.n8n-nodes-base.httpRequest",
+      "after": "n8n-nodes-base.httpRequest",
+      "version": 4.2
+    },
+    {
+      "file": "WF-MGR-01_v0.1.json",
+      "node": "Send owner reply",
+      "before": "n8n-nodes-base.n8n-nodes-base.telegram",
+      "after": "n8n-nodes-base.telegram",
+      "version": 1.2
+    },
+    {
+      "file": "WF-MGR-03_v0.1.json",
+      "node": "Analytics input",
+      "before": "n8n-nodes-base.n8n-nodes-base.code",
+      "after": "n8n-nodes-base.code",
+      "version": 2
+    },
+    {
+      "file": "WF-MGR-03_v0.1.json",
+      "node": "Call Analytics",
+      "before": "n8n-nodes-base.n8n-nodes-base.executeWorkflow",
+      "after": "n8n-nodes-base.executeWorkflow",
+      "version": 1.3
+    },
+    {
+      "file": "WF-MGR-03_v0.1.json",
+      "node": "CORE input",
+      "before": "n8n-nodes-base.n8n-nodes-base.code",
+      "after": "n8n-nodes-base.code",
+      "version": 2
+    },
+    {
+      "file": "WF-MGR-03_v0.1.json",
+      "node": "Call CORE",
+      "before": "n8n-nodes-base.n8n-nodes-base.executeWorkflow",
+      "after": "n8n-nodes-base.executeWorkflow",
+      "version": 1.3
+    },
+    {
+      "file": "WF-MGR-03_v0.1.json",
+      "node": "Read saved context",
+      "before": "n8n-nodes-base.n8n-nodes-base.n8n-nodes-base.httpRequest",
+      "after": "n8n-nodes-base.httpRequest",
+      "version": 4.2
+    },
+    {
+      "file": "WF-MGR-03_v0.1.json",
+      "node": "Send owner reply",
+      "before": "n8n-nodes-base.n8n-nodes-base.n8n-nodes-base.telegram",
+      "after": "n8n-nodes-base.telegram",
+      "version": 1.2
+    }
+  ],
+  "supportedNativeRegistry": {
+    "n8n-nodes-base.webhook": [
+      1,
+      1.1,
+      2,
+      2.1,
+      2.2
+    ],
+    "n8n-nodes-base.code": [
+      1,
+      2
+    ],
+    "n8n-nodes-base.switch": [
+      3,
+      3.1,
+      3.2,
+      3.3,
+      3.4,
+      3.5
+    ],
+    "n8n-nodes-base.executeWorkflow": [
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.4
+    ],
+    "n8n-nodes-base.respondToWebhook": [
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5
+    ],
+    "n8n-nodes-base.executeWorkflowTrigger": [
+      1,
+      1.1,
+      1.2,
+      1.3
+    ],
+    "n8n-nodes-base.postgres": [
+      1,
+      2,
+      2.1,
+      2.2,
+      2.3,
+      2.4,
+      2.5,
+      2.6,
+      2.7,
+      2.8
+    ],
+    "n8n-nodes-base.telegramTrigger": [
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5
+    ],
+    "@n8n/n8n-nodes-langchain.vectorStoreInMemory": [
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.4
+    ],
+    "@n8n/n8n-nodes-langchain.embeddingsOpenAi": [
+      1,
+      1.1,
+      1.2
+    ],
+    "@n8n/n8n-nodes-langchain.chainLlm": [
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9
+    ],
+    "@n8n/n8n-nodes-langchain.lmChatOpenAi": [
+      1,
+      1.1,
+      1.2,
+      1.3
+    ],
+    "@n8n/n8n-nodes-langchain.outputParserStructured": [
+      1,
+      1.1,
+      1.2,
+      1.3
+    ],
+    "n8n-nodes-base.httpRequest": [
+      1,
+      2,
+      3,
+      4,
+      4.1,
+      4.2,
+      4.3,
+      4.4,
+      4.5
+    ],
+    "n8n-nodes-base.telegram": [
+      1,
+      1.1,
+      1.2
+    ],
+    "n8n-nodes-base.manualTrigger": [
+      1
+    ],
+    "@n8n/n8n-nodes-langchain.documentDefaultDataLoader": [
+      1,
+      1.1
+    ],
+    "n8n-nodes-base.wait": [
+      1,
+      1.1
+    ],
+    "n8n-nodes-base.scheduleTrigger": [
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.4
+    ]
+  },
+  "sourceSha256": {
+    "n8n_visuals/reference/Code.node.ts": "bca4313a0d5527f22a73e00d75d7f77e50784399f49e0d4cbb9d315345958b0d",
+    "wf_cs03/ExecuteWorkflow.node.ts": "314ec700fd589b2611d287a0d8cea6796ca8f097a2bae206da59e244825bd29e",
+    "wf_cs03/ExecuteWorkflowTrigger.node.ts": "33a80d36b51edcb2e7493567db2cc7b64afb4dfd3d2aa3a5e2e8d9ef557f084a",
+    "wf_cs03/HttpRequest.node.ts": "b3b8c69d8a54da7abbd451c50d2fd7dc9fc3e25d1036a960de8a7630c0066832",
+    "wf_cs03/SwitchV3.node.ts": "ceae2b44ca89753059ecd2b0c517f137a64d34d1055db4d6f10572f682db8963",
+    "wf_cs03/Wait.node.ts": "97c81fdf2a6eb35ef60f5576eda1e937a8d38a93a221743465489bf140607452",
+    "wf_mgr03/ScheduleTrigger.node.ts": "a28d7cf439b17161de7dc1fb00c994f3d4d3924212dde9f852f4452f993eba9c",
+    "n8n_visuals/reference/Webhook.node.ts": "6430a1cfc4e35384f548047de85c10f456673d23312856f7dacdd5b774d9a47d",
+    "n8n_visuals/reference/Postgres.node.ts": "a73215624082e3540276d2ae9bcd83e2d0466ff609d300728084bb9eedfe2c81",
+    "n8n_visuals/reference/RespondToWebhook.node.ts": "35832463c308f0d56b0cc3a2db29e03e0094604b3b50f7314934d96097faa929",
+    "n8n_visuals/reference/ChainLlm.node.ts": "184b649e3e49ca798c9033aad901b2cb43d1d43dbc7df589bd86177e35ce3e51",
+    "wf_cs01/LmChatOpenAi.node.ts": "e4c0d1a02ce3e6e22348a20d63d9cce0e9e8aff3c7fcd0e8cf52915a6dee3ab3",
+    "wf_cs01/OutputParserStructured.node.ts": "243ffa091b0fb005543d9c0b344124d8bcc46b83c8e6eb53e2b19318965acdbe",
+    "wf_cs02/EmbeddingsOpenAi.node.ts": "8486a771cb142a00067cd95053db3c6df72a93f17e393a69b4d66251545d67cd",
+    "wf_cs02/VectorStoreInMemory.node.ts": "4395a6de7cfa49b36f3d01c0eb11ff053050fad12ca2cab6e4c8715de7439bf7",
+    "wf_cs02/createVectorStoreNode.ts": "290c3ba662620d1c855bcd983bc0649db9237ec32fdee040271a311fc87a3a0d",
+    "wf_cs02/DocumentDefaultDataLoader.node.ts": "e78254fb555e5498ebd550f5d23137c2ee1cd89b650e2fb59062cd14be4c5ca8",
+    "wf_cs01/TelegramTrigger.node.ts": "dbd04a9d08429df1178facb2fcc3d9f59ab059d9482ff0c6aed4f42702d1a816",
+    "wf_cs04/Telegram.node.ts": "5c998c05ec080d90e807b1e3f17cae250bf605b9d1a61f4fe420c4662a360af9",
+    "wf_cs02/ManualTrigger.node.ts": "e97ec4f6c720a9f88509d155ffcafc3d9dc9a54d65bec0fbd19061b3c59885ba"
+  },
+  "priorVerificationCorrection": "M1-S01/M3-S01 type-identity assertions were incomplete and missed malformed prefixes. Native type portions superseded by NV-01/02. Prior mocked behavior evidence retained;no claim of native import/execution then or now.",
+  "functionalLogicalReview": "Both manager candidates differ only in8type identifiers and name version. Exact source code/parameter/connection equality preserves previous algorithm checks;no new functional Pass counted. Graph-path/AI-service attachment and privacy/disabled execution boundaries reviewed against existing contracts. Actual native type instantiation/import/execution remains unrun.",
+  "countBoundary": "6new source/static records only;814unique cumulative,731offline functional passes unchanged;zero target runtime,30formal cases Not run.",
+  "limitations": "Real n8n instance/import/UI/version rendering not executed. These are original simulated screen layouts using native icons,not captured screenshots. Existing technical/role/SQL/API/model/provider/timing/recovery/runtime/academic gates remain.",
+  "examples": {
+    "09-manager-agent.png": "c4f30e0023949cb46ea9d87c09147f8e8515c065",
+    "05-customer-service.png": "f79265ccdfe3e93967a28127c3e17e4d35fa4a73"
+  },
+  "originality": "Independent example screenshots/code are not included in original screen pack;only standard n8n native icon assets with upstream license and attribution.",
+  "codeCompilation": {
+    "codeNodesCompiled": 92,
+    "workflows": 17,
+    "scope": "Syntax and named/typed graph references only;no native engine or node instantiation."
+  },
+  "openIssues": 7
+}

@@ -1,0 +1,10 @@
+{
+  "canvases": 17,
+  "panels": 263,
+  "pngs": 280,
+  "exactJSON": true,
+  "exactParameters": true,
+  "graphParity": true,
+  "labelsAndPNGsChecked": true,
+  "status": "Pass;simulated native format only"
+}

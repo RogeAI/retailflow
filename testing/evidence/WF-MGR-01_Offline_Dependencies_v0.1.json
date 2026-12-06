@@ -1,0 +1,38 @@
+{
+  "purpose": "Internal offline verification only; no npm import in the native workflow",
+  "runtime": "Node.js 24.22.3 tested; Luxon 3.7.2 pinned. Native target Luxon version remains unverified.",
+  "packageJson": {
+    "private": true,
+    "dependencies": {
+      "luxon": "3.7.2"
+    }
+  },
+  "packageLock": {
+    "name": "wf-mgr01-verify",
+    "lockfileVersion": 3,
+    "requires": true,
+    "packages": {
+      "": {
+        "dependencies": {
+          "luxon": "3.7.2"
+        }
+      },
+      "node_modules/luxon": {
+        "version": "3.7.2",
+        "resolved": "https://registry.npmjs.org/luxon/-/luxon-3.7.2.tgz",
+        "integrity": "sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==",
+        "license": "MIT",
+        "engines": {
+          "node": ">=12"
+        }
+      }
+    }
+  },
+  "replay": "Place Owner_Manager_v0.1.js, both new candidate JSON files, existing WF-MGR-02_v0.2.json, WF-CORE-01_v0.1.json, WF-APP-01_v0.5.json and the verification JSON beside the runner. Write packageJson/packageLock to package.json/package-lock.json in an isolated directory; npm ci --ignore-scripts --no-audit --no-fund (network needed unless cached), then NODE_PATH=<that directory>/node_modules node WF-MGR-01_Offline_Verification_v0.1.js. Tests themselves make no network calls. Do not run target services.",
+  "existingInputs": {
+    "WF-MGR-02_v0.2.json": "9d79768169f9eb336dde63a11fcde46ac1404ab170628b75cc9a22cc88df73b9",
+    "WF-CORE-01_v0.1.json": "eeb4d1a61e04b4567915473582755e0a455420d22e47f0810e5bf6d0379bd0f2",
+    "WF-APP-01_v0.5.json": "d4e61479dc56685601518c2daf72ef38a76b0d0c7923626034bf0e5a42f02279"
+  },
+  "licensing": "Luxon MIT; dependency source is not copied into the project implementation."
+}

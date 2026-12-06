@@ -1,0 +1,297 @@
+{
+  "name": "WF-CORE-01 – prepared gap correction v0.2",
+  "nodes": [
+    {
+      "name": "Internal input",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        0,
+        300
+      ],
+      "id": "e801fa00-2271-4a3c-9db1-000000000001",
+      "notes": "N01. Trusted internal caller; no public trigger.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "name": "Validate command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const KINDS=[\"customer.create\",\"customer.update\",\"lead.register\",\"lead.update\",\"lead.reply\",\"lead.unsubscribe\",\"lead.convert\",\"sales.initial\",\"sales.followup\",\"order.create\",\"order.pay\",\"order.cancel\",\"inventory.replenish\",\"inventory.adjust\",\"inventory.reconcile\",\"task.update\",\"task.escalate\",\"document.store\",\"document.send\",\"alert.send\",\"alert.low_stock\",\"snapshot.read\"];\nfunction validate(items){\n const bad=()=>[{json:{route:4}}];\n const exact=(x,ks)=>x!==null&&typeof x===\"object\"&&!Array.isArray(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n const id=x=>typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);\n const digest=x=>typeof x===\"string\"&&/^[a-f0-9]{64}$/.test(x);\n const ref=x=>typeof x===\"string\"&&/^[A-Za-z0-9._:-]{1,160}$/.test(x);\n const step=x=>typeof x===\"string\"&&/^[A-Z0-9_-]{1,80}$/.test(x);\n const common=[\"command\",\"operationId\",\"executionToken\"];\n if(!Array.isArray(items)||items.length!==1||items[0]?.binary)return bad();\n const p=items[0]?.json;\n if(!p||!id(p.operationId)||!id(p.executionToken)||p.operationId===p.executionToken)return bad();\n const route=[\"acquire\",\"freeze_plan\",\"progress\",\"finish\"].indexOf(p.command);\n if(route<0)return bad();\n let args;\n if(route===0){\n  if(!exact(p,[...common,\"kind\",\"principalScope\",\"fingerprint\"])||!KINDS.includes(p.kind)||typeof p.principalScope!==\"string\"||!/^[A-Za-z0-9._:-]{1,120}$/.test(p.principalScope)||!digest(p.fingerprint))return bad();\n  args=[p.operationId,p.kind,p.principalScope,p.fingerprint,p.executionToken];\n }else if(route===1){\n  if(!exact(p,[...common,\"plan\"])||!Array.isArray(p.plan)||p.plan.length>64||p.plan.some(x=>!exact(x,[\"step\",\"ref\",\"digest\"])||!step(x.step)||!ref(x.ref)||!digest(x.digest))||new Set(p.plan.map(x=>x.step)).size!==p.plan.length)return bad();\n  args=[p.operationId,p.executionToken,JSON.stringify(p.plan)];\n }else if(route===2){\n  if(!exact(p,[...common,\"action\",\"step\",\"ref\",\"digest\",\"evidence\"])||![\"intent\",\"confirmed\",\"not_applied\",\"hold\"].includes(p.action))return bad();\n  if(p.action===\"hold\"){\n   if([p.step,p.ref,p.digest,p.evidence].some(x=>x!==null))return bad();\n  }else if(!step(p.step)||!ref(p.ref)||!digest(p.digest)||(p.action===\"intent\"?p.evidence!==null:!ref(p.evidence)))return bad();\n  args=[p.operationId,p.executionToken,p.action,p.step,p.ref,p.digest,p.evidence];\n }else{\n  if(!exact(p,[...common,\"outcome\",\"resultRef\",\"errorCode\"])||![\"succeeded\",\"rejected\"].includes(p.outcome))return bad();\n  if(p.outcome===\"succeeded\"&&(p.errorCode!==null||(p.resultRef!==null&&!ref(p.resultRef))))return bad();\n  if(p.outcome===\"rejected\"&&(p.resultRef!==null||!step(p.errorCode)))return bad();\n  args=[p.operationId,p.executionToken,p.outcome,p.resultRef,p.errorCode];\n }\n return [{json:{route,args}}];\n}\nreturn validate($input.all());"
+      },
+      "position": [
+        240,
+        300
+      ],
+      "id": "e801fa00-2271-4a3c-9db1-000000000002",
+      "notes": "N02. Strict command schema; invalid route has no SQL arguments.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "name": "Route command",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 5,
+        "output": "={{ $json.route }}"
+      },
+      "position": [
+        480,
+        300
+      ],
+      "id": "e801fa00-2271-4a3c-9db1-000000000003",
+      "notes": "N03. Output 0 acquire, 1 freeze, 2 progress, 3 finish, 4 reject.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "name": "Acquire lock",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT 'acquire' AS command, erp_coord.acquire($1::uuid,$2::text,$3::text,$4::text,$5::uuid) AS result;",
+        "options": {
+          "queryBatching": "independently",
+          "queryReplacement": "={{ $json.args }}",
+          "connectionTimeout": 10
+        }
+      },
+      "position": [
+        760,
+        0
+      ],
+      "id": "e801fa00-2271-4a3c-9db1-000000000004",
+      "notes": "Runtime credential CRD-INT-03-01 must be assigned. No retry; stop on error. Candidate v2.6, parameter binding unverified.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "name": "Freeze plan",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT 'freeze_plan' AS command, erp_coord.freeze_plan($1::uuid,$2::uuid,$3::jsonb) AS result;",
+        "options": {
+          "queryBatching": "independently",
+          "queryReplacement": "={{ $json.args }}",
+          "connectionTimeout": 10
+        }
+      },
+      "position": [
+        760,
+        180
+      ],
+      "id": "e801fa00-2271-4a3c-9db1-000000000009",
+      "notes": "Runtime credential CRD-INT-03-01 must be assigned. No retry; stop on error. Candidate v2.6, parameter binding unverified.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "name": "Record progress",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT 'progress' AS command, erp_coord.progress($1::uuid,$2::uuid,$3::text,$4::text,$5::text,$6::text,$7::text) AS result;",
+        "options": {
+          "queryBatching": "independently",
+          "queryReplacement": "={{ $json.args }}",
+          "connectionTimeout": 10
+        }
+      },
+      "position": [
+        760,
+        360
+      ],
+      "id": "e801fa00-2271-4a3c-9db1-000000000005",
+      "notes": "Runtime credential CRD-INT-03-01 must be assigned. No retry; stop on error. Candidate v2.6, parameter binding unverified.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "name": "Finish operation",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "resource": "database",
+        "operation": "executeQuery",
+        "query": "SELECT 'finish' AS command, erp_coord.finish($1::uuid,$2::uuid,$3::text,$4::text,$5::text) AS result;",
+        "options": {
+          "queryBatching": "independently",
+          "queryReplacement": "={{ $json.args }}",
+          "connectionTimeout": 10
+        }
+      },
+      "position": [
+        760,
+        540
+      ],
+      "id": "e801fa00-2271-4a3c-9db1-000000000006",
+      "notes": "Runtime credential CRD-INT-03-01 must be assigned. No retry; stop on error. Candidate v2.6, parameter binding unverified.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "name": "Reject invalid command",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [{json:{status:\"invalid_request\",result:null}}];"
+      },
+      "position": [
+        760,
+        720
+      ],
+      "id": "e801fa00-2271-4a3c-9db1-000000000008",
+      "notes": "N08. Constant rejection; no external call.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    },
+    {
+      "name": "Normalize result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function normalize(items){\n const fail=()=>[{json:{status:\"outcome_unknown\",result:null}}];\n const exact=(x,ks)=>x!==null&&typeof x===\"object\"&&!Array.isArray(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n const ref=x=>typeof x===\"string\"&&/^[A-Za-z0-9._:-]{1,160}$/.test(x);\n if(!Array.isArray(items)||items.length!==1||!exact(items[0]?.json,[\"command\",\"result\"]))return fail();\n const {command,result}=items[0].json;\n if(command===\"acquire\"){\n  let r=result;\n  if(typeof r===\"string\"){try{r=JSON.parse(r)}catch{return fail()}}\n  if(!r||typeof r!==\"object\"||Array.isArray(r))return fail();\n  if(r.status===\"acquired\"){\n   if(!exact(r,[\"status\",\"effectiveAt\"])||typeof r.effectiveAt!==\"string\"||!/(Z|[+-]\\d\\d:\\d\\d)$/.test(r.effectiveAt)||!Number.isFinite(Date.parse(r.effectiveAt)))return fail();\n  }else if([\"busy\",\"running\",\"recovery_required\",\"conflict\"].includes(r.status)){if(!exact(r,[\"status\"]))return fail()}\n  else if([\"succeeded\",\"rejected\"].includes(r.status)){\n   if(!exact(r,[\"status\",\"resultRef\",\"errorCode\"])||(r.resultRef!==null&&!ref(r.resultRef))||(r.errorCode!==null&&(typeof r.errorCode!==\"string\"||!/^[A-Z0-9_-]{1,80}$/.test(r.errorCode))))return fail();\n  }else return fail();\n  return [{json:{status:r.status,result:r}}];\n }\n const allowed={freeze_plan:[\"frozen\",\"already_frozen\"],progress:[\"recorded\",\"already_recorded\",\"recovery_required\"],finish:[\"succeeded\",\"rejected\"]};\n if(!Object.hasOwn(allowed,command)||!allowed[command].includes(result))return fail();\n return [{json:{status:result,result:null}}];\n}\nreturn normalize($input.all());"
+      },
+      "position": [
+        1080,
+        270
+      ],
+      "id": "e801fa00-2271-4a3c-9db1-000000000007",
+      "notes": "N07. Only recognized exact outputs. Unknown/empty workflow result must block caller.",
+      "notesInFlow": true,
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Internal input": {
+      "main": [
+        [
+          {
+            "node": "Validate command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate command": {
+      "main": [
+        [
+          {
+            "node": "Route command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route command": {
+      "main": [
+        [
+          {
+            "node": "Acquire lock",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Freeze plan",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record progress",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finish operation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject invalid command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acquire lock": {
+      "main": [
+        [
+          {
+            "node": "Normalize result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Freeze plan": {
+      "main": [
+        [
+          {
+            "node": "Normalize result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record progress": {
+      "main": [
+        [
+          {
+            "node": "Normalize result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finish operation": {
+      "main": [
+        [
+          {
+            "node": "Normalize result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

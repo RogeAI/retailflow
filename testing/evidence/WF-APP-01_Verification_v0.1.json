@@ -1,0 +1,104 @@
+{
+  "workflow": "WF-APP-01",
+  "version": "0.1",
+  "date": "2026-12-01",
+  "method": "Executed pure JavaScript assertions and exact generated Code node wrappers using injected n8n-like inputs in local tool V8 isolate. No n8n, network, database or provider runtime.",
+  "scope": "20 input route schemas; five child bindings (disabled); mutation response projection; no read handlers or typed read projection, no post-commit dispatch or recovery proof.",
+  "results": [
+    {
+      "id": "GW-01",
+      "scope": "All 20 agreed route payload fixtures accepted; exact owner scope",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-02",
+      "scope": "Five existing child routes mapped, remaining 15 unavailable even with model enable flag",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-03",
+      "scope": "Exact serialized default-off ingress code produces no dispatch for all 20",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-04",
+      "scope": "Reject injected scope, price, raw identifiers and unknown document/expiry action",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-05",
+      "scope": "Canonical line merge/sort, overflow and nonpositive rejection",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-06",
+      "scope": "Calendar date and consent evidence validity, explicit owner conversion",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-07",
+      "scope": "Content type, no binary/query/params, exactly one item, valid UUID",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-08",
+      "scope": "Normalized identity, bounded text, invalid status and integer amount",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-09",
+      "scope": "All five currently bound mutation success references exact; wrong reference fails closed",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-10",
+      "scope": "Map child non-success states to exact client envelope; never return raw error",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-11",
+      "scope": "Malformed or multiple child results, contradictory success, provider error fail closed",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-12",
+      "scope": "Child request exactly matches existing four-field parent input; no gateway headers forwarded",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-13",
+      "scope": "Exact serialized normalize node strips internal post-commit details and returns matching request ID",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-14",
+      "scope": "No credentials, inactive, unique node IDs and names, correct graph, no auto retry, expected response parameters",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-15",
+      "scope": "Exact same intentional input produces identical child request, original ID preserved",
+      "status": "Pass"
+    }
+  ],
+  "counts": {
+    "pass": 15,
+    "fail": 0,
+    "runtime": 0
+  },
+  "limitations": [
+    "Tagged n8n 2.49.8 source inaccessible; current official documentation/master source supports candidate fields, exact target compatibility pending.",
+    "Header Auth credential absent; no actual authentication checked.",
+    "Actual paired-item/execution correlation, zero-result child behavior, errors/default HTTP response, latency and execution retention unverified.",
+    "Read projections and remaining 15 handlers not implemented. Document send lacks explicit approved recipient UI route. Existing parent replay omits postCommit references; no auto dispatch.",
+    "Durable cross-session request recovery and immutable FIN-03 provenance remain open."
+  ],
+  "sources": [
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.respondtowebhook/",
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow/",
+    "https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Webhook/Webhook.node.ts",
+    "https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/RespondToWebhook/RespondToWebhook.node.ts",
+    "https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflow/ExecuteWorkflow.node.ts"
+  ]
+}

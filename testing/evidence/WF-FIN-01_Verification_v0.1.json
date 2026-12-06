@@ -1,0 +1,120 @@
+{
+  "description": "Synthetic trusted parent input; not n8n pinData or runtime evidence.",
+  "input": {
+    "lines": [
+      {
+        "productId": "PRD-001",
+        "quantity": 1
+      },
+      {
+        "productId": "PRD-002",
+        "quantity": 2
+      }
+    ],
+    "products": {
+      "PRD-001": {
+        "status": "Active",
+        "physical": 100,
+        "reserved": 0,
+        "price": 599,
+        "cost": 350
+      },
+      "PRD-002": {
+        "status": "Active",
+        "physical": 100,
+        "reserved": 0,
+        "price": 89,
+        "cost": 45
+      },
+      "PRD-003": {
+        "status": "Active",
+        "physical": 100,
+        "reserved": 0,
+        "price": 69,
+        "cost": 35
+      }
+    },
+    "vatBps": 1800
+  },
+  "expected": {
+    "status": "ok",
+    "errorCode": null,
+    "data": {
+      "lines": [
+        {
+          "productId": "PRD-001",
+          "quantity": 1,
+          "unitPriceAg": 59900,
+          "unitCostAg": 35000,
+          "lineNetAg": 59900
+        },
+        {
+          "productId": "PRD-002",
+          "quantity": 2,
+          "unitPriceAg": 8900,
+          "unitCostAg": 4500,
+          "lineNetAg": 17800
+        }
+      ],
+      "subtotalAg": 77700,
+      "vatAg": 13986,
+      "totalAg": 91686,
+      "costAg": 44000,
+      "grossProfitAg": 33700,
+      "vatBps": 1800
+    }
+  },
+  "checks": [
+    {
+      "id": "JSON-FIN-01",
+      "description": "Exact exported code returns correct synthetic order",
+      "pass": true
+    },
+    {
+      "id": "JSON-FIN-02",
+      "description": "Duplicate product lines consolidated",
+      "pass": true
+    },
+    {
+      "id": "JSON-FIN-03",
+      "description": "Reject insufficient stock after reservations",
+      "pass": true
+    },
+    {
+      "id": "JSON-FIN-04",
+      "description": "Reject inactive catalogue product",
+      "pass": true
+    },
+    {
+      "id": "JSON-FIN-05",
+      "description": "Reject injected fields and invalid quantity",
+      "pass": true
+    },
+    {
+      "id": "JSON-FIN-06",
+      "description": "Fail closed on missing catalogue or invalid VAT",
+      "pass": true
+    },
+    {
+      "id": "JSON-FIN-07",
+      "description": "Fail closed on corrupt unused product and invalid money",
+      "pass": true
+    },
+    {
+      "id": "JSON-FIN-08",
+      "description": "One-item contract enforced",
+      "pass": true
+    },
+    {
+      "id": "JSON-FIN-09",
+      "description": "Half-up VAT and safe JSON output",
+      "pass": true
+    },
+    {
+      "id": "JSON-FIN-10",
+      "description": "Unsafe integer arithmetic rejected",
+      "pass": true
+    }
+  ],
+  "method": "Exact code string from proposed export executed using local JavaScript Function with a simulated $input.all() interface. No n8n execution."
+}

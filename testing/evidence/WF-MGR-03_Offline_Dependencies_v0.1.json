@@ -1,0 +1,38 @@
+{
+  "purpose": "Internal offline verification only; no npm import in the native workflow",
+  "runtime": "Node.js24.22.3 and Luxon3.7.2 tested; Node built-in experimental stripTypeScriptTypes used only for narrow internal source fixture. Native target uses built-in DateTime, no npm or TypeScript stripping.",
+  "packageJson": {
+    "private": true,
+    "dependencies": {
+      "luxon": "3.7.2"
+    }
+  },
+  "packageLock": {
+    "name": "wf-mgr01-verify",
+    "lockfileVersion": 3,
+    "requires": true,
+    "packages": {
+      "": {
+        "dependencies": {
+          "luxon": "3.7.2"
+        }
+      },
+      "node_modules/luxon": {
+        "version": "3.7.2",
+        "resolved": "https://registry.npmjs.org/luxon/-/luxon-3.7.2.tgz",
+        "integrity": "sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==",
+        "license": "MIT",
+        "engines": {
+          "node": ">=12"
+        }
+      }
+    }
+  },
+  "replay": "Place Daily_Summary_v0.1.js, WF-MGR-03_v0.1.json, WF-MGR-03_Source_Fixture_v0.1.json, WF-MGR-03_Verification_v0.1.json and exact existing Owner_Manager_v0.1.js, WF-MGR-02_v0.2.json, WF-CORE-01_v0.1.json beside the runner. Write packageJson/packageLock as package.json/package-lock.json in an isolated directory; npm ci --ignore-scripts --no-audit --no-fund (network/cache required), then NODE_PATH=<that directory>/node_modules node WF-MGR-03_Offline_Verification_v0.1.js. Tests make no network calls. Source fixture is internal-only, excluded from application/academic/release package.",
+  "existingInputs": {
+    "Owner_Manager_v0.1.js": "78a3e98ff48c849c87e62a0eb0b595f4e13d6fd1e6636bf714420d487a600a38",
+    "WF-MGR-02_v0.2.json": "9d79768169f9eb336dde63a11fcde46ac1404ab170628b75cc9a22cc88df73b9",
+    "WF-CORE-01_v0.1.json": "eeb4d1a61e04b4567915473582755e0a455420d22e47f0810e5bf6d0379bd0f2"
+  },
+  "licensing": "Luxon MIT; dependency source is not copied into the project implementation."
+}

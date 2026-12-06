@@ -1,0 +1,8 @@
+fastapi==0.165.2
+starlette==1.10.0
+uvicorn==0.55.0
+Authlib==1.9.11
+httpx==0.29.0
+itsdangerous==2.2.0
+requests==2.34.2
+tzdata==2026.6

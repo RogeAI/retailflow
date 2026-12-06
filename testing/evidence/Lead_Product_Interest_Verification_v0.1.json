@@ -1,0 +1,65 @@
+{
+  "scope": "Approved optional product interest in lead registration; WF-SAL-01 v0.3 and WF-APP-01 v0.4",
+  "date": "2026-12-03",
+  "method": "Exact generated JS modules in local V8, synthetic catalogue and provider records, mock controller, hash and clock. No n8n or Airtable runtime.",
+  "tests": [
+    {
+      "id": "PI-01",
+      "scope": "Omitted and empty interest preserve canonical legacy request; no fabricated link or extra provider read",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "PI-02",
+      "scope": "Two selected business IDs resolve to actual synthetic Airtable record IDs before write; final catalogue rechecked",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "PI-03",
+      "scope": "Invalid type, unknown, duplicate, raw Airtable ID and excessive selection rejected by gateway and child",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "PI-04",
+      "scope": "Inactive selected product rejects before write; incomplete or duplicate catalogue unavailable",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "PI-05",
+      "scope": "Wrong linked record in provider response holds; product change before final confirmation holds",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "PI-06",
+      "scope": "Selection independent of marketing consent; exact normalized business IDs agree between gateway and child",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "PI-07",
+      "scope": "All Code nodes compile; inactive, no credentials, prior route count unchanged",
+      "level": "static",
+      "status": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalLogical": 6,
+    "static": 1,
+    "runtime": 0
+  },
+  "sources": [
+    "https://docs.streamlit.io/develop/api-reference/widgets/st.multiselect",
+    "https://support.airtable.com/articles/6292134965-getting-started-with-airtable-s-web-api",
+    "https://support.airtable.com/articles/3370222027-linking-records-in-airtable",
+    "https://airtable.com/developers/web/api/field-model#foreignkey"
+  ],
+  "limitations": [
+    "Direct Airtable field-model rendering unavailable in current lookup; official linked-record support and existing schema support record-ID mapping; exact REST field-model and target version runtime still pending.",
+    "Original-plan durable recovery, native crypto, actual provider permissions, actual linked-field readback, n8n correlation, runtime and user UI checks remain pending. No approved workflow.",
+    "No interest implies no personalized outreach; current downstream sales preparation requires linked business IDs resolved by trusted reader. No update-interest feature added."
+  ]
+}

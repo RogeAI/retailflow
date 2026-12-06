@@ -1,0 +1,548 @@
+{
+  "workflow": "WF-CS-01",
+  "version": "0.1",
+  "date": "2026-12-03",
+  "localRuntime": "v24.22.3",
+  "checks": [
+    {
+      "id": "CS1-01",
+      "name": "Generated default-off initializer ignores public enable/scope claims",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-02",
+      "name": "Stable event/conversation/reply UUIDv5 match independent Python reference",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-03",
+      "name": "English product answer uses gross price/stock/current public facts and one send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-04",
+      "name": "Hebrew price question renders Hebrew labels with unchanged source facts",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-05",
+      "name": "English shipping answer contains exact approved language passage",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-06",
+      "name": "Hebrew warranty answer uses exact Hebrew policy",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-07",
+      "name": "Mixed policy and product question requires both verified evidence groups",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-08",
+      "name": "Three distinct policy topics are individually retrieved and required",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-09",
+      "name": "More than three policy topics clarifies without retrieval or model",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-10",
+      "name": "Greeting is deterministic without data/model calls",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-11",
+      "name": "Unknown or gibberish enquiry requests clarification",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-12",
+      "name": "Contact/card/password/health input declines before data/model",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-13",
+      "name": "Personal order or mutation request has no business access",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-14",
+      "name": "Group/channel message is ignored with no outbound activity",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-15",
+      "name": "Bot sender, mismatched sender or nonallowlisted synthetic audience ignored",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-16",
+      "name": "Edited, forwarded, reply and attachment payloads are not processed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-17",
+      "name": "Invalid provider IDs/update envelope ignored",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-18",
+      "name": "Stale or future provider events cannot create a response",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-19",
+      "name": "Empty/oversized/control-character text ignored",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-20",
+      "name": "Public caller cannot select workflow/destination/scope",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-21",
+      "name": "Malformed model schema/prose/additional fields produce safe fallback",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-22",
+      "name": "Forged or stale reference cannot become an answer",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-23",
+      "name": "Wrong model language cannot override trusted language",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-24",
+      "name": "Nonanswer plans must contain no evidence refs",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-25",
+      "name": "Model escalation proposal cannot create a task without explicit request",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-26",
+      "name": "Explicit owner-review request receives verified task acknowledgement",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-27",
+      "name": "Pending owner notification is acknowledged separately in Hebrew",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-28",
+      "name": "Failed escalation never claims task creation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-29",
+      "name": "Verified escalation rate-limit rejection has its own safe acknowledgement",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-30",
+      "name": "Forged task ID or inconsistent notification result is refused",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-31",
+      "name": "Escalation urgency and task context stay deterministic and minimized",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-32",
+      "name": "Empty vector results produce unavailable without model-memory answer",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-33",
+      "name": "Altered approved policy text rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-34",
+      "name": "Foreign/stale/private policy metadata rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-35",
+      "name": "Opposite-language-only policy results cannot ground answer",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-36",
+      "name": "Duplicate retrieval and excessive result count rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-37",
+      "name": "Missing/nonfinite retrieval scores never establish policy evidence",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-38",
+      "name": "Stale catalogue snapshot fails before model",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-39",
+      "name": "Future catalogue snapshot fails before model",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-40",
+      "name": "Private or extra catalogue fields rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-41",
+      "name": "Altered product fact/digest rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-42",
+      "name": "Duplicate/excess catalogue products rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-43",
+      "name": "Negative/fractional/unsafe gross price or stock rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-44",
+      "name": "Wireless keyboard claim cannot select verified wired keyboard",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-45",
+      "name": "Verified wireless mouse remains eligible catalogue option",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-46",
+      "name": "Model cannot substitute unrelated product for explicit requested ID",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-47",
+      "name": "Stock freshness rechecked after model/recovery before mutation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-48",
+      "name": "Recovery API outage prevents customer send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-49",
+      "name": "Execution readback must match native execution ID",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-50",
+      "name": "Execution readback must match native workflow ID",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-51",
+      "name": "Successful progress setting without stored context is insufficient",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-52",
+      "name": "Redacted/missing data or nonrunning execution refuses side effect",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-53",
+      "name": "Tampered stored prepared content cannot pass hash/identity check",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-54",
+      "name": "Unverified escalation original context prevents task call",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-55",
+      "name": "Escalation and final reply have distinct persisted preparation proofs",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-56",
+      "name": "Busy reply lock never sends",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-57",
+      "name": "Completed reply journal replay acknowledges without resend",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-58",
+      "name": "Conflicting reply event fingerprint never sends",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-59",
+      "name": "Unknown reply freeze retains lock and sends nothing",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-60",
+      "name": "Already recorded reply intent is never permission to resend",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-61",
+      "name": "Unknown send retains lock and never reports confirmed or retries",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-62",
+      "name": "Destination/bot/text/date/message/markup mismatches refuse confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-63",
+      "name": "Unknown confirmation or finish cannot report reply confirmed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-64",
+      "name": "Whole deterministic reply is HTML-escaped and expected provider text stays plain",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-65",
+      "name": "Oversized combined details use explicit compact response under 3500 chars",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-66",
+      "name": "Actual tagged progress helper swallows persistence error, validating need for readback gate",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-67",
+      "name": "Actual tagged chain formatter returns unwrapped parsed plan",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-68",
+      "name": "Exact generated Code loop executes with native crypto and indexed Dispatch history stub",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-69",
+      "name": "Broken native run association fails closed before further actions",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-70",
+      "name": "Fixed own API/identity config and each deployment guard are enforced",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS1-S01",
+      "name": "Twenty-node inactive graph, native parameters, no credentials/tools/retries and persistence settings",
+      "level": "Static",
+      "result": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalPass": 70,
+    "staticPass": 1,
+    "failed": 0,
+    "targetRuntimePass": 0
+  },
+  "limitations": [
+    "Generated Code/pure coordinator and native crypto run locally with mocked child workflows, model plans, vector results, execution API and Telegram messages.",
+    "Native Dispatch runIndex/history, provider text/HTML decoding, webhook identity, actual API persistence/retention/redaction/roles/concurrency and n8n import are not executed.",
+    "Actual tagged progress helper and chain formatter invoked with mocks; not a target n8n engine run.",
+    "No actual inference, embeddings/RAG retrieval, target platform, credentials, deployment or runtime evidence.",
+    "Exact source and candidate hashes plus upstream model/account/Cloud API access, manual recovery and synthetic audience validation required before enabling."
+  ],
+  "validationHistory": [
+    "Initial 70 functional and one static pass. Review preserved snapshot timestamp in compact output and skipped model call when no eligible product; same 70 cases rerun successfully, no duplicate count."
+  ],
+  "authoritativeReview": {
+    "id": "V-63",
+    "result": "Pass",
+    "date": "2026-12-03",
+    "scope": "Limited selected source/API/model-publication facts; installed account/runtime not verified",
+    "baseline": "n8n@2.49.8",
+    "sources": [
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Telegram/TelegramTrigger.node.ts",
+        "sha256": "dbd04a9d08429df1178facb2fcc3d9f59ab059d9482ff0c6aed4f42702d1a816"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/credentials/TelegramApi.credentials.ts",
+        "sha256": "d3b32adf059c0d3204b6dc39613b0b20f9a5c0d75d137f1886ba769498e5cdf1"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/ChainLlm.node.ts",
+        "sha256": "184b649e3e49ca798c9033aad901b2cb43d1d43dbc7df589bd86177e35ce3e51"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/methods/responseFormatter.ts",
+        "sha256": "b0522e27f18ae07f9ef37541eb1bfe39feb058fe16bcd0e003fd6fc67d4a761b"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/methods/config.ts",
+        "sha256": "d0c3acdf6a3877ba43af39b6f72d1207dc591771c5fa33d8500525b22bcd3284"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/llms/LMChatOpenAi/LmChatOpenAi.node.ts",
+        "sha256": "e4c0d1a02ce3e6e22348a20d63d9cce0e9e8aff3c7fcd0e8cf52915a6dee3ab3"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/output_parser/OutputParserStructured/OutputParserStructured.node.ts",
+        "sha256": "243ffa091b0fb005543d9c0b344124d8bcc46b83c8e6eb53e2b19318965acdbe"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/vector_store/VectorStoreInMemory/VectorStoreInMemory.node.ts",
+        "sha256": "4395a6de7cfa49b36f3d01c0eb11ff053050fad12ca2cab6e4c8715de7439bf7"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/execution-lifecycle/save-execution-progress.ts",
+        "sha256": "df1c042e694a34b1b41190eed014853be7ab262219dd17be3afde07b11655f91"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/public-api/v1/controllers/executions.public.controller.ts",
+        "sha256": "ebe701544c1d3f24eed8e0918763bc2cff74709e52551aba61b56c1a7bf84ae7"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/public-api/v1/handlers/executions/spec/paths/getExecution.generated.yml",
+        "sha256": "b776d30a08dd56bde3dd0f446ade3915478df3ebd367e6081868b99273d05520"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/N8n/v1/ExecutionDescription.ts",
+        "sha256": "47055a90c3740ba1c4e707bcfa9776902e0757a017367499bce122022c19340e"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/credentials/N8nApi.credentials.ts",
+        "sha256": "73053c91bf1fb0cfe5cdc7686b264ee78659d4641e8a395bd913d3f307bf5b8c"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/ai-utilities/src/utils/vector-store/createVectorStoreNode/operations/loadOperation.ts",
+        "sha256": "c3d8c8543532cb83649cc359ad47ca7c937aa2c389ff1610d035e5719fa58982",
+        "reuse": "Previously retrieved tagged source; no target rerun"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/embeddings/EmbeddingsOpenAI/EmbeddingsOpenAi.node.ts",
+        "sha256": "8486a771cb142a00067cd95053db3c6df72a93f17e393a69b4d66251545d67cd",
+        "reuse": "Previously retrieved tagged source; no target rerun"
+      }
+    ],
+    "urls": [
+      "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "https://docs.n8n.io/build/manage-workflows/configure-workflow-settings.md",
+      "https://docs.n8n.io/deploy/host-n8n/configure-n8n/scaling/manage-execution-data.md",
+      "https://docs.n8n.io/connect/n8n-api/authentication.md",
+      "https://docs.n8n.io/build/work-with-data/transform-data/expression-reference/nodeoutputdata.md",
+      "https://docs.n8n.io/build/code-in-n8n/use-built-in-shortcuts/n8n-metadata.md"
+    ],
+    "facts": [
+      "Telegram Trigger 1.3 uses native secret header check, Message update selection and configured chat/user restrictions; actual bot/webhook verification still required.",
+      "Chain 1.9 returns unwrapped parsed objects and may omit explicit output pairedItem; chosen single sequential loop uses Dispatch.all(0,$runIndex), not an assumed item link.",
+      "Simple Vector Store load returns document/score and pairedItem per input; exact language/text/metadata validation is required. Volatile/shared memory is not durable readiness.",
+      "Source saveExecutionProgress catches persistence failures without propagating them: local source invocation observed this behavior; readback must independently prove expected context exists.",
+      "GET /executions/{integer executionId}?includeData=true uses execution:read scope; missing/oversized/redacted data fails closed. Public API unavailable on free trial; target plan not checked.",
+      "Native n8n Get exposes includeData via oddly named activeWorkflows option; native credential test calls credentials/schema/n8nApi. Header-auth HTTP permits exact read-only scope/own URL, full status, bounded timeout and disabled redirects.",
+      "Native Telegram send defaults parsing/attribution; explicit HTML plus escaping entire deterministic text preserves intended plain visible reply by design, actual provider decoding not executed.",
+      "Official gpt-6-luna model page lists Responses and structured outputs; actual API account access/model inference not attempted. Responses store=false via selected extraBody pass-through, no tools or conversation context."
+    ]
+  },
+  "artifactSha256": {
+    "WF-CS-01_v0.1.json": "59e219d83f8aed1952955472340076c801b080265e0d804717cf8d710efbd203",
+    "Conversation_v0.1.js": "d32f9b5341060abe0c82d669f2be77aa3dc8120ba66cf448bea917386ad66945",
+    "WF-CS-01_Offline_Verification_v0.1.js": "f3a92c747f733475192748581aa5595e69d77407a1b2e6f50f6b8a35d9144af3",
+    "WF-CS-01_Source_Fixture_v0.1.json": "e4559bd5bc1273a3bca3af514e5339fe833a5182836541c8915eba2585eb32ee",
+    "WF-CS-01_Design_v0.1.svg": "84acc7ab16c36c1269035c5dab0b6b44eff9f3e095a1c02b840dc956551c43c4",
+    "Policy_Validation_v0.1.js": "b30f6dc550ec98c92589075d67133d1ba7899750906c98ed38846003f874906f",
+    "Approved_Policy_Manifest_v1.0.json": "cfa5c1749858dc0ad6847ed145c9e5ba613faa040c7e801f9ee483d8f3190c9b"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "version": "0.1",
+  "date": "2026-12-06",
+  "scope": "React + TypeScript eight-screen migration, same-origin Python API, isolated local/review transports",
+  "versions": {
+    "README.md": "0.5",
+    "docs/Product_Requirements.md": "1.5",
+    "docs/Solution_Architecture.md": "0.14",
+    "docs/Database_Design.md": "0.13",
+    "docs/Workflow_Design.md": "0.36",
+    "docs/AI_Agent_Design.md": "0.21",
+    "docs/Implementation_Guide.md": "0.4",
+    "docs/Demonstration_Guide.md": "0.4",
+    "testing/Test_Strategy.md": "0.4",
+    "testing/Test_and_Verification.xlsx": "0.41"
+  },
+  "checks": {
+    "authority": {
+      "status": "Pass",
+      "accessDate": "2026-12-06",
+      "sources": [
+        "https://react.dev/learn",
+        "https://www.typescriptlang.org/docs/handbook/react.html",
+        "https://vite.dev/guide/",
+        "https://fastapi.tiangolo.com/tutorial/testing/",
+        "https://starlette.dev/middleware/",
+        "https://docs.authlib.org/en/latest/oauth2/client/web/"
+      ],
+      "scope": "Framework, event, session, HTTP, OIDC/PKCE interfaces and installed packages; not provider login evidence"
+    },
+    "static": {
+      "status": "Pass",
+      "checks": [
+        "TypeScript noEmit",
+        "Vite review and connected builds",
+        "Connected JS omits retailflow-review-v2 and review-api chunk",
+        "Original erp_client.py and demo_gateway.py byte parity",
+        "Workbook all stored formulas,7 sheets,7 tables,7 merged regions,4 conditional-format groups,4 validations,6 freeze panes retained; evidence table extends A4:K990",
+        "Authored workbook formula and worksheet-order checks"
+      ],
+      "warnings": [
+        "Lucide module-level use client ignored by bundler",
+        "Starlette/Authlib httpx deprecation warnings; pinned tests pass"
+      ]
+    },
+    "functional": {
+      "status": "Pass",
+      "python": {
+        "command": "python -m unittest discover -s server -p test*.py",
+        "total": 69,
+        "existingRegressions": 57,
+        "newApiCases": 12,
+        "pythonVersion": "3.12",
+        "scope": "CSRF/origin/body/cookie; all8reads; mandatory review/receipt; create/update/duplicate; consent/date/conversion/unsubscribe; reserve/pay/cancel/stock/finance; rollback; restore/no replay; isolation; live unauthorised fail-closed"
+      },
+      "reviewTypeScript": {
+        "command": "node tests/review-api.test.ts",
+        "status": "Pass",
+        "unit": "one grouped assertion suite, not69 additional tests"
+      },
+      "connectedHttp": {
+        "status": "Pass",
+        "scope": "Packaged connected frontend index and2assets served by real local Uvicorn process; no review adapter in JS; cookie/CSRF session and same-origin dashboard returned77700ag"
+      },
+      "browser": {
+        "status": "Pass",
+        "scope": "All8pages desktop local browser review; actual customer create via receipt download/acknowledgement/submit; lead consent date2026-11-25; Monitor quote599+107.82VAT=706.82; finance/tab/task views; stock chat99/98/100; no forbidden presentation wording; no horizontal overflow at inspected desktop width"
+      }
+    }
+  },
+  "requirementLinks": [
+    "ARCH-03",
+    "ARCH-09",
+    "UI-01",
+    "UI-02",
+    "UI-03",
+    "UI-04",
+    "UI-05",
+    "UI-06",
+    "UI-07",
+    "UI-08"
+  ],
+  "workbookCheckIds": [
+    "REACT-A01",
+    "REACT-S01",
+    "REACT-F01",
+    "REACT-F02",
+    "REACT-B01"
+  ],
+  "sourceHashes": {
+    "erp_client.py": {
+      "sha256": "2530b043e774d67d86d1612ea5e7761fd5e29129b2a43c4c4ca4f7a1399c49e6",
+      "predecessorByteIdentical": true
+    },
+    "demo_gateway.py": {
+      "sha256": "192f773b929790b4e4dcbfb71601189a2b498b42d3c9d05632739943bfb6d342",
+      "predecessorByteIdentical": true
+    },
+    "application/.gitignore": "2dff485c706b509927452a821e6382bc668c38f05a3d134332ba16388188eab4",
+    "application/README.md": "77efc759e9616cc697622e33146757eca78217ffbe03d608869ea5e28fee16ca",
+    "application/Start_RetailFlow.cmd": "5ca8bd7a71c49a8db2103f4f68073a02f9248d838c08586edae5b3c979c0cdff",
+    "application/dist/assets/index-BP0MH5jW.js": "fb65c47e3010954e2b8eeba71e25d99c6d86d9ab0420b14732d93279be26905d",
+    "application/dist/assets/index-U2pTnEAX.css": "c8fe3a40e452c2a456fbbad6f1ca67167af467a909f03d48d2918d2ac2a4f356",
+    "application/dist/index.html": "9a8b32e11b814e7ed044512ef710a1d08398327fa7685d4c1e6f7e3083e28528",
+    "application/index.html": "449bf163b57b8c0cb30248374b877c16272ccea1b5398f3a56b44824654120eb",
+    "application/package-lock.json": "0edc631475a2a70f5277d40701ea3aa4cdc53b297291eb5281afe9bd1480636c",
+    "application/package.json": "660a0e985720781d129e1a03225e6ed71ff2af2892ce9eda6772ce70977a1360",
+    "application/requirements.txt": "e27baeed14ae111e4e1d2c5e594c65f027590a11978b0a4b27dd0f6f2d8e4573",
+    "application/server/api.py": "90438a29c4cf6adc7a2e69c1ee2d0d5740afd04fcbdcb1504906ed5eb0b73f6d",
+    "application/server/demo_gateway.py": "192f773b929790b4e4dcbfb71601189a2b498b42d3c9d05632739943bfb6d342",
+    "application/server/erp_client.py": "2530b043e774d67d86d1612ea5e7761fd5e29129b2a43c4c4ca4f7a1399c49e6",
+    "application/server/owner_read_fixture.json": "9e40c45ee810dd2ba6ee70e85f094fea3edd019498d17dcda3a321f6aa031058",
+    "application/server/requirements.txt": "e27baeed14ae111e4e1d2c5e594c65f027590a11978b0a4b27dd0f6f2d8e4573",
+    "application/server/run.py": "62c1bb9badb56c9b7b01b405f408e692cf5238ea4d5c2adef1a2cca84edc3705",
+    "application/server/test_api.py": "37267458055c79504b37154c87320ea3682ad19fd8a28db5c0391a10b025083c",
+    "application/server/test_app_contract.py": "fb3f3eac24c3c530ff8aa5882b775c858684def18b53018a4ccdd788d40cfe4a",
+    "application/server/test_owner_read_contract.py": "8c5f49a4601a5147c573bd0af437f2355f4589d228341cfe0c5c0855b09354b1",
+    "application/server/test_recovery_contract.py": "fabfb6492fba3e3e9a6e4fc2fd31693f758461452b42b26c71d9460aedd64d41",
+    "application/server.env.example": "f7a03ebbaa55373048d4e96f8b16fdc41e809a47a1e064c12c617d528d36c035",
+    "application/src/App.tsx": "1fceaa8eebb26b64e746cbfe782bed7fd1c0aeea19e50fc1f57e9a04ae6d30f7",
+    "application/src/Dashboard.tsx": "da6ec8a9891e5d82ec7f4a6cffcddd757af468c652206869a562228e2beb3aa2",
+    "application/src/api.ts": "dfb20d3ab294f82b286424f8d3ae1018c68e02f31a002e7cea6fa0a7fa3e352c",
+    "application/src/dashboard.ts": "b78510c7beb0f036afc92c2627e03d35d01febded38137db7201a18b443605ae",
+    "application/src/domain.ts": "33e41e1077ee7f3e24b541e9900b9ed3ee07020ee57b53befb32f69157083418",
+    "application/src/main.tsx": "35f6687f0047963874af0e81a5f450fd4c7508e519c9e1d8558c9b88ca5568a0",
+    "application/src/pages.tsx": "00c11ba16b07c7837d9efbc1eb794ba6370776fa40b2e9b273f8538b436cc26f",
+    "application/src/review-api.ts": "4927545d33a24cc1152e92593860b697bfcec17d84d1a1787eac1599eb4f5627",
+    "application/src/styles.css": "78b2912bf9e48d93aa2647bded9e5bf4395e262301e19c6bab0e4ebbafd74ac1",
+    "application/src/ui.tsx": "8dd88fa4aca96746d37a4ec864ec97e2a09157a9f26e729e1bed059c33bfc255",
+    "application/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "application/start_app.py": "c8ea68fb9fd15502340e22423ae8746f2027c137282e0c58b68533c88dfda3b9",
+    "application/tests/review-api.test.ts": "589d7c10028281a092b51245b9aa76328a1002cfbeac41b6bc610e68b7394c1b",
+    "application/tsconfig.json": "7747f52747a4e5f59d2e3d7fb518ce4f03a74695552b8c1a107279bba87123a4",
+    "application/vite.config.ts": "7afe813211207d13b11ced5201c226604e5e58dec81b68b3ad4e450bcaadd094"
+  },
+  "limitations": [
+    "No native n8n import/execution, external SQL/Airtable, provider delivery, real AI inference, payment or tax-document certification.",
+    "Real OIDC login/HTTPS deployment and Windows Python3.15.2 installation remain unverified.",
+    "Sample records are fixed historical data. Python records reset after process restart; hosted review persists in browser sessionStorage.",
+    "Local receipts never restore payloads or authorize replay. Manual acknowledgement is not proof of backend journal reconciliation.",
+    "30 formal cases and3existing open issues unchanged. Historical850 observations are not a new React end-to-end pass rate."
+  ],
+  "proportionality": "Shared React components and one HTTP adapter; original gateway/recovery classes reused unchanged. No new workflow family/business table/model/provider or automatic retry/recovery. Browser fixture is compiled only into review mode."
+}

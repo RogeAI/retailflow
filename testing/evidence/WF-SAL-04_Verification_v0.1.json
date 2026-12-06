@@ -1,0 +1,96 @@
+{
+  "workflow": "WF-SAL-04",
+  "version": "0.1",
+  "date": "2026-12-03",
+  "method": "Exact generated JS state machine executed in local V8 with synthetic Airtable records and simulated CORE responses, injected test digest/UUID. No live n8n, SQL or provider. Exact initializer default-off and all Code bodies compiled.",
+  "tests": [
+    {
+      "id": "SAL4-01",
+      "scope": "New customer created under frozen two-step plan; exact lead link verified and journal completed",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-02",
+      "scope": "Existing unique matching customer reused; no customer creation or overwrite",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-03",
+      "scope": "Conversion does not create consent, preserves history and clears due date; no order or payment",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-04",
+      "scope": "Owner confirmation, exact shape and UUIDv4 required; injection rejected before lock",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-05",
+      "scope": "Wrong lifecycle or pre-existing link cannot create customer",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-06",
+      "scope": "Duplicate email or conflicting name rejects without effects",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-07",
+      "scope": "Stable ID collision or duplicated lead identity rejects before write",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-08",
+      "scope": "Unknown write, bad readback, changed final lead or duplicate final customer holds",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-09",
+      "scope": "Unknown freeze and prior intent do not authorize writes",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-10",
+      "scope": "Completed replay correlated to original lead; busy/conflict never mutate",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-11",
+      "scope": "Incomplete provider snapshot rejects safely; uncertain finish never reports success",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-12",
+      "scope": "Default-off exact wrapper, graph/Code compilation, distinct IDs and no credentials or retry",
+      "level": "static",
+      "status": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalLogical": 11,
+    "static": 1,
+    "runtime": 0
+  },
+  "sources": [
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow",
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest",
+    "https://support.airtable.com/docs/getting-started-with-airtables-web-api",
+    "https://airtable.com/developers/web/api/field-model"
+  ],
+  "limitations": [
+    "Exact target node schemas, authenticated owner caller restrictions, actual provider field/linked record semantics, SQL, native crypto and cross-session original-effect reconstruction remain unverified. No actual business data or runtime.",
+    "Existing customer identity accepted only if normalized email and NFC normalized exact case-sensitive name agree. This conservative design choice requires owner review for mismatches; no automatic customer overwrite.",
+    "Full lead/customer normalized snapshots checked before/after; read cap 100 pages per table; no scope change. Generic journal replay returns original lead reference; durable recovery of partial create/link and verification of authorized replay against current business record remain blocking. Gateway not yet bound."
+  ]
+}

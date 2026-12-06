@@ -1,0 +1,10 @@
+node_modules/
+# The prebuilt connected dist/ directory is included in the release.
+.DS_Store
+
+__pycache__/
+*.pyc
+.venv/
+.env
+server/.env
+*.log

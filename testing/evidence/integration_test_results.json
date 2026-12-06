@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "id": "GAP-I01",
+      "name": "Confirmed stock mutation requests private maintenance with original operation locator",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-I02",
+      "name": "Reads, customer/task actions and rejected/unknown mutations do not schedule post-commit work",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-I03",
+      "name": "Unknown maintenance response preserves already confirmed business result",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-I04",
+      "name": "Internal maintenance initializer defaults to blocked",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-I05",
+      "name": "Private input accepts only the fixed purpose and opaque origin after configured gates",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-I06",
+      "name": "New controller kind is accepted as a parameterized internal acquire",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-I07",
+      "name": "Daily schedule has both original summary and stock-maintenance paths",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-I08",
+      "name": "Shared response correlation uses item ancestry rather than branch run counters",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-I09",
+      "name": "Scheduled stock entry validates the existing native 08:00 Israel envelope",
+      "result": "Pass"
+    }
+  ],
+  "limitations": "Prepared Code execution with synthetic node ancestry, configuration and native schedule data. No actual scheduler/engine/child workflow execution."
+}

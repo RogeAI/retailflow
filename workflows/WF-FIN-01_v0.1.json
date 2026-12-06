@@ -1,0 +1,56 @@
+{
+  "name": "WF-FIN-01 | Validate and calculate order",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "93207c4b-c1ef-46ab-8bb7-2078b94d9371",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "notes": "WF-FIN-01-N01. Internal trusted caller only. Explicit contract validation in next node.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function safe(n){\n  if(n>BigInt(Number.MAX_SAFE_INTEGER)||n<BigInt(Number.MIN_SAFE_INTEGER))throw Error(\"UNSAFE_INTEGER\");\n  return Number(n);\n}\n\nfunction amountToAgorot(v){\n  if(typeof v!==\"number\"&&typeof v!==\"string\")throw Error(\"INVALID_AMOUNT\");\n  const s=String(v);\n  if(!/^(0|[1-9]\\d*)(\\.\\d{1,2})?$/.test(s))throw Error(\"INVALID_AMOUNT\");\n  const [whole,frac=\"\"]=s.split(\".\");\n  return safe(BigInt(whole)*100n+BigInt(frac.padEnd(2,\"0\")));\n}\n\nfunction sum(a,b){return safe(BigInt(a)+BigInt(b))}\n\nfunction multiply(a,b){return safe(BigInt(a)*BigInt(b))}\n\nfunction normalizedLines(lines){\n  if(!Array.isArray(lines)||lines.length===0)throw Error(\"EMPTY_ORDER\");\n  const m={};\n  for(const l of lines){\n    if(!l||![\"PRD-001\",\"PRD-002\",\"PRD-003\"].includes(l.productId)||!Number.isSafeInteger(l.quantity)||l.quantity<=0)throw Error(\"INVALID_LINE\");\n    m[l.productId]=sum(m[l.productId]??0,l.quantity);\n  }\n  return Object.keys(m).sort().map(productId=>({productId,quantity:m[productId]}));\n}\n\nfunction stock(physical,reserved){\n  if(!Number.isSafeInteger(physical)||!Number.isSafeInteger(reserved)||physical<0||reserved<0||physical<reserved)throw Error(\"STOCK_INCONSISTENT\");\n  return physical-reserved;\n}\n\nfunction quote(lines,products,vatBps=1800){\n  if(!Number.isSafeInteger(vatBps)||vatBps<0||vatBps>10000)throw Error(\"INVALID_VAT_RATE\");\n  let net=0,cost=0;\n  const captured=normalizedLines(lines).map(l=>{\n    const p=products[l.productId];if(!p||p.status!==\"Active\")throw Error(\"INACTIVE_OR_MISSING_PRODUCT\");\n    if(l.quantity>stock(p.physical,p.reserved))throw Error(\"INSUFFICIENT_STOCK\");\n    const price=amountToAgorot(p.price),unitCost=amountToAgorot(p.cost);\n    const lineNet=multiply(l.quantity,price),lineCost=multiply(l.quantity,unitCost);\n    net=sum(net,lineNet);cost=sum(cost,lineCost);\n    return {...l,unitPriceAg:price,unitCostAg:unitCost,lineNetAg:lineNet};\n  });\n  const vat=safe((BigInt(net)*BigInt(vatBps)+5000n)/10000n);\n  return {lines:captured,subtotalAg:net,vatAg:vat,totalAg:sum(net,vat),costAg:cost,grossProfitAg:sum(net,-cost),vatBps};\n}\n\nfunction runQuote(items){\n  const keys=(x,k)=>x&&typeof x===\"object\"&&!Array.isArray(x)&&Object.keys(x).sort().join(\",\")===k.slice().sort().join(\",\");\n  const reply=(status,errorCode=null,data=null)=>[{json:{status,errorCode,data}}];\n  if(!Array.isArray(items)||items.length!==1||items[0]?.binary)return reply(\"unavailable\",\"INVALID_ITEM_COUNT\");\n  const p=items[0]?.json;\n  if(!keys(p,[\"lines\",\"products\",\"vatBps\"])||!Array.isArray(p.lines)||p.lines.length<1||p.lines.length>100||p.lines.some(x=>!keys(x,[\"productId\",\"quantity\"])))return reply(\"rejected\",\"INVALID_REQUEST\");\n  if(p.vatBps!==1800)return reply(\"unavailable\",\"VAT_CONFIGURATION\");\n  const ids=[\"PRD-001\",\"PRD-002\",\"PRD-003\"];\n  if(!keys(p.products,ids))return reply(\"unavailable\",\"INCOMPLETE_CATALOGUE\");\n  try{\n    for(const id of ids){\n      const v=p.products[id];\n      if(!keys(v,[\"status\",\"physical\",\"reserved\",\"price\",\"cost\"])||![\"Active\",\"Inactive\"].includes(v.status))throw Error(\"INVALID_CATALOGUE\");\n      stock(v.physical,v.reserved);amountToAgorot(v.price);amountToAgorot(v.cost);\n    }\n  }catch{return reply(\"unavailable\",\"INVALID_SNAPSHOT\")}\n  if(p.lines.some(x=>!ids.includes(x.productId)||!Number.isSafeInteger(x.quantity)||x.quantity<=0))return reply(\"rejected\",\"INVALID_LINE\");\n  try{return reply(\"ok\",null,quote(p.lines,p.products,p.vatBps))}\n  catch(e){\n    if([\"INSUFFICIENT_STOCK\",\"INACTIVE_OR_MISSING_PRODUCT\",\"UNSAFE_INTEGER\"].includes(e.message))return reply(\"rejected\",e.message);\n    return reply(\"unavailable\",\"CALCULATION_FAILURE\");\n  }\n}\n\nreturn runQuote($input.all());"
+      },
+      "id": "e246c89c-64c0-432d-ada0-1f2594204222",
+      "name": "Validate and calculate quote",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        0
+      ],
+      "retryOnFail": false,
+      "notes": "WF-FIN-01-N02. Includes N03 return. No external effects; caller owns lock.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Validate and calculate quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

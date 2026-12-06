@@ -1,0 +1,321 @@
+{
+  "workflow": "WF-CS-02",
+  "version": "0.1",
+  "date": "2026-12-03",
+  "targetSourceBaseline": "n8n@2.49.8",
+  "implementation": "Prepared inactive candidate; target environment unverified",
+  "candidateSha1": "8a3aaebb002ddeb70a62d2190d7d966de5988509",
+  "checks": [
+    {
+      "id": "CS2-01",
+      "name": "Default-off guard rejects manually supplied authorization claims",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-02",
+      "name": "Controlled test-only guard override returns ten exact documents",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-03",
+      "name": "Ten unique approved bilingual pairs, no source administration",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-04",
+      "name": "Complete insertion acknowledgement accepted",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-05",
+      "name": "Missing passage denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-06",
+      "name": "Duplicate passage denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-07",
+      "name": "Foreign policy denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-08",
+      "name": "Stale version denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-09",
+      "name": "Altered approved text denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-10",
+      "name": "Wrong language identity denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-11",
+      "name": "Private metadata denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-12",
+      "name": "Empty text denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-13",
+      "name": "Wrong section denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-14",
+      "name": "Extra document denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-15",
+      "name": "Unexpected source denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-16",
+      "name": "Known text loader metadata accepted without changing text",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-17",
+      "name": "Unexpected split refused",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-18",
+      "name": "Full store audit produces ten fixtures",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-19",
+      "name": "Empty store/restart sentinel refused",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-20",
+      "name": "Inventory audit detects an eleventh foreign document",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-21",
+      "name": "All ten fixture observations pass but never set customer readiness",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-22",
+      "name": "Missing fixture result refused",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-23",
+      "name": "Invalid item correlation refused",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-24",
+      "name": "Opposite-language-only retrieval refuses answer",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-25",
+      "name": "Mixed-language hits select only exact requested language",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-26",
+      "name": "No trusted relevance decision refuses answer",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-27",
+      "name": "Incomplete multi-topic evidence refused",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-28",
+      "name": "Duplicate retrieval and malformed score refused",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-29",
+      "name": "Blank/oversized/control-character queries and unsupported language denied",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-30",
+      "name": "Valid boundary query accepted",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-31",
+      "name": "Tagged insertion handler performs one complete batch at size ten",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-32",
+      "name": "Repeat-clear hazard reproduced with undersized batch",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-33",
+      "name": "Cancelled partial batch cannot pass acknowledgement",
+      "result": "Pass",
+      "level": "Functional / logical"
+    },
+    {
+      "id": "CS2-S01",
+      "name": "JSON graph, Code compilation, supported types, flags and batch consistency",
+      "result": "Pass",
+      "level": "Static"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "file": "VectorStoreInMemory.node.ts",
+      "sha256": "4395a6de7cfa49b36f3d01c0eb11ff053050fad12ca2cab6e4c8715de7439bf7",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/vector_store/VectorStoreInMemory/VectorStoreInMemory.node.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "createVectorStoreNode.ts",
+      "sha256": "290c3ba662620d1c855bcd983bc0649db9237ec32fdee040271a311fc87a3a0d",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/ai-utilities/src/utils/vector-store/createVectorStoreNode/createVectorStoreNode.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "insertOperation.ts",
+      "sha256": "a5e9b6351b840bf5ee42fce23be5d18b2c4f67bbeed26c0a96242412d1b322d9",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/ai-utilities/src/utils/vector-store/createVectorStoreNode/operations/insertOperation.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "loadOperation.ts",
+      "sha256": "c3d8c8543532cb83649cc359ad47ca7c937aa2c389ff1610d035e5719fa58982",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/ai-utilities/src/utils/vector-store/createVectorStoreNode/operations/loadOperation.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "DocumentDefaultDataLoader.node.ts",
+      "sha256": "e78254fb555e5498ebd550f5d23137c2ee1cd89b650e2fb59062cd14be4c5ca8",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/document_loaders/DocumentDefaultDataLoader/DocumentDefaultDataLoader.node.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "n8n-json-loader.ts",
+      "sha256": "ec8bfeb8fcc7558dcdfc62f1b5208bda19721427af7e570124fd1eee22dadcfe",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/ai-utilities/src/utils/n8n-json-loader.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "MemoryVectorStoreManager.ts",
+      "sha256": "c64d3633f380c15925740efd8536dc98790d26d9d72e61a47fc143a1f4e4ec60",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/ai-utilities/src/utils/vector-store/MemoryManager/MemoryVectorStoreManager.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "EmbeddingsOpenAi.node.ts",
+      "sha256": "8486a771cb142a00067cd95053db3c6df72a93f17e393a69b4d66251545d67cd",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/embeddings/EmbeddingsOpenAI/EmbeddingsOpenAi.node.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "ManualTrigger.node.ts",
+      "sha256": "e97ec4f6c720a9f88509d155ffcafc3d9dc9a54d65bec0fbd19061b3c59885ba",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/ManualTrigger/ManualTrigger.node.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "Code.node.ts",
+      "sha256": "bca4313a0d5527f22a73e00d75d7f77e50784399f49e0d4cbb9d315345958b0d",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Code/Code.node.ts",
+      "accessDate": "2026-12-03"
+    },
+    {
+      "file": "helpers.ts",
+      "sha256": "1faaef073f60d5f305bdf5a321e1e1bb316a5ac2db3c8e7e086ee4f0510da0d7",
+      "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/ai-utilities/src/utils/helpers.ts",
+      "accessDate": "2026-12-03"
+    }
+  ],
+  "limitations": [
+    "No n8n import/execution, actual embedding, provider, SQL or customer agent use.",
+    "Tagged upstream insertion handler executed after type stripping; loader, embeddings, context and persistence are mocked.",
+    "Simple splitter and loader expression evaluation are source-reviewed, not executed in n8n.",
+    "Exact-text fixture semantic ranking and actual embedding model behavior require target-runtime validation.",
+    "Manual-trigger access isolation and maintenance suspension are operator prerequisites, not caller authentication implemented by Code.",
+    "Maintenance output is an observation only; current request validation and trusted topic relevance must be integrated in WF-CS-01."
+  ],
+  "counts": {
+    "functionalPass": 33,
+    "staticPass": 1,
+    "failed": 0,
+    "targetRuntimePass": 0
+  },
+  "authoritativeCheck": {
+    "id": "V-60",
+    "result": "Pass",
+    "scope": "Tagged-source configuration facts only; installed target and runtime unverified",
+    "sources": [
+      "https://github.com/n8n-io/n8n/releases/tag/n8n%402.49.8",
+      "https://developers.openai.com/api/docs/models/text-embedding-3-small",
+      "https://github.com/n8n-io/n8n-docs/blob/main/docs/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.vectorstoreinmemory.md"
+    ],
+    "facts": [
+      "Single insertion batch of ten avoids repeated clear in tagged handler",
+      "Loader expressionData + metadataValues serialization; simple splitter 1000/200",
+      "Vector typeVersion1.3, resourceLocator id key; load returns document/score/pairedItem",
+      "Embeddings typeVersion1.2, model and options",
+      "Global key and volatile memory; editor ACL remains deployment prerequisite"
+    ],
+    "limitations": "No actual target version, credentials, semantic retrieval or expression runner established."
+  },
+  "approvedSource": {
+    "filename": "Customer_Policy_v1.0.md",
+    "originalByteSha1": "d7d26814be311cb0305d10f1f315a894591fd43b",
+    "sourceTextPairsCompared": 10,
+    "exact": true
+  },
+  "localRuntime": "Node.js v24.22.3"
+}

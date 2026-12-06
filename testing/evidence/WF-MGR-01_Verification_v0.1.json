@@ -1,0 +1,570 @@
+{
+  "workflow": "WF-MGR-01 and existing manager.chat gateway binding",
+  "version": "0.1",
+  "date": "2026-12-03",
+  "localRuntime": "v24.22.3",
+  "luxon": "3.7.2",
+  "checks": [
+    {
+      "id": "M1-01",
+      "name": "All path-specific guards fail closed before data/model/effects",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-02",
+      "name": "App successful report uses existing K/M analytics, net profit and snapshot labels",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-03",
+      "name": "Hebrew owner report retains exact source values with Hebrew labels",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-04",
+      "name": "Query routing and minimal registry: sales",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-05",
+      "name": "Query routing and minimal registry: profit",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-06",
+      "name": "Query routing and minimal registry: inventory",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-07",
+      "name": "Query routing and minimal registry: products",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-08",
+      "name": "Query routing and minimal registry: receivables",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-09",
+      "name": "Query routing and minimal registry: leads",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-10",
+      "name": "Query routing and minimal registry: tasks",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-11",
+      "name": "Query routing and minimal registry: summary",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-12",
+      "name": "Multiple requested areas use one consistent shared summary read",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-13",
+      "name": "Greeting and unknown query return bounded help without data/model/Telegram",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-14",
+      "name": "English and Hebrew mutations decline before analytics/model",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-15",
+      "name": "Credentials, raw customer detail requests and email input decline",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-16",
+      "name": "App request extra authority, wrong scope/kind or UUID rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-17",
+      "name": "Empty, control or oversized input rejected before downstream calls",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-18",
+      "name": "Telegram private owner chat and sender both required",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-19",
+      "name": "Telegram rejects edits, forwarding, replies, attachments and unexpected envelope",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-20",
+      "name": "Telegram event IDs and timestamps are bounded",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-21",
+      "name": "Stable event/purpose identities, fresh delivery token and analytics ID",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-22",
+      "name": "Default day uses Israel local calendar rather than UTC day",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-23",
+      "name": "Inclusive dates use next local midnight, not fixed 24h",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-24",
+      "name": "Spring DST date has actual 23-hour Israel day",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-25",
+      "name": "Autumn DST date has actual 25-hour Israel day",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-26",
+      "name": "Leap year, max366-day bound, invalid dates and future/reversed periods",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-27",
+      "name": "Relative periods and Hebrew aliases resolve civil dates",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-28",
+      "name": "Ambiguous, unsupported and mixed period syntax clarifies without guessing",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-29",
+      "name": "Analytics rejects wrong operation/status/period, stale or future snapshots",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-30",
+      "name": "Analytics exact whitelist rejects customer PII, task titles and source costs",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-31",
+      "name": "Negative/fractional/unsafe metrics and incorrect ratios rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-32",
+      "name": "Stock identity, arithmetic and duplicate products rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-33",
+      "name": "All best-selling ties preserved; one missing tie refused",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-34",
+      "name": "Duplicate product display names retain positional public IDs",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-35",
+      "name": "Product quantity/name alignment and alert consistency fail closed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-36",
+      "name": "Lead cohort counts/status enumeration checked; retained unsubscribed conversion counted",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-37",
+      "name": "Zero denominator yields N/A and zero sales; no invented winners",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-38",
+      "name": "Historical captured costs permit negative gross profit/margin",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-39",
+      "name": "Safe integer boundary formatting does not lose integer agorot",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-40",
+      "name": "Model input excludes event/recovery IDs, raw task titles, costs and credentials",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-41",
+      "name": "Forged refs, missing metric, wrong language, additional prose or duplicates refused",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-42",
+      "name": "Model nonreport plans require empty refs; no arbitrary actions/tools",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-43",
+      "name": "Clarify/decline/unavailable actions use fixed workflow templates",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-44",
+      "name": "Recommendations are bounded verified review suggestions, never effects",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-45",
+      "name": "No low-stock recommendation without active verified low-stock condition",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-46",
+      "name": "Stale model completion refuses old report",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-47",
+      "name": "Unsafe source label/control/URL cannot enter report or model",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-48",
+      "name": "Long report produces explicit narrow-query prompt, never truncates facts",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-49",
+      "name": "Telegram performs proof before journaled exact private reply",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-50",
+      "name": "Telegram help also proves context before outbound delivery",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-51",
+      "name": "Missing or wrong saved context forbids acquire and send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-52",
+      "name": "Changed or duplicate persisted prepared context refuses delivery",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-53",
+      "name": "Completed delivery journal never resends same event",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-54",
+      "name": "Busy/running/conflict/unknown journal never blindly resumes",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-55",
+      "name": "Freeze or intent ambiguity holds owned operation with no send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-56",
+      "name": "Wrong provider chat/bot/text/date/message ID cannot confirm delivery",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-57",
+      "name": "Confirmation and finish ambiguity never claim success or resend",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-58",
+      "name": "Stale report before journal acquisition holds without delivery",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-59",
+      "name": "Whole reply HTML escaping retains plain visible business text",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-60",
+      "name": "Tampered outbound association stops with no state advance/effect",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-61",
+      "name": "Generated initializer guards remain false and cannot be enabled by request",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-62",
+      "name": "Generated app initializer can reach exact analytics request with test-only cfg",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-63",
+      "name": "Generated Dispatch/Apply uses exact indexed history, not pairedItem guess",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-64",
+      "name": "App never depends on Telegram delivery or execution readback flags",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-65",
+      "name": "Gateway manager ingress routes exact owner request to new existing action binding",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-66",
+      "name": "Gateway disabled, public scope, extra field and invalid message reject",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-67",
+      "name": "Gateway exact manager projection correlates original operation ID",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-68",
+      "name": "Gateway refuses mismatched ID, excess/private fields, bad timestamp or multiline controls",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-69",
+      "name": "Gateway failure envelopes never expose stale manager data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-70",
+      "name": "Gateway existing binding branches preserved and only manager binding added",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M1-S01",
+      "name": "Inactive manager/gateway graphs, native schemas, code completeness and minimal authority",
+      "level": "Static",
+      "result": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalPass": 70,
+    "staticPass": 1,
+    "failed": 0,
+    "targetRuntimePass": 0
+  },
+  "limitations": [
+    "Original generated code/native crypto/Luxon and existing analytics K/M functions executed locally. Provider/model/service/API/history responses are synthetic; no native n8n engine, model inference or target runtime.",
+    "Gateway source branches compared statically; targeted manager route exercised. Previous gateway/analytics tests not rerun or double-counted.",
+    "Native owner bot/caller/OIDC/HeaderAuth/editor access, timezone package/version, API plan, persistence/retention/redaction, original-context recovery and Telegram rendering remain unverified.",
+    "No autonomous tools or business mutation. Text intent/privacy rules are conservative and limited, not a universal semantic/DLP engine.",
+    "No actual data/SQL/provider/accounts/credentials/platform import/deployment or GitHub mutation."
+  ],
+  "authoritativeReview": {
+    "id": "V-64",
+    "result": "Pass",
+    "scope": "Limited primary source/API applicability review only; target runtime/account/version not verified.",
+    "date": "2026-12-03",
+    "baseline": "n8n@2.49.8",
+    "sources": [
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Telegram/TelegramTrigger.node.ts",
+        "sha256": "dbd04a9d08429df1178facb2fcc3d9f59ab059d9482ff0c6aed4f42702d1a816",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/credentials/TelegramApi.credentials.ts",
+        "sha256": "d3b32adf059c0d3204b6dc39613b0b20f9a5c0d75d137f1886ba769498e5cdf1",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/ChainLlm.node.ts",
+        "sha256": "184b649e3e49ca798c9033aad901b2cb43d1d43dbc7df589bd86177e35ce3e51",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/methods/responseFormatter.ts",
+        "sha256": "b0522e27f18ae07f9ef37541eb1bfe39feb058fe16bcd0e003fd6fc67d4a761b",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/chains/ChainLLM/methods/config.ts",
+        "sha256": "d0c3acdf6a3877ba43af39b6f72d1207dc591771c5fa33d8500525b22bcd3284",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/llms/LMChatOpenAi/LmChatOpenAi.node.ts",
+        "sha256": "e4c0d1a02ce3e6e22348a20d63d9cce0e9e8aff3c7fcd0e8cf52915a6dee3ab3",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/@n8n/nodes-langchain/nodes/output_parser/OutputParserStructured/OutputParserStructured.node.ts",
+        "sha256": "243ffa091b0fb005543d9c0b344124d8bcc46b83c8e6eb53e2b19318965acdbe",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/execution-lifecycle/save-execution-progress.ts",
+        "sha256": "df1c042e694a34b1b41190eed014853be7ab262219dd17be3afde07b11655f91",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/public-api/v1/controllers/executions.public.controller.ts",
+        "sha256": "ebe701544c1d3f24eed8e0918763bc2cff74709e52551aba61b56c1a7bf84ae7",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/public-api/v1/handlers/executions/spec/paths/getExecution.generated.yml",
+        "sha256": "b776d30a08dd56bde3dd0f446ade3915478df3ebd367e6081868b99273d05520",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/N8n/v1/ExecutionDescription.ts",
+        "sha256": "47055a90c3740ba1c4e707bcfa9776902e0757a017367499bce122022c19340e",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/credentials/N8nApi.credentials.ts",
+        "sha256": "73053c91bf1fb0cfe5cdc7686b264ee78659d4641e8a395bd913d3f307bf5b8c",
+        "reuse": "Previously source-verified tagged file reused unchanged; no duplicate functional count."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflow/ExecuteWorkflow.node.ts",
+        "sha256": "314ec700fd589b2611d287a0d8cea6796ca8f097a2bae206da59e244825bd29e",
+        "reuse": "Existing exact tagged source reused; version/parameter applicability reviewed."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflowTrigger/ExecuteWorkflowTrigger.node.ts",
+        "sha256": "33a80d36b51edcb2e7493567db2cc7b64afb4dfd3d2aa3a5e2e8d9ef557f084a",
+        "reuse": "Existing exact tagged source reused; version/parameter applicability reviewed."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Switch/V3/SwitchV3.node.ts",
+        "sha256": "ceae2b44ca89753059ecd2b0c517f137a64d34d1055db4d6f10572f682db8963",
+        "reuse": "Existing exact tagged source reused; version/parameter applicability reviewed."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/HttpRequest/V3/HttpRequestV3.node.ts",
+        "sha256": "30324fc788272324c127eaf518829736fbbc199a3ce306dc83e5942c85c5907b",
+        "reuse": "Existing exact tagged source reused; version/parameter applicability reviewed."
+      }
+    ],
+    "urls": [
+      "https://docs.n8n.io/build/work-with-data/handle-special-data-types/work-with-dates-and-times.md",
+      "https://moment.github.io/luxon/api-docs/index.html",
+      "https://docs.n8n.io/build/manage-workflows/configure-workflow-settings.md",
+      "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    ],
+    "facts": [
+      "Native Luxon DateTime supports explicit IANA zone/fromISO/fromMillis/local calendar plus/minus/startOf/toUTC; UTC conversion must follow local-day arithmetic. Official API currently documents 3.7.2.",
+      "Execute Workflow Trigger supports selected 1.1 passthrough input; callerPolicy none deliberately blocks inter-workflow calls until a real verified WF-APP-01 allowlist is configured. Role text is not authentication.",
+      "Telegram Trigger 1.3 filters message/chat/user; actual owner bot identity and native webhook secret remain deployment prerequisites. Separate owner credential never exposed to model.",
+      "Existing Chain1.9/model1.3/parser1.3 with no tools/auto-fix and native crypto/indexed Code pattern reused; no autonomous agent or tool provenance claim. Candidate model/account access remains unverified.",
+      "Existing source observation: progress saving may swallow persistence errors. Exact prepared context readback required before Telegram effect; retention/API/ACL/manual recovery remain unverified.",
+      "Existing native HTTP4.2 own-execution GET/no redirects and Telegram1.2 HTML/sendMessage settings reused. All provider/history/model calls in functional checks are mocked.",
+      "Actual existing WF-CORE-01 command validator accepts generated OWNER alert.send/SEND_ALERT commands, tested locally in M1-49. No SQL execution."
+    ],
+    "proportionality": "One existing analytics service; bounded prefetch alternative already permitted by Agent §4; no extra workflow IDs, tables, service, memory or autonomous tools. Original helper implements authority, strict contracts, bilingual templates and necessary effect recovery. Repeated helper embedding is required by isolated native Code nodes; no optional third-party runtime dependency. Luxon is native on target and explicit/pinned only for local replay."
+  },
+  "validationHistory": {
+    "initialDevelopmentFailure": "M1-60 exposed shared-reference aliasing in dispatch. Changed analytics call projection to a deep copy; same 70 cases rerun after correction. No failed draft or repeated pass added to final cumulative counts.",
+    "final": "70 functional, one static, V-64 limited source review; zero failures/target runtime. Exact hash replay required before upload.",
+    "visuals": "Both SVG design representations generated from exact node graph/config; rendered and visually inspected separately before delivery."
+  },
+  "artifactSha256": {
+    "Owner_Manager_v0.1.js": "78a3e98ff48c849c87e62a0eb0b595f4e13d6fd1e6636bf714420d487a600a38",
+    "WF-MGR-01_v0.1.json": "28b3969aca5d4dec66afdbe8c7f63d831644a4aa1cd8a26587340efbf59c6aa4",
+    "WF-MGR-01_Design_v0.1.svg": "835588f0b34c57d9d3578f03bbd9410ff42078738c3972e641de7c9e2b80f18b",
+    "WF-APP-01_v0.6.json": "052c7e5731da8244bd7108f3895ee8e2580c012ca2ad241edf90223366de6d27",
+    "WF-APP-01_Design_v0.6.svg": "e9a41f4c7e5696825ceccc945c6d645b9be629918d1f6f8ea57ebd56e64438d1",
+    "WF-MGR-01_Offline_Verification_v0.1.js": "d045aa4b67477e75930eb84f3e8bf7b00eec2875e75b3e086de6ce05f79538aa",
+    "WF-MGR-01_Offline_Dependencies_v0.1.json": "016f4f466ccb4eab99a8b2d5143e2821dfbbeea5d3b5979110067e626722f829",
+    "WF-MGR-02_v0.2.json": "9d79768169f9eb336dde63a11fcde46ac1404ab170628b75cc9a22cc88df73b9",
+    "WF-CORE-01_v0.1.json": "eeb4d1a61e04b4567915473582755e0a455420d22e47f0810e5bf6d0379bd0f2",
+    "WF-APP-01_v0.5.json": "d4e61479dc56685601518c2daf72ef38a76b0d0c7923626034bf0e5a42f02279"
+  }
+}

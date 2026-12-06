@@ -1,0 +1,522 @@
+{
+  "scope": "Local pure JS render and normalization using synthetic Airtable page fixtures. No actual provider or n8n call.",
+  "config": {
+    "baseId": "appaaaaaaaaaaaaaa",
+    "tableIds": {
+      "Customers": "tbl00000000000001",
+      "Products": "tbl00000000000002",
+      "Orders": "tbl00000000000003",
+      "OrderItems": "tbl00000000000004",
+      "InventoryMovements": "tbl00000000000005",
+      "FinancialDocuments": "tbl00000000000006",
+      "Payments": "tbl00000000000007",
+      "Tasks": "tbl00000000000008"
+    }
+  },
+  "pages": {
+    "Customers": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000001",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000001",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "CustomerID": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+                "Name": "Synthetic Customer",
+                "Email": "customer@example.invalid"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Products": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000002",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000011",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "ProductID": "PRD-001",
+                "Name": "Monitor",
+                "Category": "Accessories",
+                "Model": "Synthetic",
+                "Description": "Educational catalogue",
+                "UnitCost": 350,
+                "SellingPrice": 599,
+                "ReorderLevel": 10,
+                "Status": "Active"
+              }
+            },
+            {
+              "id": "rec00000000000012",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "ProductID": "PRD-002",
+                "Name": "Keyboard",
+                "Category": "Accessories",
+                "Model": "Synthetic",
+                "Description": "Educational catalogue",
+                "UnitCost": 45,
+                "SellingPrice": 89,
+                "ReorderLevel": 10,
+                "Status": "Active"
+              }
+            },
+            {
+              "id": "rec00000000000013",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "ProductID": "PRD-003",
+                "Name": "Mouse",
+                "Category": "Accessories",
+                "Model": "Synthetic",
+                "Description": "Educational catalogue",
+                "UnitCost": 35,
+                "SellingPrice": 69,
+                "ReorderLevel": 10,
+                "Status": "Active"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Orders": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000003",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000030",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "OrderID": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+                "CustomerID": [
+                  "rec00000000000001"
+                ],
+                "OrderDate": "2026-11-29T12:30:00.000Z",
+                "Status": "Paid",
+                "Subtotal": 777,
+                "VATRate": 18,
+                "VATAmount": 139.86,
+                "Total": 916.86
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "OrderItems": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000004",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000031",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "OrderItemID": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-001",
+                "OrderID": [
+                  "rec00000000000030"
+                ],
+                "ProductID": [
+                  "rec00000000000011"
+                ],
+                "Quantity": 1,
+                "UnitPrice": 599,
+                "UnitCost": 350,
+                "LineTotal": 599
+              }
+            },
+            {
+              "id": "rec00000000000032",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "OrderItemID": "OI-12345678-1234-4abc-8abc-1234567890ab-PRD-002",
+                "OrderID": [
+                  "rec00000000000030"
+                ],
+                "ProductID": [
+                  "rec00000000000012"
+                ],
+                "Quantity": 2,
+                "UnitPrice": 89,
+                "UnitCost": 45,
+                "LineTotal": 178
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "InventoryMovements": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000005",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000021",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "MovementID": "INIT-PRD-001",
+                "ProductID": [
+                  "rec00000000000011"
+                ],
+                "MovementType": "Initial",
+                "QuantityChange": 100,
+                "Date": "2026-11-29T12:30:00.000Z"
+              }
+            },
+            {
+              "id": "rec00000000000022",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "MovementID": "INIT-PRD-002",
+                "ProductID": [
+                  "rec00000000000012"
+                ],
+                "MovementType": "Initial",
+                "QuantityChange": 100,
+                "Date": "2026-11-29T12:30:00.000Z"
+              }
+            },
+            {
+              "id": "rec00000000000023",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "MovementID": "INIT-PRD-003",
+                "ProductID": [
+                  "rec00000000000013"
+                ],
+                "MovementType": "Initial",
+                "QuantityChange": 100,
+                "Date": "2026-11-29T12:30:00.000Z"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "FinancialDocuments": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000006",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000034",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "DocumentID": "DOC-12345678-1234-4abc-8abc-1234567890ab-INV",
+                "DocumentNumber": 1,
+                "DocumentType": "Invoice",
+                "OrderID": [
+                  "rec00000000000030"
+                ],
+                "IssueDate": "2026-11-29T12:30:00.000Z",
+                "Amount": 777,
+                "VATAmount": 139.86,
+                "Total": 916.86,
+                "Status": "Pending render"
+              }
+            },
+            {
+              "id": "rec00000000000035",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "DocumentID": "DOC-12345678-1234-4abc-8abc-1234567890ab-TAX",
+                "DocumentNumber": 1,
+                "DocumentType": "Tax invoice",
+                "OrderID": [
+                  "rec00000000000030"
+                ],
+                "PaymentID": [
+                  "rec00000000000033"
+                ],
+                "IssueDate": "2026-11-29T12:30:00.000Z",
+                "Amount": 777,
+                "VATAmount": 139.86,
+                "Total": 916.86,
+                "Status": "Pending render"
+              }
+            },
+            {
+              "id": "rec00000000000036",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "DocumentID": "DOC-12345678-1234-4abc-8abc-1234567890ab-REC",
+                "DocumentNumber": 1,
+                "DocumentType": "Receipt",
+                "OrderID": [
+                  "rec00000000000030"
+                ],
+                "PaymentID": [
+                  "rec00000000000033"
+                ],
+                "IssueDate": "2026-11-29T12:30:00.000Z",
+                "Amount": 777,
+                "VATAmount": 139.86,
+                "Total": 916.86,
+                "Status": "Pending render"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Payments": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000007",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": [
+            {
+              "id": "rec00000000000033",
+              "createdTime": "2026-11-29T12:30:00.000Z",
+              "fields": {
+                "PaymentID": "PAY-12345678-1234-4abc-8abc-1234567890ab",
+                "OrderID": [
+                  "rec00000000000030"
+                ],
+                "Amount": 916.86,
+                "PaymentMethod": "Simulated",
+                "PaymentDate": "2026-11-29T12:30:00.000Z",
+                "Status": "Confirmed",
+                "Reference": "32345678-1234-4abc-8abc-1234567890ab"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "Tasks": [
+      {
+        "request": {
+          "method": "GET",
+          "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000008",
+          "query": {
+            "pageSize": 100,
+            "returnFieldsByFieldId": false
+          }
+        },
+        "statusCode": 200,
+        "body": {
+          "records": []
+        }
+      }
+    ]
+  },
+  "documents": [
+    {
+      "documentId": "DOC-12345678-1234-4abc-8abc-1234567890ab-INV",
+      "documentNumber": 1,
+      "type": "Invoice",
+      "issueDate": "2026-11-29T12:30:00.000Z",
+      "orderId": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "orderDate": "2026-11-29T12:30:00.000Z",
+      "orderStatus": "Paid",
+      "status": "Pending render",
+      "recordId": "rec00000000000034",
+      "documentURL": null,
+      "customerId": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+      "customerName": "Synthetic Customer",
+      "recipient": "customer@example.invalid",
+      "subtotalAg": 77700,
+      "vatAg": 13986,
+      "totalAg": 91686,
+      "vatBps": 1800,
+      "items": [
+        {
+          "productId": "PRD-001",
+          "quantity": 1,
+          "unitPriceAg": 59900,
+          "lineTotalAg": 59900
+        },
+        {
+          "productId": "PRD-002",
+          "quantity": 2,
+          "unitPriceAg": 8900,
+          "lineTotalAg": 17800
+        }
+      ],
+      "paymentDate": null,
+      "paymentId": null
+    },
+    {
+      "documentId": "DOC-12345678-1234-4abc-8abc-1234567890ab-TAX",
+      "documentNumber": 1,
+      "type": "Tax invoice",
+      "issueDate": "2026-11-29T12:30:00.000Z",
+      "orderId": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "orderDate": "2026-11-29T12:30:00.000Z",
+      "orderStatus": "Paid",
+      "status": "Pending render",
+      "recordId": "rec00000000000035",
+      "documentURL": null,
+      "customerId": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+      "customerName": "Synthetic Customer",
+      "recipient": "customer@example.invalid",
+      "subtotalAg": 77700,
+      "vatAg": 13986,
+      "totalAg": 91686,
+      "vatBps": 1800,
+      "items": [
+        {
+          "productId": "PRD-001",
+          "quantity": 1,
+          "unitPriceAg": 59900,
+          "lineTotalAg": 59900
+        },
+        {
+          "productId": "PRD-002",
+          "quantity": 2,
+          "unitPriceAg": 8900,
+          "lineTotalAg": 17800
+        }
+      ],
+      "paymentDate": "2026-11-29T12:30:00.000Z",
+      "paymentId": "PAY-12345678-1234-4abc-8abc-1234567890ab"
+    },
+    {
+      "documentId": "DOC-12345678-1234-4abc-8abc-1234567890ab-REC",
+      "documentNumber": 1,
+      "type": "Receipt",
+      "issueDate": "2026-11-29T12:30:00.000Z",
+      "orderId": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "orderDate": "2026-11-29T12:30:00.000Z",
+      "orderStatus": "Paid",
+      "status": "Pending render",
+      "recordId": "rec00000000000036",
+      "documentURL": null,
+      "customerId": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+      "customerName": "Synthetic Customer",
+      "recipient": "customer@example.invalid",
+      "subtotalAg": 77700,
+      "vatAg": 13986,
+      "totalAg": 91686,
+      "vatBps": 1800,
+      "items": [
+        {
+          "productId": "PRD-001",
+          "quantity": 1,
+          "unitPriceAg": 59900,
+          "lineTotalAg": 59900
+        },
+        {
+          "productId": "PRD-002",
+          "quantity": 2,
+          "unitPriceAg": 8900,
+          "lineTotalAg": 17800
+        }
+      ],
+      "paymentDate": "2026-11-29T12:30:00.000Z",
+      "paymentId": "PAY-12345678-1234-4abc-8abc-1234567890ab"
+    }
+  ],
+  "checks": [
+    {
+      "id": "DOC-01",
+      "description": "All three financial document types render Hebrew RTL and education warning",
+      "pass": true
+    },
+    {
+      "id": "DOC-02",
+      "description": "Captured totals and VAT rendered exactly",
+      "pass": true
+    },
+    {
+      "id": "DOC-03",
+      "description": "Tax invoice and receipt require confirmed linked payment",
+      "pass": true
+    },
+    {
+      "id": "DOC-04",
+      "description": "No internal costs or email in document",
+      "pass": true
+    },
+    {
+      "id": "DOC-05",
+      "description": "HTML injection safely escaped",
+      "pass": true
+    },
+    {
+      "id": "DOC-06",
+      "description": "Inconsistent amounts rejected",
+      "pass": true
+    },
+    {
+      "id": "DOC-07",
+      "description": "Cancelled unpaid invoice explicitly marked no payment due",
+      "pass": true
+    },
+    {
+      "id": "DOC-08",
+      "description": "Malformed recipient and duplicate series rejected",
+      "pass": true
+    },
+    {
+      "id": "DOC-09",
+      "description": "Renderer deterministic for fixed approved snapshot",
+      "pass": true
+    }
+  ]
+}

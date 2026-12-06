@@ -1,0 +1,441 @@
+{
+  "name": "WF-SAL-01 | Lead registration and consent management",
+  "nodes": [
+    {
+      "name": "Internal input",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        260
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000001"
+    },
+    {
+      "name": "Initialize lead operation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        260
+      ],
+      "parameters": {
+        "jsCode": "function normalizeLeadEmail(v){\n  if(typeof v!==\"string\")throw Error(\"INVALID_EMAIL\");\n  const s=v.trim().toLowerCase();\n  if(s.length>254||!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(s)||s.split(\"@\")[0].length>64||s.split(\"@\")[0].split(\".\").some(x=>!x)||s.split(\"@\")[1].split(\".\").some(x=>x.startsWith(\"-\")||x.endsWith(\"-\")||x.length>63))throw Error(\"INVALID_EMAIL\");\n  return s;\n}\n\n\nconst M=(function leadModel(normalizeLeadEmail){\n const kinds=[\"lead.register\",\"lead.update\",\"lead.unsubscribe\"],states=[\"New\",\"Contacted\",\"Interested\",\"Converted\",\"Follow-up required\",\"Not interested\",\"No response\",\"Unsubscribed\"];\n const obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x),exact=(x,k)=>obj(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));\n const assert=(x,m=\"INVALID_CONTRACT\")=>{if(!x)throw Error(m)},copy=x=>JSON.parse(JSON.stringify(x));\n const uuid=x=>typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][0-9a-f]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);\n const uuid4=x=>uuid(x)&&x[14]===\"4\",lid=x=>typeof x===\"string\"&&x.startsWith(\"LEAD-\")&&uuid(x.slice(5)),rec=x=>typeof x===\"string\"&&/^rec[A-Za-z0-9]{14}$/.test(x);\n const text=(x,n)=>{assert(typeof x===\"string\"&&x.trim().length>0&&x.length<=n&&!/[\\u0000-\\u001f\\u007f]/.test(x));return x.trim()};\n \n \n \n const date=x=>{assert(typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+\"T00:00:00Z\"))&&new Date(x+\"T00:00:00Z\").toISOString().slice(0,10)===x);return x};\n function canonical(x){if(x===null||typeof x===\"string\"||typeof x===\"boolean\"||Number.isSafeInteger(x))return JSON.stringify(x);if(Array.isArray(x))return \"[\"+x.map(canonical).join(\",\")+\"]\";assert(obj(x));return \"{\"+Object.keys(x).sort().map(k=>JSON.stringify(k)+\":\"+canonical(x[k])).join(\",\")+\"}\"}\n \n const hash=(d,x)=>{const s=d.hash(canonical(x));assert(typeof s===\"string\"&&/^[a-f0-9]{64}$/.test(s));return s};\n \n function interest(v){if(!Array.isArray(v)||v.length>3||new Set(v).size!==v.length||!v.every(x=>[\"PRD-001\",\"PRD-002\",\"PRD-003\"].includes(x)))throw Error(\"INVALID_PRODUCT_INTEREST\");return [...v].sort()}\n function input(r){\n  assert(exact(r,[\"operationId\",\"kind\",\"payload\",\"principalScope\"])&&uuid4(r.operationId)&&kinds.includes(r.kind)&&r.principalScope===\"OWNER\");\n  const p=r.payload;let q;\n  const consent=()=>{assert(typeof p.consent===\"boolean\");if(!p.consent){assert(p.consentDate===null&&p.consentSource===null);return {consent:false,consentDate:null,consentSource:null}}return {consent:true,consentDate:date(p.consentDate),consentSource:text(p.consentSource,500)}};\n  switch(r.kind){\n   case \"lead.register\":{const keys=[\"name\",\"email\",\"consent\",\"consentDate\",\"consentSource\"];assert(exact(p,keys)||exact(p,[...keys,\"productInterest\"]));const ids=interest(Object.hasOwn(p,\"productInterest\")?p.productInterest:[]);q={name:text(p.name,200),email:normalizeLeadEmail(p.email),...consent(),...(ids.length?{productInterest:ids}:{})};break;}\n   case \"lead.update\":assert(exact(p,[\"leadId\",\"consent\",\"consentDate\",\"consentSource\"])&&lid(p.leadId));q={leadId:p.leadId,...consent()};break;\n   default:assert(exact(p,[\"leadId\"])&&lid(p.leadId));q={leadId:p.leadId};\n  }\n  return {operationId:r.operationId,kind:r.kind,payload:q,principalScope:\"OWNER\"};\n }\n function config(c){assert(exact(c,[\"baseId\",\"tableId\",\"productTableId\"])&&/^app[A-Za-z0-9]{14}$/.test(c.baseId)&&/^tbl[A-Za-z0-9]{14}$/.test(c.tableId)&&/^tbl[A-Za-z0-9]{14}$/.test(c.productTableId)&&c.tableId!==c.productTableId)}\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n const result=(s,status,resultRef=null,errorCode=null)=>({stage:\"done\",result:{operationId:s.request?.operationId??null,status,resultRef,errorCode,postCommit:null}});\n function start(r,c,d){\n  const s={owned:false,request:{operationId:uuid4(r?.operationId)?r.operationId:null}};\n  if(c.enabled!==true||c.recoveryEvidenceVerified!==true)return result(s,\"unavailable\",null,\"CONFIGURATION_BLOCKED\");\n  try{const request=input(r);config(c.airtable);const token=d.uuid();assert(uuid(token)&&token!==request.operationId);\n   return {...s,request,token,fingerprint:hash(d,{schemaVersion:1,kind:request.kind,principalScope:\"OWNER\",payload:request.payload}),cfg:copy(c.airtable),stage:\"acquire\"};\n  }catch{return result(s,\"rejected\",null,\"INVALID_INPUT\")}\n }\n \n \n \n \n return {\n  start\n};\n})(normalizeLeadEmail);\nconst cfg={\"enabled\":false,\"recoveryEvidenceVerified\":false,\"airtable\":{\"baseId\":\"REPLACE_WITH_BASE_ID\",\"tableId\":\"REPLACE_WITH_LEADS_TABLE_ID\",\"productTableId\":\"REPLACE_WITH_PRODUCTS_TABLE_ID\"}};const x=$input.all();if(x.length!==1||x[0].binary)throw Error('INVALID_INPUT_CARDINALITY');if(!cfg.enabled||!cfg.recoveryEvidenceVerified)return [{json:M.start(x[0].json,cfg,{}),pairedItem:{item:0}}];const crypto=require('crypto');const dep={uuid:()=>crypto.randomUUID(),hash:v=>crypto.createHash('sha256').update(v,'utf8').digest('hex'),consentTime:v=>{const x=DateTime.fromISO(v,{zone:'Asia/Jerusalem'});if(!x.isValid||x.toISODate()!==v)throw Error('INVALID_CONSENT_DATE');return x.startOf('day').toUTC().toISO()}};return [{json:M.start(x[0].json,cfg,dep),pairedItem:{item:0}}];"
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000002"
+    },
+    {
+      "name": "Dispatch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        260
+      ],
+      "parameters": {
+        "jsCode": "function normalizeLeadEmail(v){\n  if(typeof v!==\"string\")throw Error(\"INVALID_EMAIL\");\n  const s=v.trim().toLowerCase();\n  if(s.length>254||!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(s)||s.split(\"@\")[0].length>64||s.split(\"@\")[0].split(\".\").some(x=>!x)||s.split(\"@\")[1].split(\".\").some(x=>x.startsWith(\"-\")||x.endsWith(\"-\")||x.length>63))throw Error(\"INVALID_EMAIL\");\n  return s;\n}\n\n\nconst M=(function leadModel(normalizeLeadEmail){\n const kinds=[\"lead.register\",\"lead.update\",\"lead.unsubscribe\"],states=[\"New\",\"Contacted\",\"Interested\",\"Converted\",\"Follow-up required\",\"Not interested\",\"No response\",\"Unsubscribed\"];\n const obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x),exact=(x,k)=>obj(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));\n const assert=(x,m=\"INVALID_CONTRACT\")=>{if(!x)throw Error(m)},copy=x=>JSON.parse(JSON.stringify(x));\n const uuid=x=>typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][0-9a-f]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);\n const uuid4=x=>uuid(x)&&x[14]===\"4\",lid=x=>typeof x===\"string\"&&x.startsWith(\"LEAD-\")&&uuid(x.slice(5)),rec=x=>typeof x===\"string\"&&/^rec[A-Za-z0-9]{14}$/.test(x);\n \n \n \n \n \n function canonical(x){if(x===null||typeof x===\"string\"||typeof x===\"boolean\"||Number.isSafeInteger(x))return JSON.stringify(x);if(Array.isArray(x))return \"[\"+x.map(canonical).join(\",\")+\"]\";assert(obj(x));return \"{\"+Object.keys(x).sort().map(k=>JSON.stringify(k)+\":\"+canonical(x[k])).join(\",\")+\"}\"}\n \n \n \n \n \n function config(c){assert(exact(c,[\"baseId\",\"tableId\",\"productTableId\"])&&/^app[A-Za-z0-9]{14}$/.test(c.baseId)&&/^tbl[A-Za-z0-9]{14}$/.test(c.tableId)&&/^tbl[A-Za-z0-9]{14}$/.test(c.productTableId)&&c.tableId!==c.productTableId)}\n function url(c){config(c);return `https://api.airtable.com/v0/${c.baseId}/${c.tableId}`}\n function list(c,offset,products=false){return {method:\"GET\",url:products?url(c).replace(c.tableId,c.productTableId):url(c),query:{pageSize:100,returnFieldsByFieldId:false,...(offset===null?{}:{offset})}}}\n \n \n const get=(c,id)=>{assert(rec(id));return {method:\"GET\",url:url(c)+\"/\"+id,query:{returnFieldsByFieldId:false}}};\n \n \n \n \n \n \n \n \n \n \n \n function dispatch(s){\n  if(s.stage===\"done\")return {route:3,call:s.result};\n  const cmd=(command,fields)=>({command,operationId:s.request.operationId,executionToken:s.token,...fields});\n  if([\"read\",\"final\",\"products\",\"products_final\"].includes(s.stage))return {route:1,call:list(s.cfg,s.offset,s.stage.startsWith(\"products\"))};\n  if(s.stage===\"get\")return {route:1,call:get(s.cfg,s.writeRecord.id)};\n  if(s.stage===\"write\"){const p=s.plan;return {route:2,call:{method:p.mode===\"create\"?\"POST\":\"PATCH\",url:url(s.cfg)+(p.mode===\"update\"?\"/\"+p.recordId:\"\"),body:{fields:p.fields,typecast:false}}}}\n  let call;const p=s.entry;\n  switch(s.stage){\n   case \"acquire\":call=cmd(\"acquire\",{kind:s.request.kind,principalScope:\"OWNER\",fingerprint:s.fingerprint});break;\n   case \"freeze\":call=cmd(\"freeze_plan\",{plan:[p]});break;\n   case \"intent\":call=cmd(\"progress\",{action:\"intent\",...p,evidence:null});break;\n   case \"confirm\":call=cmd(\"progress\",{action:\"confirmed\",...p,evidence:s.writeRecord.id});break;\n   case \"finish\":call=cmd(\"finish\",{outcome:\"succeeded\",resultRef:s.plan.ref,errorCode:null});break;\n   case \"reject\":call=cmd(\"finish\",{outcome:\"rejected\",resultRef:null,errorCode:s.errorCode??\"READ_UNAVAILABLE\"});break;\n   case \"hold\":call=cmd(\"progress\",{action:\"hold\",step:null,ref:null,digest:null,evidence:null});break;\n   default:throw Error(\"INVALID_STAGE\");\n  }return {route:0,call};\n }\n \n \n \n return {\n  dispatch\n};\n})(normalizeLeadEmail);\nconst x=$input.all();if(x.length!==1||x[0].binary)throw Error('INVALID_STATE');// Original Phase 1 contract. No network calls, worker, provider retries or automatic recovery.\nfunction createRecoveryContract(crypto,Buffer){\n const fail=(ok,message='INVALID_RECOVERY_CONTRACT')=>{if(!ok)throw Error(message)},obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),exact=(x,ks)=>obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n const clone=x=>JSON.parse(JSON.stringify(x)),uid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x),opaque=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{10,160}$/.test(x),hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);\n function canonical(x){if(x===null||typeof x==='string'||typeof x==='boolean')return JSON.stringify(x);if(typeof x==='number'){fail(Number.isFinite(x)&&Math.abs(x)<=Number.MAX_SAFE_INTEGER);return JSON.stringify(x)}if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';fail(obj(x));return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'}\n const equal=(a,b)=>canonical(a)===canonical(b),hash=s=>crypto.createHash('sha256').update(s,'utf8').digest('hex');\n function instant(x){fail(typeof x==='string'&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x);return x}\n function privateConfig(c){fail(exact(c,['ready','folderId','ownerPermissionId','contractRelease'])&&c.ready===true&&opaque(c.folderId)&&typeof c.ownerPermissionId==='string'&&/^[A-Za-z0-9_-]{1,160}$/.test(c.ownerPermissionId)&&hex(c.contractRelease),'RECOVERY_NOT_CONFIGURED')}\n function noSecrets(x){if(Array.isArray(x))return x.forEach(noSecrets);if(!obj(x))return;for(const [k,v]of Object.entries(x)){fail(!/(?:password|secret|credential|authorization|token|api.?key)/i.test(k),'RECOVERY_SECRET_FIELD');noSecrets(v)}}\n function boundPlan(record,bytes){const contextDigest=hash(bytes);return record.effects.map(e=>({step:e.step,ref:e.ref,digest:hash(canonical({contextDigest,effect:e.semanticEffect}))}))}\n function validateRecord(r){fail(exact(r,['schemaVersion','operationId','kind','principalScope','capsuleFileId','contractRelease','effectiveAt','request','effects'])&&r.schemaVersion===2&&uid(r.operationId)&&typeof r.kind==='string'&&/^[a-z][a-z.]{1,63}$/.test(r.kind)&&['OWNER','CUSTOMER','SYSTEM:SALES','SYSTEM:REPLY'].includes(r.principalScope)&&opaque(r.capsuleFileId)&&hex(r.contractRelease)&&obj(r.request));instant(r.effectiveAt);fail(Array.isArray(r.effects)&&r.effects.length>0&&r.effects.length<=64);const steps=new Set();for(const e of r.effects){fail(exact(e,['step','ref','semanticEffect'])&&typeof e.step==='string'&&/^[A-Z0-9_-]{1,80}$/.test(e.step)&&!steps.has(e.step)&&typeof e.ref==='string'&&/^[A-Za-z0-9._:-]{1,160}$/.test(e.ref)&&obj(e.semanticEffect));steps.add(e.step)}noSecrets(r)}\n \n function verify(bytes,journal,c){privateConfig(c);fail(typeof bytes==='string'&&Buffer.byteLength(bytes,'utf8')>0&&Buffer.byteLength(bytes,'utf8')<=1048576);const r=JSON.parse(bytes);validateRecord(r);fail(r.operationId===journal.operationId&&r.kind===journal.kind&&r.principalScope===journal.principalScope&&r.contractRelease===c.contractRelease&&r.capsuleFileId===journal.capsuleFileId&&r.effectiveAt===journal.effectiveAt&&hash(canonical(r.request))===journal.fingerprint,'ORIGINAL_IDENTITY_MISMATCH');fail(equal(boundPlan(r,bytes),journal.plan),'ORIGINAL_FROZEN_PLAN_MISMATCH');return r}\n const base='https://www.googleapis.com/drive/v3',get=(url,query={})=>({method:'GET',url,query});\n function meta(id){return get(base+'/files/'+id,{fields:'id,name,mimeType,trashed,driveId,parents,size,owners(permissionId),ownedByMe'})}\n function permission(id,r){return get(base+'/files/'+id+'/permissions',{pageSize:100,fields:'nextPageToken,permissions(id,type,role,deleted)',...(r.pageToken?{pageToken:r.pageToken}:{})})}\n function request(r,c){switch(r.phase){case'folder_meta':return meta(c.folderId);case'folder_acl':return permission(c.folderId,r);case'generate':return get(base+'/files/generateIds',{count:1,space:'drive'});case'file_meta':return meta(r.fileId);case'file_acl':return permission(r.fileId,r);case'readback':return get(base+'/files/'+r.fileId,{alt:'media'});case'store':{const boundary='rc_'+r.identity.operationId.replaceAll('-','');fail(!r.seal.bytes.includes(boundary));const m={id:r.fileId,name:r.identity.operationId+'.json',mimeType:'application/json',parents:[c.folderId]};return {method:'POST',url:'https://www.googleapis.com/upload/drive/v3/files',query:{uploadType:'multipart',fields:'id'},contentType:'multipart/related; boundary='+boundary,body:['--'+boundary,'Content-Type: application/json; charset=UTF-8','',JSON.stringify(m),'--'+boundary,'Content-Type: application/json; charset=UTF-8','',r.seal.bytes,'--'+boundary+'--',''].join('\\r\\n')}}default:throw Error('INVALID_RECOVERY_STAGE')}}\n \n \n \n \n \n return {\n  canonical,\n  equal,\n  hash,\n  privateConfig,\n  verify,\n  request\n};\n}\n\n// Binds existing business coordinators to RC-01 without replacing their validators or replaying them.\nfunction createRecoveryBoundary(R,describe,cfg,recoveryRoute){\n const copy=x=>JSON.parse(JSON.stringify(x)),check=(x,m='RECOVERY_BOUNDARY_MISMATCH')=>{if(!x)throw Error(m)},active=r=>r&&!['acquiring','preparing','complete','failed'].includes(r.phase);\n function descriptor(s){const d=describe(s);check(d&&Array.isArray(d.effects)&&Array.isArray(d.legacyPlan)&&d.effects.length===d.legacyPlan.length&&d.effects.every((e,i)=>e.step===d.legacyPlan[i].step&&e.ref===d.legacyPlan[i].ref));return d}\n function guard(s,r){const d=descriptor(s);check(R.hash(R.canonical(d.legacyPlan))===r.legacyPlanHash,'LEGACY_PLAN_CHANGED');const record=R.verify(r.seal.bytes,{...r.identity,capsuleFileId:r.fileId,plan:r.seal.plan},cfg);check(R.equal(d.request,record.request)&&R.equal(d.effects,record.effects),'PREPARED_ORIGINAL_CHANGED');return d}\n function dispatch(original,baseDispatch){const s=copy(original),call=baseDispatch(s),r=s._rc;\n  if(call.call?.command==='acquire'&&call.call.kind!=='snapshot.read'){\n   R.privateConfig(cfg);if(!r||r.identity.operationId!==call.call.operationId||r.identity.executionToken!==call.call.executionToken)s._rc={phase:'acquiring',identity:{operationId:call.call.operationId,executionToken:call.call.executionToken,kind:call.call.kind,principalScope:call.call.principalScope,fingerprint:call.call.fingerprint}};\n   return{state:s,...call};\n  }\n  if(active(r)){\n   if(r.phase==='freeze'){guard(s,r);return{state:s,route:call.route,call:{...call.call,plan:copy(r.seal.plan)}}}\n   if(r.seal)guard(s,r);return{state:s,route:recoveryRoute,call:R.request(r,cfg)};\n  }\n  if(call.call?.command==='freeze_plan'&&call.call.plan.length){check(r?.phase==='preparing'&&r.identity.operationId===call.call.operationId,'MISSING_ACQUIRED_RECOVERY_IDENTITY');const d=descriptor(s);check(R.equal(d.legacyPlan,call.call.plan)&&R.hash(R.canonical(d.request))===r.identity.fingerprint);r.legacyPlanHash=R.hash(R.canonical(d.legacyPlan));r.phase='folder_meta';return{state:s,route:recoveryRoute,call:R.request(r,cfg)}}\n  const businessIntent=call.call?.command==='progress'&&['intent','confirmed'].includes(call.call.action);\n  const businessEffect=typeof call.call?.method==='string'&&['POST','PATCH','PUT','DELETE'].includes(call.call.method)||['send','create'].includes(s.stage);\n  if(businessIntent||businessEffect){check(r?.phase==='complete','ORIGINAL_NOT_RETAINED');guard(s,r)}\n  if(businessIntent){const p=r.seal.plan.find(x=>x.step===call.call.step&&x.ref===call.call.ref);check(p,'UNKNOWN_ORIGINAL_STEP');return{state:s,route:call.route,call:{...call.call,digest:p.digest}}}\n  return{state:s,...call};\n }\n \n return{\n  dispatch\n};\n}\n\nfunction describeRecovery(s){\nconst standard=(kind,payload,scope='OWNER')=>({schemaVersion:1,kind,principalScope:scope,payload}),pack=(request,plan,effects)=>({request,legacyPlan:plan,effects:effects.map((e,i)=>({step:plan[i].step,ref:plan[i].ref,semanticEffect:e}))});\nconst p=s.plan,e={step:p.step,ref:p.ref,mode:p.mode,before:p.before?.fields??null,fields:p.fields,...(p.productInterest?{productInterest:p.productInterest}:{})};return pack(standard(s.request.kind,s.request.payload),[s.entry],[e])\n}\n\nconst RCV=createRecoveryContract(require('crypto'),Buffer);const RCB=createRecoveryBoundary(RCV,describeRecovery,{\"ready\":false,\"folderId\":\"REPLACE_WITH_PRIVATE_RECOVERY_FOLDER_ID\",\"ownerPermissionId\":\"REPLACE_WITH_OWNER_PERMISSION_ID\",\"contractRelease\":\"9f5e052430649c867321ae95c0740d48ccf6296cce9befa360d9960824f0bcc9\"},4);\nreturn [{json:{state:x[0].json,...RCB.dispatch(x[0].json,M.dispatch)},pairedItem:{item:0}}];"
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000003"
+    },
+    {
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        720,
+        260
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 5,
+        "output": "={{ $json.route }}"
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000004"
+    },
+    {
+      "name": "CORE input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const x=$input.all();if(x.length!==1||!x[0].json.call)throw Error('INVALID_DISPATCH');return [{json:x[0].json.call,pairedItem:{item:0}}];"
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000005"
+    },
+    {
+      "name": "Call CORE",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1200,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_WF_CORE_01_ID",
+          "mode": "id"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000006",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Pace read",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        220
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 1,
+        "unit": "seconds"
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000007"
+    },
+    {
+      "name": "Airtable read",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        220
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.call.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={{ JSON.stringify($json.call.query || {}) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000008",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Pace write",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        440
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 1,
+        "unit": "seconds"
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000009"
+    },
+    {
+      "name": "Airtable write",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        440
+      ],
+      "parameters": {
+        "method": "={{ $json.call.method }}",
+        "url": "={{ $json.call.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.call.body) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000010",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Apply response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        220
+      ],
+      "parameters": {
+        "jsCode": "function normalizeLeadEmail(v){\n  if(typeof v!==\"string\")throw Error(\"INVALID_EMAIL\");\n  const s=v.trim().toLowerCase();\n  if(s.length>254||!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+$/.test(s)||s.split(\"@\")[0].length>64||s.split(\"@\")[0].split(\".\").some(x=>!x)||s.split(\"@\")[1].split(\".\").some(x=>x.startsWith(\"-\")||x.endsWith(\"-\")||x.length>63))throw Error(\"INVALID_EMAIL\");\n  return s;\n}\n\n\nconst M=(function leadModel(normalizeLeadEmail){\n const kinds=[\"lead.register\",\"lead.update\",\"lead.unsubscribe\"],states=[\"New\",\"Contacted\",\"Interested\",\"Converted\",\"Follow-up required\",\"Not interested\",\"No response\",\"Unsubscribed\"];\n const obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x),exact=(x,k)=>obj(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));\n const assert=(x,m=\"INVALID_CONTRACT\")=>{if(!x)throw Error(m)},copy=x=>JSON.parse(JSON.stringify(x));\n const uuid=x=>typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][0-9a-f]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);\n const uuid4=x=>uuid(x)&&x[14]===\"4\",lid=x=>typeof x===\"string\"&&x.startsWith(\"LEAD-\")&&uuid(x.slice(5)),rec=x=>typeof x===\"string\"&&/^rec[A-Za-z0-9]{14}$/.test(x);\n const text=(x,n)=>{assert(typeof x===\"string\"&&x.trim().length>0&&x.length<=n&&!/[\\u0000-\\u001f\\u007f]/.test(x));return x.trim()};\n const blank=x=>x===undefined||x===null||x===\"\";\n const optText=(x,n)=>blank(x)?null:text(x,n);\n const dt=x=>{assert(typeof x===\"string\"&&/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$/.test(x)&&Number.isFinite(Date.parse(x)),\"BAD_TIMESTAMP\");return new Date(x).toISOString()};\n \n function canonical(x){if(x===null||typeof x===\"string\"||typeof x===\"boolean\"||Number.isSafeInteger(x))return JSON.stringify(x);if(Array.isArray(x))return \"[\"+x.map(canonical).join(\",\")+\"]\";assert(obj(x));return \"{\"+Object.keys(x).sort().map(k=>JSON.stringify(k)+\":\"+canonical(x[k])).join(\",\")+\"}\"}\n const same=(a,b)=>canonical(a)===canonical(b);\n const hash=(d,x)=>{const s=d.hash(canonical(x));assert(typeof s===\"string\"&&/^[a-f0-9]{64}$/.test(s));return s};\n const rejectCodes=[\"DUPLICATE_LEAD\",\"AMBIGUOUS_LEAD\",\"LEAD_NOT_FOUND\",\"UNSUBSCRIBED\",\"FUTURE_CONSENT\",\"CONSENT_DATE_OLDER\",\"INACTIVE_PRODUCT_INTEREST\"];\n \n \n function config(c){assert(exact(c,[\"baseId\",\"tableId\",\"productTableId\"])&&/^app[A-Za-z0-9]{14}$/.test(c.baseId)&&/^tbl[A-Za-z0-9]{14}$/.test(c.tableId)&&/^tbl[A-Za-z0-9]{14}$/.test(c.productTableId)&&c.tableId!==c.productTableId)}\n function url(c){config(c);return `https://api.airtable.com/v0/${c.baseId}/${c.tableId}`}\n function list(c,offset,products=false){return {method:\"GET\",url:products?url(c).replace(c.tableId,c.productTableId):url(c),query:{pageSize:100,returnFieldsByFieldId:false,...(offset===null?{}:{offset})}}}\n function productRows(rows){const keys=new Set(),records=new Set();const out=[];for(const r of rows){assert(obj(r)&&rec(r.id)&&obj(r.fields)&&!Object.hasOwn(r,\"error\")&&!Object.hasOwn(r,\"details\"),\"BAD_PRODUCT_RECORD\");const p=r.fields;assert([\"PRD-001\",\"PRD-002\",\"PRD-003\"].includes(p.ProductID)&&[\"Active\",\"Inactive\"].includes(p.Status)&&!keys.has(p.ProductID)&&!records.has(r.id),\"BAD_PRODUCT_CATALOGUE\");keys.add(p.ProductID);records.add(r.id);out.push({productId:p.ProductID,recordId:r.id,status:p.Status})}return out.sort((a,b)=>a.productId.localeCompare(b.productId))}\n function resolveInterest(ids,products){assert(products.length===3,\"INCOMPLETE_PRODUCT_CATALOGUE\");return ids.map(id=>{const r=products.find(x=>x.productId===id);assert(r?.status===\"Active\",\"INACTIVE_PRODUCT_INTEREST\");return r.recordId}).sort()}\n const get=(c,id)=>{assert(rec(id));return {method:\"GET\",url:url(c)+\"/\"+id,query:{returnFieldsByFieldId:false}}};\n function link(v,multiple){if(v===undefined||v===null)return [];assert(Array.isArray(v)&&v.every(rec)&&new Set(v).size===v.length&&(multiple||v.length<=1),\"BAD_LINK\");return [...v].sort()}\n function record(r){\n  assert(obj(r)&&rec(r.id)&&obj(r.fields)&&!Object.hasOwn(r,\"error\")&&!Object.hasOwn(r,\"details\"),\"BAD_RECORD\");\n  const f=r.fields;assert(lid(f.LeadID)&&states.includes(f.Status)&&[0,1].includes(f.FollowUpCount),\"BAD_LEAD\");\n  const consent=f.MarketingConsent===undefined?false:f.MarketingConsent;assert(typeof consent===\"boolean\");\n  const z={id:r.id,createdTime:dt(r.createdTime),fields:{LeadID:f.LeadID,Name:text(f.Name,200),Email:normalizeLeadEmail(f.Email),Company:optText(f.Company,500),Status:f.Status,LastContact:blank(f.LastContact)?null:dt(f.LastContact),NextFollowUp:blank(f.NextFollowUp)?null:dt(f.NextFollowUp),CustomerID:link(f.CustomerID,false),Created:dt(f.Created),MarketingConsent:consent,ConsentDate:blank(f.ConsentDate)?null:dt(f.ConsentDate),ConsentSource:optText(f.ConsentSource,500),ProductInterest:link(f.ProductInterest,true),FollowUpCount:f.FollowUpCount,EmailThreadID:optText(f.EmailThreadID,500),LastProcessedMessageID:optText(f.LastProcessedMessageID,500)}};\n  assert((!consent||z.fields.ConsentDate!==null&&z.fields.ConsentSource!==null&&f.Status!==\"Unsubscribed\")&&(f.Status!==\"Converted\"||z.fields.CustomerID.length===1)&&(!z.fields.CustomerID.length||[\"Converted\",\"Unsubscribed\"].includes(f.Status)),\"BAD_LEAD_INVARIANT\");\n  assert(f.Status!==\"Unsubscribed\"||!z.fields.NextFollowUp,\"UNSUBSCRIBED_DUE\");return z;\n }\n function page(r){assert(obj(r)&&r.statusCode===200&&obj(r.body)&&Array.isArray(r.body.records)&&r.body.records.length<=100&&!Object.hasOwn(r.body,\"error\")&&!Object.hasOwn(r.body,\"details\"),\"BAD_PAGE\");return r.body}\n function sorted(rows){return [...rows].sort((a,b)=>a.fields.LeadID.localeCompare(b.fields.LeadID))}\n function unique(rows){const ids=new Set(),keys=new Set();for(const r of rows){assert(!ids.has(r.id)&&!keys.has(r.fields.LeadID),\"DUPLICATE_RECORD\");ids.add(r.id);keys.add(r.fields.LeadID)}return sorted(rows)}\n function plan(r,rows,effectiveAt,d,products=[]){\n  const p=r.payload,old=r.kind===\"lead.register\"?null:rows.find(x=>x.fields.LeadID===p.leadId);\n  if(r.kind!==\"lead.register\")assert(old,\"LEAD_NOT_FOUND\");\n  let consentAt=null;\n  if(p.consent===true){\n   // Date-only owner evidence is normalized to local midnight, not asserted as actual consent time.\n   consentAt=dt(d.consentTime(p.consentDate));assert(Date.parse(consentAt)<=Date.parse(effectiveAt),\"FUTURE_CONSENT\");\n  }\n  if(r.kind===\"lead.register\"){\n   const matches=rows.filter(x=>x.fields.Email===p.email);assert(matches.length===0,matches.length>1?\"AMBIGUOUS_LEAD\":\"DUPLICATE_LEAD\");\n   const ref=\"LEAD-\"+r.operationId;assert(!rows.some(x=>x.fields.LeadID===ref),\"STABLE_ID_COLLISION\");\n   const ids=p.productInterest??[];const links=ids.length?resolveInterest(ids,products):[];const fields={LeadID:ref,Name:p.name,Email:p.email,Status:\"New\",MarketingConsent:p.consent,FollowUpCount:0,...(p.consent?{ConsentDate:consentAt,ConsentSource:p.consentSource}:{}),...(links.length?{ProductInterest:links}:{})};\n   return {step:\"LEAD\",mode:\"create\",ref,recordId:null,before:null,fields,...(ids.length?{productInterest:ids}:{})};\n  }\n  const f=old.fields;assert(rows.filter(x=>x.fields.Email===f.Email).length===1,\"AMBIGUOUS_LEAD\");\n  let fields;\n  if(r.kind===\"lead.unsubscribe\"||!p.consent)fields={Status:\"Unsubscribed\",MarketingConsent:false,NextFollowUp:null};\n  else{\n   assert(f.Status!==\"Unsubscribed\",\"UNSUBSCRIBED\");\n   assert(f.ConsentDate===null||Date.parse(consentAt)>=Date.parse(f.ConsentDate),\"CONSENT_DATE_OLDER\");\n   fields={MarketingConsent:true,ConsentDate:consentAt,ConsentSource:p.consentSource};\n  }\n  return {step:\"LEAD_STATE\",mode:\"update\",ref:f.LeadID,recordId:old.id,before:old,fields};\n }\n function effect(p){return {step:p.step,ref:p.ref,mode:p.mode,before:p.before?.fields??null,fields:p.fields,...(p.productInterest?{productInterest:p.productInterest}:{})}}\n function expectedCreate(p,r){const f=r.fields;return {LeadID:p.ref,Name:p.fields.Name,Email:p.fields.Email,Company:null,Status:\"New\",LastContact:null,NextFollowUp:null,CustomerID:[],Created:f.Created,MarketingConsent:p.fields.MarketingConsent,ConsentDate:p.fields.ConsentDate??null,ConsentSource:p.fields.ConsentSource??null,ProductInterest:p.fields.ProductInterest??[],FollowUpCount:0,EmailThreadID:null,LastProcessedMessageID:null}}\n function verifyRecord(p,r){\n  assert(r.fields.LeadID===p.ref,\"WRONG_LEAD\");\n  if(p.mode===\"create\"){assert(same(r.fields,expectedCreate(p,r)),\"CREATE_READBACK_MISMATCH\")}\n  else assert(r.id===p.recordId&&r.createdTime===p.before.createdTime&&same(r.fields,{...p.before.fields,...p.fields}),\"UPDATE_READBACK_MISMATCH\");\n  return r;\n }\n const result=(s,status,resultRef=null,errorCode=null)=>({stage:\"done\",result:{operationId:s.request?.operationId??null,status,resultRef,errorCode,postCommit:null}});\n \n function dispatch(s){\n  if(s.stage===\"done\")return {route:3,call:s.result};\n  const cmd=(command,fields)=>({command,operationId:s.request.operationId,executionToken:s.token,...fields});\n  if([\"read\",\"final\",\"products\",\"products_final\"].includes(s.stage))return {route:1,call:list(s.cfg,s.offset,s.stage.startsWith(\"products\"))};\n  if(s.stage===\"get\")return {route:1,call:get(s.cfg,s.writeRecord.id)};\n  if(s.stage===\"write\"){const p=s.plan;return {route:2,call:{method:p.mode===\"create\"?\"POST\":\"PATCH\",url:url(s.cfg)+(p.mode===\"update\"?\"/\"+p.recordId:\"\"),body:{fields:p.fields,typecast:false}}}}\n  let call;const p=s.entry;\n  switch(s.stage){\n   case \"acquire\":call=cmd(\"acquire\",{kind:s.request.kind,principalScope:\"OWNER\",fingerprint:s.fingerprint});break;\n   case \"freeze\":call=cmd(\"freeze_plan\",{plan:[p]});break;\n   case \"intent\":call=cmd(\"progress\",{action:\"intent\",...p,evidence:null});break;\n   case \"confirm\":call=cmd(\"progress\",{action:\"confirmed\",...p,evidence:s.writeRecord.id});break;\n   case \"finish\":call=cmd(\"finish\",{outcome:\"succeeded\",resultRef:s.plan.ref,errorCode:null});break;\n   case \"reject\":call=cmd(\"finish\",{outcome:\"rejected\",resultRef:null,errorCode:s.errorCode??\"READ_UNAVAILABLE\"});break;\n   case \"hold\":call=cmd(\"progress\",{action:\"hold\",step:null,ref:null,digest:null,evidence:null});break;\n   default:throw Error(\"INVALID_STAGE\");\n  }return {route:0,call};\n }\n const shape=(r,status)=>exact(r,[\"status\",\"result\"])&&r.status===status&&r.result===null;\n function readStage(s,stage){s.stage=stage;s.rows=[];s.offset=null;s.seen=[];s.pages=0;return s}\n function advance(old,sent,r,d){\n  const s=copy(old);\n  try{\n   // An association mismatch cannot authorize another controller operation.\n   if(!same(sent,dispatch(s)))return result(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");\n   switch(s.stage){\n    case \"acquire\":{\n     assert(exact(r,[\"status\",\"result\"]));\n     if(r.status===\"acquired\"){assert(exact(r.result,[\"status\",\"effectiveAt\"])&&r.result.status===\"acquired\");s.owned=true;s.effectiveAt=dt(r.result.effectiveAt);return readStage(s,s.request.kind===\"lead.register\"&&s.request.payload.productInterest?.length?\"products\":\"read\")}\n     if(r.status===\"succeeded\"&&r.result?.status===\"succeeded\"){const ref=s.request.kind===\"lead.register\"?\"LEAD-\"+s.request.operationId:s.request.payload.leadId;assert(r.result.resultRef===ref&&r.result.errorCode===null);return result(s,\"succeeded\",ref)}\n     if(r.status===\"rejected\"&&r.result?.status===\"rejected\")return result(s,\"rejected\",null,\"PREVIOUS_REJECTION\");\n     if([\"busy\",\"running\",\"conflict\",\"recovery_required\"].includes(r.status)&&r.result?.status===r.status)return result(s,r.status);\n     return result(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");\n    }\n    case \"products\":case \"products_final\":{\n     const b=page(r);s.rows.push(...b.records);s.pages++;assert(s.pages<=100);const current=productRows(s.rows);\n     if(Object.hasOwn(b,\"offset\")){const x=b.offset;assert(typeof x===\"string\"&&x.length>0&&x.length<=4096&&!s.seen.includes(x)&&s.pages<100,\"BAD_OFFSET\");s.offset=x;s.seen.push(x);return s}\n     assert(current.length===3,\"INCOMPLETE_PRODUCT_CATALOGUE\");\n     if(s.stage===\"products\"){s.products=current;return readStage(s,\"read\")}\n     assert(same(current,s.products)&&same(resolveInterest(s.plan.productInterest,current),s.plan.fields.ProductInterest),\"PRODUCT_LINK_CHANGED\");\n     delete s.rows;s.stage=\"confirm\";return s;\n    }\n    case \"read\":case \"final\":{\n     const b=page(r);s.rows.push(...b.records.map(record));s.pages++;assert(s.pages<=100);unique(s.rows);\n     if(Object.hasOwn(b,\"offset\")){const x=b.offset;assert(typeof x===\"string\"&&x.length>0&&x.length<=4096&&!s.seen.includes(x)&&s.pages<100,\"BAD_OFFSET\");s.offset=x;s.seen.push(x);return s}\n     const rows=unique(s.rows);\n     if(s.stage===\"read\"){\n      try{s.plan=plan(s.request,rows,s.effectiveAt,d,s.products??[])}catch(e){if(rejectCodes.includes(e.message)){s.errorCode=e.message;s.stage=\"reject\";return s}throw e}\n      s.before=rows;s.entry={step:s.plan.step,ref:s.plan.ref,digest:hash(d,effect(s.plan))};delete s.rows;s.stage=\"freeze\";return s;\n     }\n     const found=rows.find(x=>x.fields.LeadID===s.plan.ref);assert(found&&same(found,s.writeRecord),\"FINAL_READBACK_MISMATCH\");\n     const expected=s.plan.mode===\"create\"?[...s.before,s.writeRecord]:s.before.map(x=>x.id===found.id?s.writeRecord:x);\n     assert(same(rows,sorted(expected)),\"UNEXPECTED_SNAPSHOT_CHANGE\");\n     delete s.rows;if(s.plan.productInterest?.length)return readStage(s,\"products_final\");s.stage=\"confirm\";return s;\n    }\n    case \"freeze\":assert(shape(r,\"frozen\"));s.stage=\"intent\";return s;\n    case \"intent\":assert(shape(r,\"recorded\"));s.stage=\"write\";return s;\n    case \"write\":assert(obj(r)&&r.statusCode===200&&obj(r.body),\"WRITE_UNKNOWN\");s.writeRecord=verifyRecord(s.plan,record(r.body));s.stage=\"get\";return s;\n    case \"get\":assert(obj(r)&&r.statusCode===200&&same(verifyRecord(s.plan,record(r.body)),s.writeRecord),\"READBACK_MISMATCH\");return readStage(s,\"final\");\n    case \"confirm\":assert(shape(r,\"recorded\"));s.stage=\"finish\";return s;\n    case \"finish\":return shape(r,\"succeeded\")?result(s,\"succeeded\",s.plan.ref):result(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");\n    case \"reject\":return shape(r,\"rejected\")?result(s,s.errorCode===\"READ_UNAVAILABLE\"?\"unavailable\":\"rejected\",null,s.errorCode):result(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");\n    case \"hold\":return result(s,shape(r,\"recovery_required\")?\"recovery_required\":\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");\n    default:throw Error(\"INVALID_STAGE\");\n   }\n  }catch(e){\n   if(s.owned&&[\"read\",\"products\"].includes(s.stage)){s.errorCode=\"READ_UNAVAILABLE\";s.stage=\"reject\";return s}\n   if(s.owned&&![\"finish\",\"reject\",\"hold\"].includes(s.stage)){s.stage=\"hold\";return s}\n   return result(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");\n  }\n }\n return {\n  advance\n,dispatch};\n})(normalizeLeadEmail);\nconst crypto=require('crypto');const dep={uuid:()=>crypto.randomUUID(),hash:v=>crypto.createHash('sha256').update(v,'utf8').digest('hex'),consentTime:v=>{const x=DateTime.fromISO(v,{zone:'Asia/Jerusalem'});if(!x.isValid||x.toISODate()!==v)throw Error('INVALID_CONSENT_DATE');return x.startOf('day').toUTC().toISO()}};const x=$input.all();if(x.length!==1||x[0].binary)throw Error('INVALID_RESPONSE_CARDINALITY');const sent=$('Dispatch').itemMatching(0).json;// Original Phase 1 contract. No network calls, worker, provider retries or automatic recovery.\nfunction createRecoveryContract(crypto,Buffer){\n const fail=(ok,message='INVALID_RECOVERY_CONTRACT')=>{if(!ok)throw Error(message)},obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),exact=(x,ks)=>obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n const clone=x=>JSON.parse(JSON.stringify(x)),uid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x),opaque=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{10,160}$/.test(x),hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);\n function canonical(x){if(x===null||typeof x==='string'||typeof x==='boolean')return JSON.stringify(x);if(typeof x==='number'){fail(Number.isFinite(x)&&Math.abs(x)<=Number.MAX_SAFE_INTEGER);return JSON.stringify(x)}if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';fail(obj(x));return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'}\n const equal=(a,b)=>canonical(a)===canonical(b),hash=s=>crypto.createHash('sha256').update(s,'utf8').digest('hex');\n function instant(x){fail(typeof x==='string'&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x);return x}\n function privateConfig(c){fail(exact(c,['ready','folderId','ownerPermissionId','contractRelease'])&&c.ready===true&&opaque(c.folderId)&&typeof c.ownerPermissionId==='string'&&/^[A-Za-z0-9_-]{1,160}$/.test(c.ownerPermissionId)&&hex(c.contractRelease),'RECOVERY_NOT_CONFIGURED')}\n function noSecrets(x){if(Array.isArray(x))return x.forEach(noSecrets);if(!obj(x))return;for(const [k,v]of Object.entries(x)){fail(!/(?:password|secret|credential|authorization|token|api.?key)/i.test(k),'RECOVERY_SECRET_FIELD');noSecrets(v)}}\n function boundPlan(record,bytes){const contextDigest=hash(bytes);return record.effects.map(e=>({step:e.step,ref:e.ref,digest:hash(canonical({contextDigest,effect:e.semanticEffect}))}))}\n function validateRecord(r){fail(exact(r,['schemaVersion','operationId','kind','principalScope','capsuleFileId','contractRelease','effectiveAt','request','effects'])&&r.schemaVersion===2&&uid(r.operationId)&&typeof r.kind==='string'&&/^[a-z][a-z.]{1,63}$/.test(r.kind)&&['OWNER','CUSTOMER','SYSTEM:SALES','SYSTEM:REPLY'].includes(r.principalScope)&&opaque(r.capsuleFileId)&&hex(r.contractRelease)&&obj(r.request));instant(r.effectiveAt);fail(Array.isArray(r.effects)&&r.effects.length>0&&r.effects.length<=64);const steps=new Set();for(const e of r.effects){fail(exact(e,['step','ref','semanticEffect'])&&typeof e.step==='string'&&/^[A-Z0-9_-]{1,80}$/.test(e.step)&&!steps.has(e.step)&&typeof e.ref==='string'&&/^[A-Za-z0-9._:-]{1,160}$/.test(e.ref)&&obj(e.semanticEffect));steps.add(e.step)}noSecrets(r)}\n function seal(identity,description,fileId,c){privateConfig(c);fail(uid(identity.operationId)&&uid(identity.executionToken)&&hex(identity.fingerprint)&&obj(description)&&Array.isArray(description.effects));fail(hash(canonical(description.request))===identity.fingerprint,'REQUEST_FINGERPRINT_MISMATCH');const record={schemaVersion:2,operationId:identity.operationId,kind:identity.kind,principalScope:identity.principalScope,capsuleFileId:fileId,contractRelease:c.contractRelease,effectiveAt:instant(identity.effectiveAt),request:clone(description.request),effects:clone(description.effects)};validateRecord(record);const bytes=canonical(record);fail(Buffer.byteLength(bytes,'utf8')<=1048576,'RECOVERY_RECORD_TOO_LARGE');return {bytes,plan:boundPlan(record,bytes)}}\n function verify(bytes,journal,c){privateConfig(c);fail(typeof bytes==='string'&&Buffer.byteLength(bytes,'utf8')>0&&Buffer.byteLength(bytes,'utf8')<=1048576);const r=JSON.parse(bytes);validateRecord(r);fail(r.operationId===journal.operationId&&r.kind===journal.kind&&r.principalScope===journal.principalScope&&r.contractRelease===c.contractRelease&&r.capsuleFileId===journal.capsuleFileId&&r.effectiveAt===journal.effectiveAt&&hash(canonical(r.request))===journal.fingerprint,'ORIGINAL_IDENTITY_MISMATCH');fail(equal(boundPlan(r,bytes),journal.plan),'ORIGINAL_FROZEN_PLAN_MISMATCH');return r}\n const base='https://www.googleapis.com/drive/v3',get=(url,query={})=>({method:'GET',url,query});\n function meta(id){return get(base+'/files/'+id,{fields:'id,name,mimeType,trashed,driveId,parents,size,owners(permissionId),ownedByMe'})}\n function permission(id,r){return get(base+'/files/'+id+'/permissions',{pageSize:100,fields:'nextPageToken,permissions(id,type,role,deleted)',...(r.pageToken?{pageToken:r.pageToken}:{})})}\n function request(r,c){switch(r.phase){case'folder_meta':return meta(c.folderId);case'folder_acl':return permission(c.folderId,r);case'generate':return get(base+'/files/generateIds',{count:1,space:'drive'});case'file_meta':return meta(r.fileId);case'file_acl':return permission(r.fileId,r);case'readback':return get(base+'/files/'+r.fileId,{alt:'media'});case'store':{const boundary='rc_'+r.identity.operationId.replaceAll('-','');fail(!r.seal.bytes.includes(boundary));const m={id:r.fileId,name:r.identity.operationId+'.json',mimeType:'application/json',parents:[c.folderId]};return {method:'POST',url:'https://www.googleapis.com/upload/drive/v3/files',query:{uploadType:'multipart',fields:'id'},contentType:'multipart/related; boundary='+boundary,body:['--'+boundary,'Content-Type: application/json; charset=UTF-8','',JSON.stringify(m),'--'+boundary,'Content-Type: application/json; charset=UTF-8','',r.seal.bytes,'--'+boundary+'--',''].join('\\r\\n')}}default:throw Error('INVALID_RECOVERY_STAGE')}}\n function responseBody(r){fail(obj(r)&&r.statusCode===200&&typeof r.body==='string','RECOVERY_PROVIDER_UNCERTAIN');const b=JSON.parse(r.body);fail(obj(b)&&!Object.hasOwn(b,'error')&&!Object.hasOwn(b,'details'));return b}\n function metadata(b,id,c,folder,r){fail(b.id===id&&b.trashed===false&&!b.driveId&&b.ownedByMe===true&&Array.isArray(b.owners)&&b.owners.length===1&&b.owners[0].permissionId===c.ownerPermissionId,'RECOVERY_OWNER_MISMATCH');if(folder){fail(b.mimeType==='application/vnd.google-apps.folder');return}fail(b.mimeType==='application/json'&&b.name===r.identity.operationId+'.json'&&equal(b.parents,[c.folderId])&&b.size===String(Buffer.byteLength(r.seal.bytes,'utf8')),'RECOVERY_FILE_METADATA_MISMATCH')}\n function acl(r,b,c,next){fail(Array.isArray(b.permissions)&&b.permissions.length<=100);r.permissions.push(...b.permissions);fail(r.permissions.length<=1000&&r.aclPages<10);r.aclPages++;if(Object.hasOwn(b,'nextPageToken')){const t=b.nextPageToken;fail(typeof t==='string'&&t.length>0&&t.length<=4096&&!r.seen.includes(t)&&r.aclPages<10,'INCOMPLETE_RECOVERY_ACL');r.seen.push(t);r.pageToken=t;return}fail(r.permissions.length===1);const a=r.permissions[0];fail(a.id===c.ownerPermissionId&&a.type==='user'&&a.role==='owner'&&a.deleted!==true,'RECOVERY_NOT_PRIVATE');delete r.pageToken;delete r.permissions;delete r.seen;delete r.aclPages;r.phase=next}\n function startAcl(r,phase){r.phase=phase;r.permissions=[];r.seen=[];r.aclPages=0;return r}\n function advanceStorage(r,response,c,description){if(r.phase==='store'){fail(obj(response)&&([200,201].includes(response.statusCode)&&JSON.parse(response.body).id===r.fileId||response.statusCode===409),'RECOVERY_STORE_UNCERTAIN');r.phase='file_meta';return r}\n  if(r.phase==='readback'){fail(obj(response)&&response.statusCode===200&&typeof response.body==='string'&&response.body===r.seal.bytes,'RECOVERY_BYTES_MISMATCH');verify(response.body,{...r.identity,capsuleFileId:r.fileId,plan:r.seal.plan},c);r.phase='complete';return r}\n  const b=responseBody(response);switch(r.phase){case'folder_meta':metadata(b,c.folderId,c,true,r);return startAcl(r,'folder_acl');case'folder_acl':acl(r,b,c,'generate');return r;case'generate':fail(Array.isArray(b.ids)&&b.ids.length===1&&opaque(b.ids[0]));r.fileId=b.ids[0];r.seal=seal(r.identity,description,r.fileId,c);r.phase='freeze';return r;case'file_meta':metadata(b,r.fileId,c,false,r);return startAcl(r,'file_acl');case'file_acl':acl(r,b,c,'readback');return r;default:throw Error('INVALID_RECOVERY_STAGE')}\n }\n return {\n  canonical,\n  equal,\n  hash,\n  privateConfig,\n  verify,\n  request,\n  advanceStorage\n};\n}\n\n// Binds existing business coordinators to RC-01 without replacing their validators or replaying them.\nfunction createRecoveryBoundary(R,describe,cfg,recoveryRoute){\n const copy=x=>JSON.parse(JSON.stringify(x)),check=(x,m='RECOVERY_BOUNDARY_MISMATCH')=>{if(!x)throw Error(m)},active=r=>r&&!['acquiring','preparing','complete','failed'].includes(r.phase);\n function descriptor(s){const d=describe(s);check(d&&Array.isArray(d.effects)&&Array.isArray(d.legacyPlan)&&d.effects.length===d.legacyPlan.length&&d.effects.every((e,i)=>e.step===d.legacyPlan[i].step&&e.ref===d.legacyPlan[i].ref));return d}\n function guard(s,r){const d=descriptor(s);check(R.hash(R.canonical(d.legacyPlan))===r.legacyPlanHash,'LEGACY_PLAN_CHANGED');const record=R.verify(r.seal.bytes,{...r.identity,capsuleFileId:r.fileId,plan:r.seal.plan},cfg);check(R.equal(d.request,record.request)&&R.equal(d.effects,record.effects),'PREPARED_ORIGINAL_CHANGED');return d}\n function dispatch(original,baseDispatch){const s=copy(original),call=baseDispatch(s),r=s._rc;\n  if(call.call?.command==='acquire'&&call.call.kind!=='snapshot.read'){\n   R.privateConfig(cfg);if(!r||r.identity.operationId!==call.call.operationId||r.identity.executionToken!==call.call.executionToken)s._rc={phase:'acquiring',identity:{operationId:call.call.operationId,executionToken:call.call.executionToken,kind:call.call.kind,principalScope:call.call.principalScope,fingerprint:call.call.fingerprint}};\n   return{state:s,...call};\n  }\n  if(active(r)){\n   if(r.phase==='freeze'){guard(s,r);return{state:s,route:call.route,call:{...call.call,plan:copy(r.seal.plan)}}}\n   if(r.seal)guard(s,r);return{state:s,route:recoveryRoute,call:R.request(r,cfg)};\n  }\n  if(call.call?.command==='freeze_plan'&&call.call.plan.length){check(r?.phase==='preparing'&&r.identity.operationId===call.call.operationId,'MISSING_ACQUIRED_RECOVERY_IDENTITY');const d=descriptor(s);check(R.equal(d.legacyPlan,call.call.plan)&&R.hash(R.canonical(d.request))===r.identity.fingerprint);r.legacyPlanHash=R.hash(R.canonical(d.legacyPlan));r.phase='folder_meta';return{state:s,route:recoveryRoute,call:R.request(r,cfg)}}\n  const businessIntent=call.call?.command==='progress'&&['intent','confirmed'].includes(call.call.action);\n  const businessEffect=typeof call.call?.method==='string'&&['POST','PATCH','PUT','DELETE'].includes(call.call.method)||['send','create'].includes(s.stage);\n  if(businessIntent||businessEffect){check(r?.phase==='complete','ORIGINAL_NOT_RETAINED');guard(s,r)}\n  if(businessIntent){const p=r.seal.plan.find(x=>x.step===call.call.step&&x.ref===call.call.ref);check(p,'UNKNOWN_ORIGINAL_STEP');return{state:s,route:call.route,call:{...call.call,digest:p.digest}}}\n  return{state:s,...call};\n }\n function advance(original,sent,response,dep,baseDispatch,baseAdvance){const prepared=dispatch(original,baseDispatch),s=prepared.state,r=s._rc;check(R.equal(sent,Object.fromEntries(Object.entries(prepared).filter(([k])=>k!=='state'))),'UNMATCHED_RECOVERY_RESPONSE');\n  try{\n   if(active(r)){\n    if(r.phase==='freeze'){check(R.equal(response,{status:'frozen',result:null}),'FROZEN_PLAN_UNCERTAIN');r.phase='store';return s}\n    R.advanceStorage(r,response,cfg,descriptor(s));\n    if(r.phase!=='complete')return s;\n    guard(s,r);return baseAdvance(s,baseDispatch(s),{status:'frozen',result:null},dep);\n   }\n   const oldCall=baseDispatch(s),next=baseAdvance(s,oldCall,response,dep);\n   if(oldCall.call?.command==='acquire'&&oldCall.call.kind!=='snapshot.read'&&response?.status==='acquired'&&next.stage!=='done'){\n    check(response.result?.status==='acquired'&&typeof response.result.effectiveAt==='string');next._rc={phase:'preparing',identity:{...s._rc.identity,effectiveAt:new Date(response.result.effectiveAt).toISOString()}};\n   }\n   if(oldCall.call?.command==='acquire'&&oldCall.call.kind==='snapshot.read')delete next._rc;\n   return next;\n  }catch(e){if(r&&r.phase!=='acquiring'){r.phase='failed';s.stage='hold';return s}throw e}\n }\n return{\n  advance\n};\n}\n\nfunction describeRecovery(s){\nconst standard=(kind,payload,scope='OWNER')=>({schemaVersion:1,kind,principalScope:scope,payload}),pack=(request,plan,effects)=>({request,legacyPlan:plan,effects:effects.map((e,i)=>({step:plan[i].step,ref:plan[i].ref,semanticEffect:e}))});\nconst p=s.plan,e={step:p.step,ref:p.ref,mode:p.mode,before:p.before?.fields??null,fields:p.fields,...(p.productInterest?{productInterest:p.productInterest}:{})};return pack(standard(s.request.kind,s.request.payload),[s.entry],[e])\n}\n\nconst RCV=createRecoveryContract(require('crypto'),Buffer);const RCB=createRecoveryBoundary(RCV,describeRecovery,{\"ready\":false,\"folderId\":\"REPLACE_WITH_PRIVATE_RECOVERY_FOLDER_ID\",\"ownerPermissionId\":\"REPLACE_WITH_OWNER_PERMISSION_ID\",\"contractRelease\":\"9f5e052430649c867321ae95c0740d48ccf6296cce9befa360d9960824f0bcc9\"},4);\nreturn [{json:RCB.advance(sent.state,{route:sent.route,call:sent.call},x[0].json,dep,M.dispatch,M.advance),pairedItem:{item:0}}];"
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000011"
+    },
+    {
+      "name": "Return result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        660
+      ],
+      "parameters": {
+        "jsCode": "const x=$input.all();if(x.length!==1||!x[0].json.call)throw Error('INVALID_DISPATCH');return [{json:x[0].json.call,pairedItem:{item:0}}];"
+      },
+      "id": "9b64032e-7c8a-4d1f-87bb-000000000012"
+    },
+    {
+      "id": "9676bb4f-c96a-5c45-8a79-b3984345ef9e",
+      "name": "Private recovery record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        1150
+      ],
+      "retryOnFail": false,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "REPLACE_WITH_RECOVERY_DRIVE_CREDENTIAL_ID",
+          "name": "Owner private recovery Drive"
+        }
+      },
+      "parameters": {
+        "method": "={{ $json.call.method }}",
+        "url": "={{ $json.call.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={{ JSON.stringify($json.call.query || {}) }}",
+        "sendBody": "={{ $json.call.method === \"POST\" }}",
+        "contentType": "raw",
+        "rawContentType": "={{ $json.call.contentType || \"application/json\" }}",
+        "body": "={{ $json.call.body || \"\" }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Internal input": {
+      "main": [
+        [
+          {
+            "node": "Initialize lead operation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialize lead operation": {
+      "main": [
+        [
+          {
+            "node": "Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "CORE input",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pace read",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pace write",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Private recovery record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CORE input": {
+      "main": [
+        [
+          {
+            "node": "Call CORE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call CORE": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pace read": {
+      "main": [
+        [
+          {
+            "node": "Airtable read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable read": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pace write": {
+      "main": [
+        [
+          {
+            "node": "Airtable write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable write": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply response": {
+      "main": [
+        [
+          {
+            "node": "Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Private recovery record": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jerusalem",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  },
+  "pinData": {}
+}

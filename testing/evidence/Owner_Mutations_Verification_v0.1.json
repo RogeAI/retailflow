@@ -1,0 +1,454 @@
+{
+  "version": "0.1",
+  "date": "2026-12-04",
+  "node": "v24.22.3",
+  "checks": [
+    {
+      "id": "OM-01",
+      "name": "Create customer: exact stable ID, private original, one frozen/confirmed write and client envelope",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-02",
+      "name": "Customer update preserves immutable ID, created time and native order/lead links",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-03",
+      "name": "Complete customer-escalation task with multiline description; change Status only",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-04",
+      "name": "Low-stock task closure preserves episode source and Sent alert; no reset/re-alert",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-05",
+      "name": "Duplicate normalized customer email rejects without original or provider write",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-06",
+      "name": "Missing update target rejects and releases positively without mutation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-07",
+      "name": "Task Open ↔ In progress and both terminal transitions follow approved lifecycle",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-08",
+      "name": "Completed/Cancelled task cannot reopen or switch terminal state",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-09",
+      "name": "Unchanged customer or task is successful empty-plan no-op with no retained snapshot/write",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-10",
+      "name": "Complete pagination covers duplicates on later pages and cyclic pages fail closed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-11",
+      "name": "Redacted or ambiguous existing data is held, never accepted as empty or uniqueness proof",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-12",
+      "name": "Source changes during private retention stop before business intent",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-13",
+      "name": "Unknown freeze or private-ACL failure never reaches business intent/write",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-14",
+      "name": "Unknown provider write never retries/confirms/finishes success",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-15",
+      "name": "Wrong provider readback remains held with no false confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-16",
+      "name": "Busy/running/conflict/recovery-required acquisition performs no private storage/provider write",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-17",
+      "name": "Terminal replay returns exact prior reference without new effects; wrong reference is unknown",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-18",
+      "name": "Invalid principal, unknown payload/field and malformed email are rejected before acquisition",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-19",
+      "name": "Generated default-off initializer grants no operation or external effect",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-20",
+      "name": "Ingress binds all three new actions only after existing enable/authenticated webhook boundary",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-21",
+      "name": "New local child normalization requires exact original operationId and forbids extra/private fields",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-22",
+      "name": "Different native sent-call association cannot authorize a controller advance",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-23",
+      "name": "Complete paginated customer reads preserve all unrelated rows through create/final verification",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-24",
+      "name": "Duplicate task source or two active low-stock episodes fail closed before a write",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-25",
+      "name": "Unknown intent prevents write; unknown finish preserves unresolved client identity despite confirmed effect",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-26",
+      "name": "Unchanged Python client accepts exact native success envelopes for all three new actions",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-A01",
+      "level": "Authoritative source",
+      "name": "Airtable single POST/partial PATCH,field shapes/empty omissions,paging and permission scopes",
+      "method": "https://airtable.com/developers/web/api/update-record ;https://airtable.com/developers/web/api/create-records ;https://airtable.com/developers/web/api/list-records ;https://airtable.com/developers/web/api/field-model",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-A02",
+      "level": "Authoritative source",
+      "name": "Exact selected n8n2.49.8 native registry/HTTP/Code/Wait/CORE conventions retained",
+      "method": "Selected source hashes retained in N8n_Node_Visual_Verification_v0.1.json;https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-S01",
+      "level": "Static / technical",
+      "name": "All248nodes/97Code/19types,reachability/no duplicates/default-off;16native files byte-identical",
+      "method": "static_verification.json",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-S02",
+      "level": "Static / technical",
+      "name": "Exact20action routing/strict correlated results;SQL/prompt/app/dependencies unchanged;new helper necessity",
+      "method": "Workflow§28;native/source hashes;preserved SQL/prompt blocks",
+      "result": "Pass"
+    },
+    {
+      "id": "OM-S03",
+      "level": "Static / technical",
+      "name": "17canvases/248nodepanels/265PNGs match exact native hashes,parameters,graph ports and labels",
+      "method": "screen_verification.json",
+      "result": "Pass"
+    }
+  ],
+  "limitations": "Actual generated native Code wrappers with synthetic controller, Drive, Airtable and owner context. No native engine, imported workflow, provider call, SQL engine, UI/OIDC or actual permission/quiescence evidence.",
+  "static": {
+    "version": "0.1",
+    "date": "2026-12-04",
+    "nodes": 248,
+    "codeNodes": 97,
+    "types": 19,
+    "changedNative": 1,
+    "unchangedNative": 16,
+    "newNodes": 12,
+    "newCodeNodes": 5,
+    "previousEmbeddedJavaScriptCharacters": 887390,
+    "currentEmbeddedJavaScriptCharacters": 928397,
+    "addedEmbeddedCharacters": 41007,
+    "registrySourceHashesRetained": true,
+    "noDuplicateNodesEdges": true,
+    "reachable": true,
+    "allCodeCompiles": true,
+    "helperPruningIdempotent": true,
+    "oldNativeNodesChanged": [
+      "Normalize result",
+      "Route owner action",
+      "Validate owner request"
+    ],
+    "headerAuthRetained": true,
+    "defaultOff": true,
+    "timeoutSeconds": 300,
+    "SQLBodiesChanged": false,
+    "modelPromptsChanged": false,
+    "dependenciesAdded": false,
+    "limitation": "Static/source checks only;no n8n engine/import/SQL/provider/UI execution"
+  },
+  "screens": {
+    "canvases": 17,
+    "panels": 248,
+    "pngs": 265,
+    "exactJSON": true,
+    "exactParameters": true,
+    "graphParity": true,
+    "labelsAndPNGsChecked": true,
+    "status": "Pass;simulated native format only"
+  },
+  "sourceSha256": {
+    "Owner_Mutations_v0.1.js": "e058e6d1e9bf9db60dd08001df40583b4b2d386dd1b4523623b5718db5d56eed",
+    "build_native.cjs": "eb323c7b9be11c53f923cc2987dae2f7e9a821c632195539d4827a0d3ea89bbf",
+    "test_owner_mutations.cjs": "18575ce77c1529bade152fb9021a42428b0f97f58b2e89c82d05907252e8f3fa",
+    "verify_static.cjs": "e8e92c0d85880eb1862fb63fac90ee024b4b7bdac2cdae1eeabdd64905555a33"
+  },
+  "nativeInventory": [
+    {
+      "family": "WF-APP-01",
+      "previous": "WF-APP-01_v0.9.json",
+      "file": "WF-APP-01_v0.10.json",
+      "changed": true,
+      "contractRelease": "5c89d23145b189747b6eaea098faa4abc3c15ac0b0dc0038002c50a60b724bf6",
+      "sha256": "ab40ebcbc40d1595f2076dc175362018c3d039fdf63f7143eec0cb926f3d0fb0",
+      "nodes": 30,
+      "recoveryRoute": null
+    },
+    {
+      "family": "WF-CORE-01",
+      "previous": "WF-CORE-01_v0.1.json",
+      "file": "WF-CORE-01_v0.1.json",
+      "changed": false,
+      "contractRelease": null,
+      "sha256": "eeb4d1a61e04b4567915473582755e0a455420d22e47f0810e5bf6d0379bd0f2",
+      "nodes": 9,
+      "recoveryRoute": null
+    },
+    {
+      "family": "WF-CS-01",
+      "previous": "WF-CS-01_v0.3.json",
+      "file": "WF-CS-01_v0.3.json",
+      "changed": false,
+      "contractRelease": "baa5f7f9362c5d690d1bd41793ab62020c7eb2eca0a7ddd25da56a3113f0d8c6",
+      "sha256": "bca29b87d5220c7751cee76c7d91ea13cba8fe2ce09b651199c2f531c52e5e41",
+      "nodes": 21,
+      "recoveryRoute": 8
+    },
+    {
+      "family": "WF-CS-02",
+      "previous": "WF-CS-02_v0.2.json",
+      "file": "WF-CS-02_v0.2.json",
+      "changed": false,
+      "contractRelease": null,
+      "sha256": "c3f5064ece5a95c77696f14185a9d92fa9662b7b1d34094a8c0a6e340057feeb",
+      "nodes": 10,
+      "recoveryRoute": null
+    },
+    {
+      "family": "WF-CS-03",
+      "previous": "WF-CS-03_v0.2.json",
+      "file": "WF-CS-03_v0.2.json",
+      "changed": false,
+      "contractRelease": null,
+      "sha256": "929d44964062c341043813edc914ca5400cbf898fa0cf36a005d62d7a467c99d",
+      "nodes": 10,
+      "recoveryRoute": null
+    },
+    {
+      "family": "WF-CS-04",
+      "previous": "WF-CS-04_v0.3.json",
+      "file": "WF-CS-04_v0.3.json",
+      "changed": false,
+      "contractRelease": "026931323ac4506fb93d7d6e58e1218cabce4bea4a19bf0b5ecab1e5eceb01e5",
+      "sha256": "a8d7ea81239fee2774dce5340ac320359132fb0bacce6920a4f8db4186689190",
+      "nodes": 14,
+      "recoveryRoute": 5
+    },
+    {
+      "family": "WF-FIN-01",
+      "previous": "WF-FIN-01_v0.1.json",
+      "file": "WF-FIN-01_v0.1.json",
+      "changed": false,
+      "contractRelease": null,
+      "sha256": "677b0829f3210f07f6096afd91aa54cfd24d2ad6661ccef18f589ed4642c17e5",
+      "nodes": 2,
+      "recoveryRoute": null
+    },
+    {
+      "family": "WF-FIN-02",
+      "previous": "WF-FIN-02_v0.3.json",
+      "file": "WF-FIN-02_v0.3.json",
+      "changed": false,
+      "contractRelease": "7ba2414558c9032d4e8e84f8ab4a05966df68e14510880fc9dd562a1b1ae025b",
+      "sha256": "e6eced08145af6bf1e2b53befc2b90797a0ce2e401443ba22e1cde7863df68b0",
+      "nodes": 13,
+      "recoveryRoute": 5
+    },
+    {
+      "family": "WF-FIN-03",
+      "previous": "WF-FIN-03_v0.3.json",
+      "file": "WF-FIN-03_v0.3.json",
+      "changed": false,
+      "contractRelease": "8b4a5fa1382262a23299371c3967ce9fc48a40161966d8752d18bf6500cccde8",
+      "sha256": "429756b7836833b6415dfb933983b1a43b1e6002f1cf8a51c60b4906ffe3732e",
+      "nodes": 19,
+      "recoveryRoute": 8
+    },
+    {
+      "family": "WF-MGR-01",
+      "previous": "WF-MGR-01_v0.4.json",
+      "file": "WF-MGR-01_v0.4.json",
+      "changed": false,
+      "contractRelease": "43c2101e879df6113f8caa5c95f804b8ad98f65d851553f7f36afb5240d6ae7c",
+      "sha256": "5045ddf659b6bd0ca480f2fa1f3af116611cb61e3d58d48db868fe10e6a8b999",
+      "nodes": 19,
+      "recoveryRoute": 6
+    },
+    {
+      "family": "WF-MGR-02",
+      "previous": "WF-MGR-02_v0.4.json",
+      "file": "WF-MGR-02_v0.4.json",
+      "changed": false,
+      "contractRelease": null,
+      "sha256": "0650c3a8c50dee96986013a305faa34be13a0450aac703704607cc496402b31a",
+      "nodes": 10,
+      "recoveryRoute": null
+    },
+    {
+      "family": "WF-MGR-03",
+      "previous": "WF-MGR-03_v0.4.json",
+      "file": "WF-MGR-03_v0.4.json",
+      "changed": false,
+      "contractRelease": "7a872fad02358eefb2a4fea95c1451dc884b1a3def3c9e1c1e9745cf056ed71a",
+      "sha256": "d759914a6c40888f4385f6cc33a87fd280daecd4a6a398f09530b72b7635b2c9",
+      "nodes": 13,
+      "recoveryRoute": 5
+    },
+    {
+      "family": "WF-SAL-01",
+      "previous": "WF-SAL-01_v0.5.json",
+      "file": "WF-SAL-01_v0.5.json",
+      "changed": false,
+      "contractRelease": "9f5e052430649c867321ae95c0740d48ccf6296cce9befa360d9960824f0bcc9",
+      "sha256": "f774aea4ca046f2bea7f98c7edef265cf3cd6b12dff34514bb71badb3a55cfc5",
+      "nodes": 13,
+      "recoveryRoute": 4
+    },
+    {
+      "family": "WF-SAL-02",
+      "previous": "WF-SAL-02_v0.3.json",
+      "file": "WF-SAL-02_v0.3.json",
+      "changed": false,
+      "contractRelease": "5439dc75f3ccf1a3558076b30e57a38615b9a1ac327ac6aec688ab7ab8503641",
+      "sha256": "146ef7f354bf51d935881693a3be8194fec5bd1a0e46e4b0e06bd01e3930d8a3",
+      "nodes": 19,
+      "recoveryRoute": 7
+    },
+    {
+      "family": "WF-SAL-03",
+      "previous": "WF-SAL-03_v0.4.json",
+      "file": "WF-SAL-03_v0.4.json",
+      "changed": false,
+      "contractRelease": "d5d6198659418aff4d3908f70c95275063b56343ca337fe9035cef8f4309f5d1",
+      "sha256": "f99ce838eea5ab7b0d395c32a8032bebec54ed489c1014628f2bb6542bcc8489",
+      "nodes": 18,
+      "recoveryRoute": 6
+    },
+    {
+      "family": "WF-SAL-04",
+      "previous": "WF-SAL-04_v0.4.json",
+      "file": "WF-SAL-04_v0.4.json",
+      "changed": false,
+      "contractRelease": "15050fa2e890ffb4ac12a8a8a178388ff80d4998f8c9a1446158a6443cd22982",
+      "sha256": "7adce3b5c915d1e74cba8ecebea6247d1b9aa8589af652543ddef3b0ce2d4aee",
+      "nodes": 13,
+      "recoveryRoute": 4
+    },
+    {
+      "family": "WF-SAL-05",
+      "previous": "WF-SAL-05_v0.3.json",
+      "file": "WF-SAL-05_v0.3.json",
+      "changed": false,
+      "contractRelease": "f825e4aace221031b8205ff20930e7c47f7edf2ec6df3e02499469a5e508e317",
+      "sha256": "27b937b5b43aed8b9328839e0bc6d71c6f5c8d17aaf68061c6280585dd26c014",
+      "nodes": 15,
+      "recoveryRoute": 5
+    }
+  ],
+  "newFunctionalChecks": 26,
+  "newRecords": 31,
+  "previousFunctionalPass": 783,
+  "functionalPass": 809,
+  "gate": "NOT PASSED",
+  "sourceDate": "2026-12-04",
+  "sourceReferences": [
+    "https://airtable.com/developers/web/api/update-record ;https://airtable.com/developers/web/api/create-records ;https://airtable.com/developers/web/api/list-records ;https://airtable.com/developers/web/api/field-model",
+    "Selected source hashes retained in N8n_Node_Visual_Verification_v0.1.json;https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest"
+  ],
+  "designSha256": {
+    "Workflow_Design_v0.34.md": "78808628764b9daea41dd14ea763b538a62757236598c6dfd32a73962f2c8668",
+    "Solution_Architecture_v0.12.md": "81bfb7570b19f6c34a679d9eaa737e611564889ed9e585bd8c28e096b8bd2605",
+    "Database_Design_v0.11.md": "d91b94f1e075255690521329423412c8bdfd79fc5fc71a1ce4c8848f9885de1a",
+    "AI_Agent_Design_v0.19.md": "f3ccde75be692ab656f483eeb1238810c562d63be1c43b11aa544b573f67db2c"
+  },
+  "workbook": {
+    "file": "Test_and_Verification_v0.38.xlsx",
+    "sha1": "72d54dc793d5f44369af652de934d57a19f32164",
+    "size": 111269,
+    "uniqueRecords": 931,
+    "priorRecords": 900,
+    "newRecords": 31,
+    "offlineFunctionalPass": 809,
+    "newFunctionalPass": 26,
+    "pythonReusedRegression": 0,
+    "targetRuntimePass": 0,
+    "formalNotRun": 30,
+    "openIssues": 5,
+    "openRisks": 10,
+    "plannedLinks": 99,
+    "gate": "NOT PASSED",
+    "unrelatedCellsAndStylesPreserved": true,
+    "nativeFeaturesAndCalculationMetadataPreserved": true,
+    "historicalFailureResultsPreserved": true
+  }
+}

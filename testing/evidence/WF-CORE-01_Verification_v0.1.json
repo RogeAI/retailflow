@@ -1,0 +1,186 @@
+{
+  "scope": "Exact embedded validator and normalizer executed against mocked n8n $input.all() and synthetic DB output. Query argument arrays observed before driver binding. No PostgreSQL, Switch, n8n import, driver or provider execution.",
+  "checks": [
+    {
+      "id": "JSON-CORE-01",
+      "description": "Acquire maps fixed 5 arguments",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-02",
+      "description": "Freeze serializes one JSON plan argument",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-03",
+      "description": "Progress preserves explicit null and seven positional values",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-04",
+      "description": "Hold uses four explicit null values",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-05",
+      "description": "Finish accepts correct success/rejection arguments",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-06",
+      "description": "Unknown command, recovery, injected SQL and invalid ID blocked",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-07",
+      "description": "Duplicate/malformed plan and invalid digest blocked",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-08",
+      "description": "Invalid evidence and illegal finish blocked",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-09",
+      "description": "Invalid item count rejects before database",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-10",
+      "description": "Acquired response requires exact effective timestamp",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-11",
+      "description": "Replay and busy never become acquired",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-12",
+      "description": "Only exact action-specific results accepted",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-13",
+      "description": "Unexpected DB fields and empty/multiple outputs fail closed",
+      "pass": true
+    },
+    {
+      "id": "JSON-CORE-14",
+      "description": "Fixed queries, arity, topology, credential omission and inactive artifact",
+      "pass": true
+    }
+  ],
+  "fixtures": {
+    "acquire": {
+      "operationId": "12345678-1234-4abc-8abc-1234567890ab",
+      "executionToken": "22345678-1234-4abc-8abc-1234567890ab",
+      "command": "acquire",
+      "kind": "order.create",
+      "principalScope": "OWNER",
+      "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "freeze": {
+      "operationId": "12345678-1234-4abc-8abc-1234567890ab",
+      "executionToken": "22345678-1234-4abc-8abc-1234567890ab",
+      "command": "freeze_plan",
+      "plan": [
+        {
+          "step": "ORDER_HEADER",
+          "ref": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "progress": {
+      "operationId": "12345678-1234-4abc-8abc-1234567890ab",
+      "executionToken": "22345678-1234-4abc-8abc-1234567890ab",
+      "command": "progress",
+      "action": "intent",
+      "step": "ORDER_HEADER",
+      "ref": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "evidence": null
+    },
+    "hold": {
+      "operationId": "12345678-1234-4abc-8abc-1234567890ab",
+      "executionToken": "22345678-1234-4abc-8abc-1234567890ab",
+      "command": "progress",
+      "action": "hold",
+      "step": null,
+      "ref": null,
+      "digest": null,
+      "evidence": null
+    },
+    "finish": {
+      "operationId": "12345678-1234-4abc-8abc-1234567890ab",
+      "executionToken": "22345678-1234-4abc-8abc-1234567890ab",
+      "command": "finish",
+      "outcome": "succeeded",
+      "resultRef": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "errorCode": null
+    }
+  },
+  "observed": {
+    "acquire": {
+      "route": 0,
+      "args": [
+        "12345678-1234-4abc-8abc-1234567890ab",
+        "order.create",
+        "OWNER",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "22345678-1234-4abc-8abc-1234567890ab"
+      ]
+    },
+    "freeze": {
+      "route": 1,
+      "args": [
+        "12345678-1234-4abc-8abc-1234567890ab",
+        "22345678-1234-4abc-8abc-1234567890ab",
+        "[{\"step\":\"ORDER_HEADER\",\"ref\":\"ORD-12345678-1234-4abc-8abc-1234567890ab\",\"digest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}]"
+      ]
+    },
+    "progress": {
+      "route": 2,
+      "args": [
+        "12345678-1234-4abc-8abc-1234567890ab",
+        "22345678-1234-4abc-8abc-1234567890ab",
+        "intent",
+        "ORDER_HEADER",
+        "ORD-12345678-1234-4abc-8abc-1234567890ab",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        null
+      ]
+    },
+    "hold": {
+      "route": 2,
+      "args": [
+        "12345678-1234-4abc-8abc-1234567890ab",
+        "22345678-1234-4abc-8abc-1234567890ab",
+        "hold",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "finish": {
+      "route": 3,
+      "args": [
+        "12345678-1234-4abc-8abc-1234567890ab",
+        "22345678-1234-4abc-8abc-1234567890ab",
+        "succeeded",
+        "ORD-12345678-1234-4abc-8abc-1234567890ab",
+        null
+      ]
+    },
+    "acquired": {
+      "status": "acquired",
+      "result": {
+        "status": "acquired",
+        "effectiveAt": "2026-11-29T12:00:00Z"
+      }
+    }
+  }
+}

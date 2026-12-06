@@ -1,0 +1,324 @@
+{
+  "workflow": "WF-CS-03",
+  "version": "0.1",
+  "date": "2026-12-03",
+  "localRuntime": "v24.22.3",
+  "candidateSha1": "5b03132e27a1d2fa7e46a708a49579ff5d38ad68",
+  "implementation": "Prepared inactive candidate; target execution not performed",
+  "checks": [
+    {
+      "id": "CS3-01",
+      "name": "Default-off generated initializer ignores caller authorization claims",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-02",
+      "name": "Native UUID/hash, successful complete locked snapshot, exact public facts",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-03",
+      "name": "Selected product and inactive suppression",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-04",
+      "name": "Empty transaction tables remain valid initial stock",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-05",
+      "name": "Explicit output whitelist and no internal values",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-06",
+      "name": "Source field projection excludes private data and arbitrary endpoints",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-07",
+      "name": "Input rejects unknown, repeated, excess IDs, scope and arbitrary fields",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-08",
+      "name": "Known busy controller refuses without Airtable read",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-09",
+      "name": "Completed old read cannot replay a current catalogue",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-10",
+      "name": "Unknown freeze holds acquired operation and returns no facts",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-11",
+      "name": "Unknown finish never returns previously computed projection",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-12",
+      "name": "HTTP failure rejects read-only snapshot through CORE",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-13",
+      "name": "Multiple pages are fully collected before release",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-14",
+      "name": "Pagination cycle refused without partial result",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-15",
+      "name": "Incomplete, extra or mismatched page chain refused",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-16",
+      "name": "Missing catalogue record denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-17",
+      "name": "Duplicate raw record denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-18",
+      "name": "Duplicate business ID denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-19",
+      "name": "Private field unexpectedly returned denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-20",
+      "name": "Missing required public description denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-21",
+      "name": "Malformed price precision denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-22",
+      "name": "Future provider record denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-23",
+      "name": "Unresolved order status denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-24",
+      "name": "Orphaned order item denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-25",
+      "name": "Multiple product links denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-26",
+      "name": "Fractional quantity denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-27",
+      "name": "Missing order lines denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-28",
+      "name": "Missing initial movement denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-29",
+      "name": "Unpaid sale movement denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-30",
+      "name": "Paid line without sale denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-31",
+      "name": "Sale quantity mismatch denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-32",
+      "name": "Reservations exceed physical stock denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-33",
+      "name": "Duplicate sale denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-34",
+      "name": "Future inventory movement denied",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-35",
+      "name": "Half-up gross pricing, zero and invalid/unsafe amount boundaries",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-36",
+      "name": "Fresh read operation and token cannot coincide",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-37",
+      "name": "Tampered response association stops without unlock or facts",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-38",
+      "name": "Replenishment and cancellation affect only appropriate stock terms",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-39",
+      "name": "Generated initializer enabled only inside test uses native crypto and fixed CUSTOMER",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS3-S01",
+      "name": "Graph, versioned parameter sets, no credentials, default-off and native callerPolicy none",
+      "level": "Static",
+      "result": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalPass": 39,
+    "staticPass": 1,
+    "failed": 0,
+    "targetRuntimePass": 0
+  },
+  "limitations": [
+    "Native crypto and generated Code/pure state transitions run locally with synthetic Airtable and controller responses.",
+    "No n8n import, PostgreSQL/driver, Airtable/API/credentials, lock concurrency, node itemMatching or workflow caller ACL executed.",
+    "Snapshot coherence relies on the existing global controller and all business writers honoring it; full financial validation remains in business workflows.",
+    "A default-off configuration and callerPolicy none are not proof that an enabled deployment is authenticated.",
+    "No model, Telegram, catalogue translation or guarantee of later availability."
+  ],
+  "authoritativeReview": {
+    "id": "V-61",
+    "result": "Pass",
+    "scope": "Limited source/schema facts, not installed target or import acceptance",
+    "date": "2026-12-03",
+    "baseline": "n8n@2.49.8",
+    "sources": [
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/HttpRequest/HttpRequest.node.ts",
+        "localSource": "HttpRequest.node.ts",
+        "sha256": "b3b8c69d8a54da7abbd451c50d2fd7dc9fc3e25d1036a960de8a7630c0066832"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/HttpRequest/V3/HttpRequestV3.node.ts",
+        "localSource": "HttpRequestV3.node.ts",
+        "sha256": "30324fc788272324c127eaf518829736fbbc199a3ce306dc83e5942c85c5907b"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflow/ExecuteWorkflow.node.ts",
+        "localSource": "ExecuteWorkflow.node.ts",
+        "sha256": "314ec700fd589b2611d287a0d8cea6796ca8f097a2bae206da59e244825bd29e"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflowTrigger/ExecuteWorkflowTrigger.node.ts",
+        "localSource": "ExecuteWorkflowTrigger.node.ts",
+        "sha256": "33a80d36b51edcb2e7493567db2cc7b64afb4dfd3d2aa3a5e2e8d9ef557f084a"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Switch/V3/SwitchV3.node.ts",
+        "localSource": "SwitchV3.node.ts",
+        "sha256": "ceae2b44ca89753059ecd2b0c517f137a64d34d1055db4d6f10572f682db8963"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Wait/Wait.node.ts",
+        "localSource": "Wait.node.ts",
+        "sha256": "97c81fdf2a6eb35ef60f5576eda1e937a8d38a93a221743465489bf140607452"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/workflow/src/interfaces.ts",
+        "localSource": "interfaces.ts",
+        "sha256": "bede5f77fa9fa8b7c485560c66e9c76f464fac2e5d7a962e1be1a17a9a7e0e80"
+      }
+    ],
+    "providerDocs": [
+      "https://support.airtable.com/articles/6292134965-getting-started-with-airtables-web-api",
+      "https://support.airtable.com/articles/9428033215-url-length-limitations-for-web-api-requests",
+      "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflowtrigger/"
+    ],
+    "facts": [
+      "HTTP Request 4.2 supported by wrapper; fullResponse, neverError, JSON, timeout milliseconds and followRedirects supported.",
+      "Execute Workflow 1.3 supports database resource locator, per-item execution and waitForSubWorkflow. Trigger 1.2 supports passthrough.",
+      "Switch 3.2 expression routing, Wait 1.1 interval seconds, native callerPolicy none supported.",
+      "Airtable pages up to 100, offset continuation, repeated fields[] GET projection and 16000-character URL limit; empty fields may be omitted."
+    ]
+  },
+  "artifactSha256": {
+    "WF-CS-03_v0.1.json": "37c539bc887c36be70d9c1529f6226854675c97b67fb62db52809599f3e0fcfb",
+    "Public_Catalogue_v0.1.js": "000f300993c537c1d8ffb21e11c319b9dbc764f8742e767e1f0dd162428c29da",
+    "WF-CS-03_Offline_Verification_v0.1.js": "c1828921a2b5980ccac265487c61456194a17b368d835001c4b41bdcac06ff84",
+    "WF-CS-03_Design_v0.1.svg": "97f5aacf65e921870c893c7fe2d3bd2967e5354f7559c1a157d34ce6ef2f313c"
+  }
+}

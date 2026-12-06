@@ -1,0 +1,193 @@
+{
+  "workflow": "WF-SAL-03",
+  "version": "0.2",
+  "date": "2026-12-03",
+  "method": "Consolidates historical v0.1 11 local V8 functional checks and one static check; actual native Node.js v22.16.0 checks of exact downloaded v0.1 and corrected v0.2 source, independently sealed synthetic message digests, native crypto/Buffer, independent Python UUIDv5 expected vector. Native v0.1: 7 pass, 1 fail; corrected v0.2: 9/9 pass incl new ordinary stale-pointer negative test. Final exact default-off and three changed Code wrappers compiled; unchanged graph. All external providers, SQL, and classifier responses simulated. Historical 11 V8 functional assertions not individually rerun on v0.2; targeted native regression covers changed decision.",
+  "tests": [
+    {
+      "id": "SAL3-01",
+      "scope": "Confirmed interested reply; locked snapshot release before AI, exact plan and verified lead update",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-02",
+      "scope": "Explicit English and Hebrew unsubscribe bypass model, revoke consent and preserve historical fields",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-03",
+      "scope": "Unverified sender, unknown thread, duplicate matching lead or quoted/unsupported MIME review without mutation",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-04",
+      "scope": "Possible refusal or model-only unsubscribe never grants mutation authority",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-05",
+      "scope": "Confirmed not interested clears due without inferring unsubscribe",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-06",
+      "scope": "Converted ordinary reply cannot change status; explicit refusal retains customer link",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-07",
+      "scope": "Sticky unsubscribe cannot be reversed",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-08",
+      "scope": "Incomplete mailbox, changed mailbox, changed event or lead snapshot fail closed before write",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-09",
+      "scope": "Replayed stable event never writes, prior journal result retained",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-10",
+      "scope": "Already recorded intent and failed/mismatched readback retain lock; no repeat write",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-11",
+      "scope": "Model only receives bounded reply text; no email or record ID in payload",
+      "level": "functional/logical",
+      "status": "Pass",
+      "version": "0.1"
+    },
+    {
+      "id": "SAL3-12",
+      "scope": "Default-off graph and nodes compile, no Gmail mutation or actual credentials, valid connections",
+      "level": "static",
+      "status": "Pass",
+      "version": "0.1",
+      "correctedVersionStaticRecheck": "Pass"
+    },
+    {
+      "id": "SAL3-NATIVE-01",
+      "scope": "Native stable UUIDv5 matches independently computed Python expected vector; distinct account/message IDs",
+      "level": "functional/logical",
+      "status": "Pass",
+      "baseline_v0_1": "Pass"
+    },
+    {
+      "id": "SAL3-NATIVE-02",
+      "scope": "Native UTF-8 Hebrew explicit unsubscribe, independently sealed fixture evidence; no model",
+      "level": "functional/logical",
+      "status": "Pass",
+      "baseline_v0_1": "Pass"
+    },
+    {
+      "id": "SAL3-NATIVE-03",
+      "scope": "Malformed base64url, size mismatch and invalid UTF-8 denied",
+      "level": "functional/logical",
+      "status": "Pass",
+      "baseline_v0_1": "Pass"
+    },
+    {
+      "id": "SAL3-NATIVE-04",
+      "scope": "Modified message bytes despite matching From/thread and pre-approved digest denied",
+      "level": "functional/logical",
+      "status": "Pass",
+      "baseline_v0_1": "Pass"
+    },
+    {
+      "id": "SAL3-NATIVE-05",
+      "scope": "Two-page full mailbox and chronological same-lead replies preserve latest pointer",
+      "level": "functional/logical",
+      "status": "Pass",
+      "baseline_v0_1": "Pass"
+    },
+    {
+      "id": "SAL3-NATIVE-06",
+      "scope": "Earlier unresolved reply blocks later ordinary reply; explicit opt-out still wins",
+      "level": "functional/logical",
+      "status": "Pass",
+      "baseline_v0_1": "Pass"
+    },
+    {
+      "id": "SAL3-NATIVE-07",
+      "scope": "Verified older refusal revokes without regressing a later processed pointer",
+      "level": "functional/logical",
+      "status": "Pass",
+      "baseline_v0_1": "Pass"
+    },
+    {
+      "id": "SAL3-NATIVE-08",
+      "scope": "Independently authenticated explicit opt-out when previous diagnostic pointer missing must still revoke and preserve pointer",
+      "level": "functional/logical",
+      "status": "Pass",
+      "baseline_v0_1": "Fail",
+      "baseline_detail": "Expected one write; observed zero (explicit verified unsubscribe blocked by missing historical diagnostic pointer). Corrected in v0.2."
+    },
+    {
+      "id": "SAL3-NATIVE-09",
+      "scope": "Older ordinary reply and ordinary reply with missing diagnostic pointer cannot regress or invent state",
+      "level": "functional/logical",
+      "status": "Pass",
+      "baseline_v0_1": "Not run"
+    }
+  ],
+  "counts": {
+    "functionalLogical": 20,
+    "static": 1,
+    "runtime": 0,
+    "baselineFailures": 1
+  },
+  "sources": [
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users/getProfile",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/Format",
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/",
+    "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.chainllm/",
+    "https://www.rfc-editor.org/rfc/rfc9562.html#section-5.5"
+  ],
+  "designProposal": "Synthetic fixture-only identity authentication via separately trusted owner-controlled exact event digest manifest, not Gmail From or label. Empty manifest and four false guards by default. No real inbox authentication claim; review remains pending. Explicit direct refusal narrow allowlist, broader possible refusal forces review; no automated action on quoted/unsupported messages. All matching inbound messages still suppress outreach by existing SAL-02 conservative guard.",
+  "limitations": [
+    "Native exact source verified with synthetic Gmail/CORE/Airtable/model responses; no actual n8n, AI, SQL or provider runtime. Exact target schemas and credential behavior pending.",
+    "Authentication is only an independently pre-attested synthetic manifest; it is not proof of real SMTP identity. Real addresses disabled. Owner review of manifest preparation/access required; no live mailbox operations. Strict direct single-part UTF-8 text, forwarded/quoted/unknown MIME review; no actual multi-part parser or live authentication validated.",
+    "Complete capped mailbox scan; count/profile history equivalence and retention need actual verification. Narrow explicit opt-out phrases and possible-refusal review; model alone cannot revoke consent; out-of-thread or unverifiable refusal remains manual review and SAL-02 matching inbound guard blocks outreach. Durable owner-visible review disposition, original-effect recovery and actual journal/role/SQL execution remain blocking. Potential mailbox race remains. Test 07 observed older refusal only; test 09 independently covers ordinary stale reply."
+  ],
+  "candidate": "WF-SAL-03_v0.2.json",
+  "sourceSha1": "225775a32534163d4da6540698b4b64c47f72b87",
+  "sourceSha256": "8d33fa0e04d0889898609adbb0f1629f8163d11ccbddfc6b4d5d993d139977bf",
+  "defect": {
+    "id": "DEF-SAL3-01",
+    "scope": "Verified unsubscribe blocked when diagnostic pointer not in current mailbox",
+    "correction": "Permit verified explicit unsubscribe even if previous diagnostic pointer missing; retain prior pointer; ordinary reply still blocked; maintain independent journal event identity.",
+    "status": "Corrected in offline candidate, target verification pending"
+  },
+  "evidenceHashes": {
+    "nativeTestHarnessSha256": "0604886aba81bd4fde6059d35942ab0a760680823d6a6ca9e3eada87adf90f06",
+    "correctedResultsSha256": "58a626951101daad269b3b40c4223651e1fd25b17b3b925200c1971c37651a88",
+    "baselineResultsSha256": "8bc67e1597f7ed4b848e003f7df8e5235055e5e17704a9458787e1e3503ac233"
+  }
+}

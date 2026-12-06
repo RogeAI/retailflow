@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+**/secrets.toml
+testing/.results/
+
+.env
+.env.*
+*.log
+.DS_Store

@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-03",
+  "boundary": "Actual local Node24/Luxon3.7.2/generated Code modules; all transport,CORE responses,Airtable rows and clock synthetic. No target runtime/auth/SQL/API proof.",
+  "checks": [
+    {
+      "id": "OR-01",
+      "name": "Complete locked customers.list projection through release and gateway",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-02",
+      "name": "Complete locked leads.list projection through release and gateway",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-03",
+      "name": "Complete locked orders.list projection through release and gateway",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-04",
+      "name": "Complete locked finance.list projection through release and gateway",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-05",
+      "name": "Complete locked tasks.list projection through release and gateway",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-06",
+      "name": "Defaults and unverified owner boundary stop new queries before lock",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-07",
+      "name": "Input scope and extra authority cannot authorize owner reads",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-08",
+      "name": "All five use existing route3 and exact fixed query with no search forwarding",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-09",
+      "name": "Pagination across every table preserves full cardinality",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-10",
+      "name": "Missing false checkbox and optional source values have explicit empty forms",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-11",
+      "name": "Historical unsubscribed links/interests and Israel civil consent date retained",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-12",
+      "name": "Orders use exact historical ledger amounts and product links",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-13",
+      "name": "Finance outstanding matches sole shared KPI and approved document identities",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-14",
+      "name": "Owner tasks include four statuses without description or source metadata",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-15",
+      "name": "NFC case-insensitive search matches identity/name/email only",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-16",
+      "name": "SQL/formula-like search remains literal and never reaches provider query",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-17",
+      "name": "Search/input bounds and unsupported parameters rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-18",
+      "name": "Freshness exact120s accepted,stale/future/calendar corruption rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-19",
+      "name": "Child correlation,status,cardinality and binary corruption fail closed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-20",
+      "name": "Checkbox wrong type returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-21",
+      "name": "True consent missing evidence returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-22",
+      "name": "Unsubscribed true consent returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-23",
+      "name": "Orphan interest returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-24",
+      "name": "Duplicate interest returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-25",
+      "name": "Future consent returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-26",
+      "name": "Unpaired evidence returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-27",
+      "name": "Converted missing link returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-28",
+      "name": "PII control character returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-29",
+      "name": "Ambiguous normalized email returns unavailable,no partial data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-30",
+      "name": "Unsafe finance URLs,contradictory statuses and extra fields rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-31",
+      "name": "Wrong primitive,extra PII,duplicate ID and monetary corruption refused",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-32",
+      "name": "Read HTTP failure releases only with confirmed rejection",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-33",
+      "name": "Cyclic pagination cannot produce partial owner data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-34",
+      "name": "Busy acquisition returns without reads or stale replay",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-35",
+      "name": "Unconfirmed finish returns no owner data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-36",
+      "name": "Malformed underlying financial ledger blocks even customer list",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-37",
+      "name": "Failed read discards prepared owner data before reject",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-38",
+      "name": "Private owner projections never leak through model-safe summary",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-39",
+      "name": "Existing dashboard and inventory branches retain required data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-40",
+      "name": "Generated native initializer remains default-off despite supplied flags",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-S01",
+      "name": "Code syntax,unchanged graph IDs,parameter types and embedded contract consistency",
+      "level": "Static / technical",
+      "result": "Pass"
+    },
+    {
+      "id": "OR-PY-01",
+      "name": "test_01_generated_five_native_wire_results",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-02",
+      "name": "test_02_typed_live_response_acceptance",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-03",
+      "name": "test_03_correlation_http_and_envelope",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-04",
+      "name": "test_04_freshness_edges",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-05",
+      "name": "test_05_calendar_strictness",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-06",
+      "name": "test_06_customer_fields_and_duplicate_emails",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-07",
+      "name": "test_07_utf16_limits_match_javascript",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-08",
+      "name": "test_08_exact_keys_and_no_extra_private_fields",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-09",
+      "name": "test_09_lead_retained_history_and_inactive_interest",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-10",
+      "name": "test_10_consent_contradictions",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-11",
+      "name": "test_11_interest_unknown_duplicate_and_overflow",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-12",
+      "name": "test_12_money_integer_boolean_bounds_and_totals",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-13",
+      "name": "test_13_order_identity_and_lines",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-14",
+      "name": "test_14_finance_url_and_document_status",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-15",
+      "name": "test_15_task_projection_and_enums",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-16",
+      "name": "test_16_duplicate_id_and_cardinality",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-17",
+      "name": "test_17_malformed_success_maps_to_unknown_without_fabricated_rows",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    },
+    {
+      "id": "OR-PY-18",
+      "name": "test_18_israel_date_not_utc_date_at_midnight",
+      "level": "Functional / logical",
+      "result": "Pass",
+      "evidence": "app_v0.3/offline_test_results.txt;actual Python3.12.16 standard-library synthetic fixture tests"
+    }
+  ],
+  "functionalPass": 58,
+  "artifactSha256": {
+    "Owner_Read_Contract_v0.1.js": "e4fdb89984c2f6d652a0b0a96c080787b45d323a086bd99eb1b81c62a978ada0",
+    "WF-MGR-02_v0.3.json": "d83bfaa8b6163b07376b22b5bc339784610613f1dfa2612cbb13a422191d4a40",
+    "WF-APP-01_v0.7.json": "0e0995118e531c5bfcbef633351c266747acde113d6d0d92c2a6220d1003b466",
+    "Owner_Reads_Offline_Verification_v0.1.js": "962f0853d74608794b651a44a10d2f99d3a1a636e11f9d791a6533e55bfc0022",
+    "WF-MGR-02_Design_v0.3.svg": "df95b2390722f9e8e50e7792df2731572e2697fdd04941ccee6eccab9a7dd401",
+    "WF-APP-01_Design_v0.7.svg": "0c64ff8d4187e48afba161a4b2520cff44dd488b6c07ef993275060cc15d067b",
+    "Owner_Reads_Offline_Dependencies_v0.1.json": "1ef2cdfe3be5b15f09f1224dfddc9702a6c2c0e32f3f56f37570fcb1fa83802c"
+  },
+  "priorUniqueRecords": 748,
+  "priorFunctionalOfflinePass": 673,
+  "cumulativeUniqueRecords": 808,
+  "cumulativeFunctionalOfflinePass": 731,
+  "targetRuntimePass": 0,
+  "formalCasesNotRun": 30,
+  "authoritativeReview": {
+    "id": "V-66",
+    "result": "Pass",
+    "meaning": "Limited primary schema/source applicability,not target acceptance.",
+    "sources": [
+      {
+        "url": "https://airtable.com/developers/web/api/list-records",
+        "facts": "List pagination100 records/offset; omitted false/empty fields; only missing MarketingConsent becomes false; malformed explicit values fail closed."
+      },
+      {
+        "url": "https://support.airtable.com/articles/6292134965-getting-started-with-airtable-s-web-api",
+        "facts": "Authenticated server-side records API and complete pagination; existing fixed base/table IDs and read scope reused,not live account verification."
+      },
+      {
+        "url": "https://docs.python.org/3.13/library/datetime.html",
+        "facts": "Target candidate aware datetime/fromisoformat and calendar/date handling. Actual local3.12.16 behavior tested separately."
+      },
+      {
+        "url": "https://requests.readthedocs.io/en/latest/api/",
+        "facts": "Existing TLS/redirect/timeout API retained; no new transport/dependency test this batch."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/tree/n8n%402.49.8/packages/nodes-base/nodes",
+        "facts": "Reuse already inspected exact Execute Workflow1.3/Trigger1.2,HTTP4.2,Switch3.2,Wait1.1,Code2 and gateway Webhook2/Respond1.4 sources; no node-type/parameter/graph change. Workflow callerPolicy none added as fail-closed default; actual allowlist still unconfigured."
+      }
+    ],
+    "approvedDataDictionary": "Fresh source repository Database_Design_v0.7.md SHA1 eff0502f872e4715a9363728cc9815d3eb677e98;existing9tables,exact MarketingConsent/ProductInterest/links/document fields;no schema expansion."
+  },
+  "necessity": "One original shared wire validator plus source projector,embedded in existing three MGR02/gateway Code wrappers. Adapter/ledger/KPI modules unchanged verbatim; no new workflow/node/business table/integration/dependency/model path. Python duplicates wire checks at required untrusted-response boundary; no business arithmetic beyond total consistency. Existing shared KPI owns outstanding.",
+  "limitations": "Actual owner OIDC/header/native-caller/editor/access/PII retention,private DriveACL,SQL/coherent locking/native looping/pagination/rate timing/API/account/selected dependencies/UI/session/recovery and real runtime remain unverified. All candidates inactive,enabled/recovery/ownerRead guards false and callerPolicy none. No target API/model/SQL/deployment/GitHub operation.",
+  "developmentNotes": "Initial harness issues were corrected before final record freeze: Luxon existing installation path,synthetic source email whitespace invalid under existing adapter,and static assertions initially assumed settings absent from old candidates. Final fixture uses valid stored email. Explicit callerPolicy none added to revised workflow candidates. Intermediate failing/development runs are not counted or represented as final results.",
+  "applicationSha256": {
+    "README.md": "dfde842ff4182d9d7b38ca9ad76098908a684dc308fb5a6bb4604febf26b6aa9",
+    "app.py": "1ddc5bbb64a289b0a8eefd15d4a7dbba3f63846b614415d0593f5bd144a81368",
+    "demo_gateway.py": "192f773b929790b4e4dcbfb71601189a2b498b42d3c9d05632739943bfb6d342",
+    "erp_client.py": "7f34050d5c9c6a8f11faf78d3d662dd12d8935b8db14a2e0ddca5ba539952c1d",
+    "offline_test_results.txt": "4ea9c1abad4f0486362a562e15f80690f3729295bdc0e0c86e5104cb061312a2",
+    "owner_read_fixture.json": "9e40c45ee810dd2ba6ee70e85f094fea3edd019498d17dcda3a321f6aa031058",
+    "requirements.txt": "dea06ef6bc3289b01103fdcb74f8448aed6c1424280d847b00de30b1c13ea1c5",
+    "test_app_contract.py": "3ba468d878a498963b2195f373bc54d733efb2581e1b1833ac2ca8f9b5e9ed02",
+    "test_owner_read_contract.py": "8c5f49a4601a5147c573bd0af437f2355f4589d228341cfe0c5c0855b09354b1"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "id": "GAP-S01",
+      "name": "First observation creates exactly one task and episode for untouched low product",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S02",
+      "name": "Repeated low observation has no new task or write",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S03",
+      "name": "Owner completing a task while still low does not reset or recreate episode",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S04",
+      "name": "Recovery above threshold closes only matching open task before clearing marker",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S05",
+      "name": "Terminal task status/history survive recovery",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S06",
+      "name": "New low episode after recovery produces a different stable task",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S07",
+      "name": "All three products including inactive products follow the approved rule",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S08",
+      "name": "Unexpected task/marker mismatch holds without inventing an episode",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S09",
+      "name": "Empty reconciliation succeeds without business effects",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S10",
+      "name": "Affected order/reservation/payment/cancellation behaviors retain their invariants",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S11",
+      "name": "Pending alert sends once, confirms, marks Sent and reads back under one bound original",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S12",
+      "name": "Already Sent history is not sent again",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S13",
+      "name": "Recovered pending episode gets a historical message without reopening its task",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S14",
+      "name": "Unknown send holds without resend or Sent marker",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S15",
+      "name": "Verified send followed by uncertain marker holds without a second send",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S16",
+      "name": "Mismatched provider reply never produces Sent",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S17",
+      "name": "Confirmed terminal alert verifies Sent and skips rather than resending",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S18",
+      "name": "Existing daily report still retains its original and delivers one summary",
+      "result": "Pass"
+    },
+    {
+      "id": "GAP-S19",
+      "name": "Manual helper can validate a held low-stock original without authorizing replay",
+      "result": "Pass"
+    }
+  ],
+  "limitations": "Actual current native wrappers with retained synthetic financial fixtures, exact controller/Drive mocks and synthetic Telegram/Airtable. Affected regression includes existing business journeys; no native engine/provider execution."
+}

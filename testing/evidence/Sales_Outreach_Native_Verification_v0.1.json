@@ -1,0 +1,169 @@
+{
+  "scope": "Native outreach helper verification, source v0.2 and corrected v0.3",
+  "date": "2026-12-03",
+  "method": "Actual offline Node.js v22.16.0, native node:crypto and Buffer; synthetic Gmail API fixtures, no network. UUIDv5 expected values independently derived with Python uuid.uuid5; SHA-256 known vector. Exact source SHA-256 and source repository SHA-1 below.",
+  "sources": [
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users/getProfile",
+      "fact": "emailAddress, messagesTotal, historyId"
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list",
+      "fact": "includeSpamTrash, terminal pagination, estimated result size is not exact total"
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get",
+      "fact": "metadata and raw formats"
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/guides/threads",
+      "fact": "threadId, matching subject and References/In-Reply-To"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9562.html#section-5.5",
+      "fact": "UUIDv5 name-based SHA-1 with version/variant bits"
+    }
+  ],
+  "versions": [
+    {
+      "version": "0.2",
+      "sha256": "457d444a0c67b8c1ad2acd16b3a5c9d7e93c21f84ae5b9abfdf353ed45ab0e7a",
+      "sha1": "6a04a67059bad765289f16181c8e38a6c3023abb",
+      "pass": 13,
+      "fail": 2
+    },
+    {
+      "version": "0.3",
+      "sha256": "f542ae284e2c0d66d33f952646fe2dc033306db89b879e7d55c9abe53b78a2e2",
+      "sha1": "3e8acc59220e7017d097158b39a32db0dca8c177",
+      "pass": 15,
+      "fail": 0
+    }
+  ],
+  "tests": [
+    {
+      "id": "SAL2-NATIVE-01",
+      "scope": "Real SHA-256 known vector and UUIDv5 independently calculated by Python uuid.uuid5",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-02",
+      "scope": "Original canonical content seal and exact frozen-plan reconstruction",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-03",
+      "scope": "Changed original content, expected digest, or frozen plan rejected",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-04",
+      "scope": "English MIME base64url round trip matches intended body and exact recipient",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-05",
+      "scope": "Hebrew MIME subject and body Unicode round trip",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-06",
+      "scope": "Actual MIME readback and provider timestamps derive 72-hour initial transition",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-07",
+      "scope": "Follow-up retains thread, References, subject and increments count only once",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-08",
+      "scope": "Wrong provider message ID, missing SENT label, or failed send cannot confirm",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-09",
+      "scope": "Recipient mismatch and duplicate recipient or extra CC headers fail closed",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-10",
+      "scope": "Unchanged empty mailbox profile and terminal listing produce clear initial evidence",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-11",
+      "scope": "Wrong authenticated mailbox, changed history ID, and stale scan rejected",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-12",
+      "scope": "Incomplete page cursor and missing metadata reject scan",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-13",
+      "scope": "Prior message prevents initial outreach and inbound reply prevents follow-up",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Pass",
+      "corrected_v0_3": "Pass"
+    },
+    {
+      "id": "SAL2-NATIVE-14",
+      "scope": "Mailbox total inconsistent with terminal listing must not be treated as empty",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Fail",
+      "corrected_v0_3": "Pass",
+      "baseline_detail": "Missing expected exception."
+    },
+    {
+      "id": "SAL2-NATIVE-15",
+      "scope": "Missing mailbox count evidence must fail closed",
+      "level": "Functional / logical",
+      "baseline_v0_2": "Fail",
+      "corrected_v0_3": "Pass",
+      "baseline_detail": "Missing expected exception."
+    }
+  ],
+  "counts": {
+    "functionalLogicalDistinctPass": 15,
+    "baselineFailures": 2,
+    "correctedFailures": 0,
+    "targetRuntime": 0
+  },
+  "defect": {
+    "id": "DEF-SAL2-01",
+    "finding": "Missing or inconsistent exact mailbox total allowed clear result despite an incomplete terminal listing.",
+    "correction": "Require nonnegative safe integer before/after messagesTotal, equal totals and exact equality to count of distinct collected IDs, in addition to unchanged account/history ID and complete pagination.",
+    "status": "Corrected in helper; regression 15/15 passed; actual provider semantics and target integration pending."
+  },
+  "limitations": [
+    "No provider calls, n8n import/execution, actual account, AI model, or verified transport. Raw MIME verification is deliberately restricted to the prepared text/plain base64 representation; unrecognized provider transformations fail closed.",
+    "Count equality is a conservative guard, not proof of no concurrent changes. Mailbox completeness and historyId/count semantics must be established on target; 500-message scan cap is a candidate constraint for the small synthetic mailbox. All addresses synthetic .invalid, not deployable as actual Gmail accounts.",
+    "Durable storage and trusted retrieval of original-effect seal and frozen journal, trusted mailbox read orchestration, actual AI call, locked Airtable projection, native node integration and full delivery/recovery orchestration are incomplete. No complete ninth workflow candidate or runtime approval."
+  ]
+}

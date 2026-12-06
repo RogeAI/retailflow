@@ -1,0 +1,17 @@
+{
+  "name": "retailflow-verification",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Local verification tooling only. No application runtime dependencies.",
+  "scripts": {
+    "test": "node checks/test_reply.cjs && node checks/test_stock.cjs && node checks/test_integration.cjs && node checks/verify_helpers.cjs && node checks/verify_native.cjs"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.28.5",
+    "@babel/types": "7.28.5",
+    "luxon": "3.7.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

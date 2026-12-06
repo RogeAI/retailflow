@@ -1,0 +1,480 @@
+{
+  "name": "WF-CS-04 – validated escalation (inactive design candidate)",
+  "nodes": [
+    {
+      "name": "Internal input",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        50,
+        150
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "faa78f5b-ced2-5fd5-8bce-efc6c1bef575"
+    },
+    {
+      "name": "Initialize escalation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        270,
+        150
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const E=(()=>{\n// Deterministic internal escalation. No network, model text or credential handling.\nconst NS='4f5c9205-2d7b-4cef-96b7-a8665982a030';\nconst ISSUE={policy_review:'Policy review',order_enquiry:'Order enquiry',public_information:'Public information enquiry',other:'Unresolved enquiry'};\n\nconst obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);\nconst exact=(x,k)=>obj(x)&&Object.keys(x).length===k.length&&k.every(v=>Object.hasOwn(x,v));\nconst ck=(x,m='INVALID_ESCALATION')=>{if(!x)throw Error(m)};\nconst uid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);\n\nconst clone=x=>JSON.parse(JSON.stringify(x));\nfunction canonical(x){if(x===null||typeof x==='string'||typeof x==='boolean')return JSON.stringify(x);if(typeof x==='number'){ck(Number.isSafeInteger(x));return JSON.stringify(x)}if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';ck(obj(x));return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'}\n\nfunction instant(x){ck(typeof x==='string'&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?Z$/.test(x)&&Number.isFinite(Date.parse(x)),'INVALID_DATE');const n=Date.parse(x);ck(new Date(n).toISOString().replace('.000Z','Z')===x.replace('.000Z','Z'),'NONCANONICAL_DATE');return n}\nfunction uuid5(name,crypto){const ns=NS.replaceAll('-','');const h=crypto.createHash('sha1').update(Buffer.from(ns,'hex')).update(name,'utf8').digest();h[6]=(h[6]&15)|80;h[8]=(h[8]&63)|128;const s=h.subarray(0,16).toString('hex');return `${s.slice(0,8)}-${s.slice(8,12)}-${s.slice(12,16)}-${s.slice(16,20)}-${s.slice(20)}`}\nfunction config(c){ck(obj(c)&&/^app[A-Za-z0-9]{14}$/.test(c.baseId)&&/^tbl[A-Za-z0-9]{14}$/.test(c.tasksTableId)&&/^[1-9]\\d{0,15}$/.test(c.ownerChatId)&&/^[1-9]\\d{0,15}$/.test(c.ownerBotId),'INVALID_CONFIG');ck(Number.isSafeInteger(Number(c.ownerChatId))&&Number.isSafeInteger(Number(c.ownerBotId)),'UNSAFE_DESTINATION');ck(Number.isSafeInteger(c.maxPerConversation)&&c.maxPerConversation>=1&&c.maxPerConversation<=10&&Number.isSafeInteger(c.windowSeconds)&&c.windowSeconds>=60&&c.windowSeconds<=86400&&Number.isSafeInteger(c.maxEventAgeSeconds)&&c.maxEventAgeSeconds>=60&&c.maxEventAgeSeconds<=86400,'INVALID_RATE_CONFIG')}\nfunction input(p){ck(exact(p,['eventId','conversationId','eventAt','issueCode','productIds','verifiedUrgent'])&&uid(p.eventId)&&uid(p.conversationId)&&p.eventId!==p.conversationId&&Object.hasOwn(ISSUE,p.issueCode)&&typeof p.verifiedUrgent==='boolean'&&Array.isArray(p.productIds)&&p.productIds.length<=3&&new Set(p.productIds).size===p.productIds.length&&p.productIds.every(x=>['PRD-001','PRD-002','PRD-003'].includes(x)),'INVALID_INPUT');instant(p.eventAt);return {...p,productIds:[...p.productIds].sort()}}\nfunction fields(p,taskId){return {TaskID:taskId,Title:'Customer escalation: '+ISSUE[p.issueCode],Description:`Conversation ${p.conversationId}\\nEvent ${p.eventId}\\nIssue ${p.issueCode}\\nProducts ${p.productIds.join(',')||'none'}`,Priority:p.verifiedUrgent?'High':'Medium',Status:'Open',SourceReference:'CUSTOMER_ESCALATION:'+p.eventId}}\n\n\n\n\n\nfunction outcome(s,status){return {stage:'done',result:{status,taskId:s.taskConfirmed?s.taskFields.TaskID:null,taskCreated:s.taskConfirmed===true,notification:s.alertConfirmed?'confirmed':s.taskConfirmed?'pending':'none'}}}\nfunction start(p,c,d){let s={taskConfirmed:false,alertConfirmed:false};if(!c.enabled||!c.callerRestrictionVerified||!c.recoveryEvidenceVerified||!c.eventIdentityVerified||!c.rateLimitVerified)return outcome(s,'unavailable');try{config(c);const q=input(p);ck(instant(q.eventAt)<=d.now(),'FUTURE_EVENT');const taskOp=d.uuid5('customer-escalation-task:'+q.eventId),alertOp=d.uuid5('customer-escalation-alert:'+q.eventId);const token=d.uuid(),alertToken=d.uuid();ck([taskOp,alertOp,token,alertToken].every(uid)&&new Set([taskOp,alertOp,token,alertToken]).size===4,'INVALID_IDS');s={...s,p:q,cfg:clone(c),taskOp,alertOp,taskToken:token,alertToken,operationId:taskOp,token,mode:'task',stage:'acquire',owned:false,taskFields:fields(q,'TASK-'+taskOp),fingerprint:d.hash(canonical({kind:'task.escalate',principalScope:'CUSTOMER',payload:q}))};return s}catch{return outcome(s,'rejected')}}\n\n\n\n\n\n\n\nreturn {\n  uuid5,\n  start\n};\n})();\nconst cfg={\"enabled\": false, \"callerRestrictionVerified\": false, \"recoveryEvidenceVerified\": false, \"eventIdentityVerified\": false, \"rateLimitVerified\": false, \"baseId\": \"REPLACE_WITH_BASE_ID\", \"tasksTableId\": \"REPLACE_WITH_TASKS_TABLE_ID\", \"ownerChatId\": \"REPLACE_WITH_OWNER_PRIVATE_CHAT_ID\", \"ownerBotId\": \"REPLACE_WITH_OWNER_BOT_ID\", \"maxPerConversation\": 3, \"windowSeconds\": 600, \"maxEventAgeSeconds\": 86400};\nconst items=$input.all();if(items.length!==1||items[0].binary)throw Error('ONE_JSON_ITEM_REQUIRED');\nif(!cfg.enabled||!cfg.callerRestrictionVerified||!cfg.recoveryEvidenceVerified||!cfg.eventIdentityVerified||!cfg.rateLimitVerified)return [{json:{stage:'done',result:{status:'unavailable',taskId:null,taskCreated:false,notification:'none'}},pairedItem:{item:0}}];\nconst crypto=require('crypto');const d={uuid:()=>crypto.randomUUID(),uuid5:n=>E.uuid5(n,crypto),hash:x=>crypto.createHash('sha256').update(x,'utf8').digest('hex'),now:()=>Date.now()};\nreturn [{json:E.start(items[0].json,cfg,d),pairedItem:{item:0}}];"
+      },
+      "id": "2001d60a-62c8-558d-8f32-c4c365a2999c"
+    },
+    {
+      "name": "Dispatch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        150
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const E=(()=>{\n// Deterministic internal escalation. No network, model text or credential handling.\n\n\nconst FIELDS=['TaskID','Title','Description','Priority','Status','SourceReference','Created','DueDate','AlertStatus'];\nconst obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);\n\nconst ck=(x,m='INVALID_ESCALATION')=>{if(!x)throw Error(m)};\n\nconst rid=x=>typeof x==='string'&&/^rec[A-Za-z0-9]{14}$/.test(x);\n\nfunction canonical(x){if(x===null||typeof x==='string'||typeof x==='boolean')return JSON.stringify(x);if(typeof x==='number'){ck(Number.isSafeInteger(x));return JSON.stringify(x)}if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';ck(obj(x));return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'}\n\n\n\n\n\n\nfunction url(c,record=null,offset=null){let u=`https://api.airtable.com/v0/${c.baseId}/${c.tasksTableId}`;if(record!==null){ck(rid(record));return u+'/'+record}const q=['pageSize=100',...FIELDS.map(f=>'fields%5B%5D='+encodeURIComponent(f))];if(offset!==null){ck(typeof offset==='string'&&offset.length>0&&offset.length<=4096);q.push('offset='+encodeURIComponent(offset))}u+='?'+q.join('&');ck(u.length<16000);return u}\n\n\n\n\n\n\nfunction step(s){return s.mode==='alert'?{step:'SEND_ALERT',ref:s.taskFields.TaskID+':OWNER',digest:s.alertDigest}:{step:'TASK',ref:s.taskFields.TaskID,digest:s.taskDigest}}\nfunction dispatch(s){if(s.stage==='done')return {route:4,call:s.result};const base={operationId:s.operationId,executionToken:s.token};if(s.stage==='prelist'||s.stage==='postlist')return {route:1,call:{method:'GET',url:url(s.cfg,null,s.offset)}};if(s.stage==='readback')return {route:1,call:{method:'GET',url:url(s.cfg,s.created.id)}};if(s.stage==='create')return {route:2,call:{method:'POST',url:`https://api.airtable.com/v0/${s.cfg.baseId}/${s.cfg.tasksTableId}`,body:{fields:s.taskFields,typecast:false,returnFieldsByFieldId:false}}};if(s.stage==='send')return {route:3,call:{chatId:s.cfg.ownerChatId,text:s.message}};\n switch(s.stage){case'acquire':return {route:0,call:{...base,command:'acquire',kind:s.mode==='alert'?'alert.send':s.mode==='replay'?'snapshot.read':'task.escalate',principalScope:'CUSTOMER',fingerprint:s.fingerprint}};case'freeze':return {route:0,call:{...base,command:'freeze_plan',plan:s.mode==='replay'?[]:[step(s)]}};case'intent':return {route:0,call:{...base,command:'progress',action:'intent',...step(s),evidence:null}};case'confirm':return {route:0,call:{...base,command:'progress',action:'confirmed',...step(s),evidence:s.evidence}};case'finish':return {route:0,call:{...base,command:'finish',outcome:'succeeded',resultRef:s.mode==='replay'?null:s.mode==='alert'?s.alertRef:s.taskFields.TaskID,errorCode:null}};case'reject':return {route:0,call:{...base,command:'finish',outcome:'rejected',resultRef:null,errorCode:s.rejectCode??'ESCALATION_UNAVAILABLE'}};case'hold':return {route:0,call:{...base,command:'progress',action:'hold',step:null,ref:null,digest:null,evidence:null}};default:throw Error('INVALID_STAGE')}}\n\n\n\n\n\nreturn {\n  dispatch\n};\n})();\nconst a=$input.all();if(a.length!==1||!a[0].json.stage)throw Error('INVALID_STATE');const state=a[0].json;// Original Phase 1 contract. No network calls, worker, provider retries or automatic recovery.\nfunction createRecoveryContract(crypto,Buffer){\n const fail=(ok,message='INVALID_RECOVERY_CONTRACT')=>{if(!ok)throw Error(message)},obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),exact=(x,ks)=>obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n const clone=x=>JSON.parse(JSON.stringify(x)),uid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x),opaque=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{10,160}$/.test(x),hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);\n function canonical(x){if(x===null||typeof x==='string'||typeof x==='boolean')return JSON.stringify(x);if(typeof x==='number'){fail(Number.isFinite(x)&&Math.abs(x)<=Number.MAX_SAFE_INTEGER);return JSON.stringify(x)}if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';fail(obj(x));return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'}\n const equal=(a,b)=>canonical(a)===canonical(b),hash=s=>crypto.createHash('sha256').update(s,'utf8').digest('hex');\n function instant(x){fail(typeof x==='string'&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x);return x}\n function privateConfig(c){fail(exact(c,['ready','folderId','ownerPermissionId','contractRelease'])&&c.ready===true&&opaque(c.folderId)&&typeof c.ownerPermissionId==='string'&&/^[A-Za-z0-9_-]{1,160}$/.test(c.ownerPermissionId)&&hex(c.contractRelease),'RECOVERY_NOT_CONFIGURED')}\n function noSecrets(x){if(Array.isArray(x))return x.forEach(noSecrets);if(!obj(x))return;for(const [k,v]of Object.entries(x)){fail(!/(?:password|secret|credential|authorization|token|api.?key)/i.test(k),'RECOVERY_SECRET_FIELD');noSecrets(v)}}\n function boundPlan(record,bytes){const contextDigest=hash(bytes);return record.effects.map(e=>({step:e.step,ref:e.ref,digest:hash(canonical({contextDigest,effect:e.semanticEffect}))}))}\n function validateRecord(r){fail(exact(r,['schemaVersion','operationId','kind','principalScope','capsuleFileId','contractRelease','effectiveAt','request','effects'])&&r.schemaVersion===2&&uid(r.operationId)&&typeof r.kind==='string'&&/^[a-z][a-z.]{1,63}$/.test(r.kind)&&['OWNER','CUSTOMER','SYSTEM:SALES','SYSTEM:REPLY'].includes(r.principalScope)&&opaque(r.capsuleFileId)&&hex(r.contractRelease)&&obj(r.request));instant(r.effectiveAt);fail(Array.isArray(r.effects)&&r.effects.length>0&&r.effects.length<=64);const steps=new Set();for(const e of r.effects){fail(exact(e,['step','ref','semanticEffect'])&&typeof e.step==='string'&&/^[A-Z0-9_-]{1,80}$/.test(e.step)&&!steps.has(e.step)&&typeof e.ref==='string'&&/^[A-Za-z0-9._:-]{1,160}$/.test(e.ref)&&obj(e.semanticEffect));steps.add(e.step)}noSecrets(r)}\n \n function verify(bytes,journal,c){privateConfig(c);fail(typeof bytes==='string'&&Buffer.byteLength(bytes,'utf8')>0&&Buffer.byteLength(bytes,'utf8')<=1048576);const r=JSON.parse(bytes);validateRecord(r);fail(r.operationId===journal.operationId&&r.kind===journal.kind&&r.principalScope===journal.principalScope&&r.contractRelease===c.contractRelease&&r.capsuleFileId===journal.capsuleFileId&&r.effectiveAt===journal.effectiveAt&&hash(canonical(r.request))===journal.fingerprint,'ORIGINAL_IDENTITY_MISMATCH');fail(equal(boundPlan(r,bytes),journal.plan),'ORIGINAL_FROZEN_PLAN_MISMATCH');return r}\n const base='https://www.googleapis.com/drive/v3',get=(url,query={})=>({method:'GET',url,query});\n function meta(id){return get(base+'/files/'+id,{fields:'id,name,mimeType,trashed,driveId,parents,size,owners(permissionId),ownedByMe'})}\n function permission(id,r){return get(base+'/files/'+id+'/permissions',{pageSize:100,fields:'nextPageToken,permissions(id,type,role,deleted)',...(r.pageToken?{pageToken:r.pageToken}:{})})}\n function request(r,c){switch(r.phase){case'folder_meta':return meta(c.folderId);case'folder_acl':return permission(c.folderId,r);case'generate':return get(base+'/files/generateIds',{count:1,space:'drive'});case'file_meta':return meta(r.fileId);case'file_acl':return permission(r.fileId,r);case'readback':return get(base+'/files/'+r.fileId,{alt:'media'});case'store':{const boundary='rc_'+r.identity.operationId.replaceAll('-','');fail(!r.seal.bytes.includes(boundary));const m={id:r.fileId,name:r.identity.operationId+'.json',mimeType:'application/json',parents:[c.folderId]};return {method:'POST',url:'https://www.googleapis.com/upload/drive/v3/files',query:{uploadType:'multipart',fields:'id'},contentType:'multipart/related; boundary='+boundary,body:['--'+boundary,'Content-Type: application/json; charset=UTF-8','',JSON.stringify(m),'--'+boundary,'Content-Type: application/json; charset=UTF-8','',r.seal.bytes,'--'+boundary+'--',''].join('\\r\\n')}}default:throw Error('INVALID_RECOVERY_STAGE')}}\n \n \n \n \n \n return {\n  canonical,\n  equal,\n  hash,\n  privateConfig,\n  verify,\n  request\n};\n}\n\n// Binds existing business coordinators to RC-01 without replacing their validators or replaying them.\nfunction createRecoveryBoundary(R,describe,cfg,recoveryRoute){\n const copy=x=>JSON.parse(JSON.stringify(x)),check=(x,m='RECOVERY_BOUNDARY_MISMATCH')=>{if(!x)throw Error(m)},active=r=>r&&!['acquiring','preparing','complete','failed'].includes(r.phase);\n function descriptor(s){const d=describe(s);check(d&&Array.isArray(d.effects)&&Array.isArray(d.legacyPlan)&&d.effects.length===d.legacyPlan.length&&d.effects.every((e,i)=>e.step===d.legacyPlan[i].step&&e.ref===d.legacyPlan[i].ref));return d}\n function guard(s,r){const d=descriptor(s);check(R.hash(R.canonical(d.legacyPlan))===r.legacyPlanHash,'LEGACY_PLAN_CHANGED');const record=R.verify(r.seal.bytes,{...r.identity,capsuleFileId:r.fileId,plan:r.seal.plan},cfg);check(R.equal(d.request,record.request)&&R.equal(d.effects,record.effects),'PREPARED_ORIGINAL_CHANGED');return d}\n function dispatch(original,baseDispatch){const s=copy(original),call=baseDispatch(s),r=s._rc;\n  if(call.call?.command==='acquire'&&call.call.kind!=='snapshot.read'){\n   R.privateConfig(cfg);if(!r||r.identity.operationId!==call.call.operationId||r.identity.executionToken!==call.call.executionToken)s._rc={phase:'acquiring',identity:{operationId:call.call.operationId,executionToken:call.call.executionToken,kind:call.call.kind,principalScope:call.call.principalScope,fingerprint:call.call.fingerprint}};\n   return{state:s,...call};\n  }\n  if(active(r)){\n   if(r.phase==='freeze'){guard(s,r);return{state:s,route:call.route,call:{...call.call,plan:copy(r.seal.plan)}}}\n   if(r.seal)guard(s,r);return{state:s,route:recoveryRoute,call:R.request(r,cfg)};\n  }\n  if(call.call?.command==='freeze_plan'&&call.call.plan.length){check(r?.phase==='preparing'&&r.identity.operationId===call.call.operationId,'MISSING_ACQUIRED_RECOVERY_IDENTITY');const d=descriptor(s);check(R.equal(d.legacyPlan,call.call.plan)&&R.hash(R.canonical(d.request))===r.identity.fingerprint);r.legacyPlanHash=R.hash(R.canonical(d.legacyPlan));r.phase='folder_meta';return{state:s,route:recoveryRoute,call:R.request(r,cfg)}}\n  const businessIntent=call.call?.command==='progress'&&['intent','confirmed'].includes(call.call.action);\n  const businessEffect=typeof call.call?.method==='string'&&['POST','PATCH','PUT','DELETE'].includes(call.call.method)||['send','create'].includes(s.stage);\n  if(businessIntent||businessEffect){check(r?.phase==='complete','ORIGINAL_NOT_RETAINED');guard(s,r)}\n  if(businessIntent){const p=r.seal.plan.find(x=>x.step===call.call.step&&x.ref===call.call.ref);check(p,'UNKNOWN_ORIGINAL_STEP');return{state:s,route:call.route,call:{...call.call,digest:p.digest}}}\n  return{state:s,...call};\n }\n \n return{\n  dispatch\n};\n}\n\nfunction describeRecovery(s){\nconst standard=(kind,payload,scope='OWNER')=>({schemaVersion:1,kind,principalScope:scope,payload}),pack=(request,plan,effects)=>({request,legacyPlan:plan,effects:effects.map((e,i)=>({step:plan[i].step,ref:plan[i].ref,semanticEffect:e}))});\n\n  if(s.mode==='alert')return pack({kind:'alert.send',taskId:s.taskFields.TaskID,ownerChatId:s.cfg.ownerChatId,ownerBotId:s.cfg.ownerBotId,digest:s.alertDigest},[{step:'SEND_ALERT',ref:s.taskFields.TaskID+':OWNER',digest:s.alertDigest}],[{chatId:s.cfg.ownerChatId,botId:s.cfg.ownerBotId,text:s.message}]);\n  return pack({kind:'task.escalate',principalScope:'CUSTOMER',payload:s.p},[{step:'TASK',ref:s.taskFields.TaskID,digest:s.taskDigest}],[{table:'Tasks',fields:s.taskFields}]);\n \n}\n\nconst RCV=createRecoveryContract(require('crypto'),Buffer);const RCB=createRecoveryBoundary(RCV,describeRecovery,{\"ready\":false,\"folderId\":\"REPLACE_WITH_PRIVATE_RECOVERY_FOLDER_ID\",\"ownerPermissionId\":\"REPLACE_WITH_OWNER_PERMISSION_ID\",\"contractRelease\":\"026931323ac4506fb93d7d6e58e1218cabce4bea4a19bf0b5ecab1e5eceb01e5\"},5);\nreturn [{json:{state,...RCB.dispatch(state,E.dispatch)},pairedItem:{item:0}}];"
+      },
+      "id": "f4aef1f9-1eb9-5191-929e-553058a23a2d"
+    },
+    {
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        710,
+        150
+      ],
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 6,
+        "output": "={{ $json.route }}"
+      },
+      "id": "3352b54f-ca45-5661-8e21-1560867f8840"
+    },
+    {
+      "name": "CORE input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        950,
+        60
+      ],
+      "parameters": {
+        "jsCode": "const x=$input.all();if(x.length!==1||!x[0].json.call)throw Error('INVALID_DISPATCH');return [{json:x[0].json.call,pairedItem:{item:0}}];"
+      },
+      "id": "bbae9837-de64-55f9-b9ad-917794282680"
+    },
+    {
+      "name": "Call CORE",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        1180,
+        60
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_WF_CORE_01_ID",
+          "mode": "id"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "0d87ed76-a038-5b4e-a004-5827b780b5a2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Pace read",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        950,
+        190
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 1,
+        "unit": "seconds"
+      },
+      "id": "e6cfe65f-fdcb-59c0-a758-8525a68490fb"
+    },
+    {
+      "name": "Airtable read",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        190
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.call.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "01385754-dd1a-5f04-a0a5-6d30f0d0bf97",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Apply response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        490,
+        520
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const E=(()=>{\n// Deterministic internal escalation. No network, model text or credential handling.\nconst NS='4f5c9205-2d7b-4cef-96b7-a8665982a030';\nconst ISSUE={policy_review:'Policy review',order_enquiry:'Order enquiry',public_information:'Public information enquiry',other:'Unresolved enquiry'};\nconst FIELDS=['TaskID','Title','Description','Priority','Status','SourceReference','Created','DueDate','AlertStatus'];\nconst obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);\nconst exact=(x,k)=>obj(x)&&Object.keys(x).length===k.length&&k.every(v=>Object.hasOwn(x,v));\nconst ck=(x,m='INVALID_ESCALATION')=>{if(!x)throw Error(m)};\nconst uid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);\nconst rid=x=>typeof x==='string'&&/^rec[A-Za-z0-9]{14}$/.test(x);\nconst clone=x=>JSON.parse(JSON.stringify(x));\nfunction canonical(x){if(x===null||typeof x==='string'||typeof x==='boolean')return JSON.stringify(x);if(typeof x==='number'){ck(Number.isSafeInteger(x));return JSON.stringify(x)}if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';ck(obj(x));return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'}\nconst equal=(a,b)=>canonical(a)===canonical(b);\nfunction instant(x){ck(typeof x==='string'&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?Z$/.test(x)&&Number.isFinite(Date.parse(x)),'INVALID_DATE');const n=Date.parse(x);ck(new Date(n).toISOString().replace('.000Z','Z')===x.replace('.000Z','Z'),'NONCANONICAL_DATE');return n}\nfunction uuid5(name,crypto){const ns=NS.replaceAll('-','');const h=crypto.createHash('sha1').update(Buffer.from(ns,'hex')).update(name,'utf8').digest();h[6]=(h[6]&15)|80;h[8]=(h[8]&63)|128;const s=h.subarray(0,16).toString('hex');return `${s.slice(0,8)}-${s.slice(8,12)}-${s.slice(12,16)}-${s.slice(16,20)}-${s.slice(20)}`}\n\n\n\nfunction url(c,record=null,offset=null){let u=`https://api.airtable.com/v0/${c.baseId}/${c.tasksTableId}`;if(record!==null){ck(rid(record));return u+'/'+record}const q=['pageSize=100',...FIELDS.map(f=>'fields%5B%5D='+encodeURIComponent(f))];if(offset!==null){ck(typeof offset==='string'&&offset.length>0&&offset.length<=4096);q.push('offset='+encodeURIComponent(offset))}u+='?'+q.join('&');ck(u.length<16000);return u}\nfunction row(r,upper){ck(exact(r,['id','createdTime','fields'])&&rid(r.id)&&obj(r.fields)&&Object.keys(r.fields).every(k=>FIELDS.includes(k)),'INVALID_TASK_RECORD');instant(r.createdTime);const f=r.fields;ck(typeof f.TaskID==='string'&&f.TaskID.startsWith('TASK-')&&uid(f.TaskID.slice(5))&&typeof f.SourceReference==='string'&&/^[A-Za-z0-9._:-]{1,160}$/.test(f.SourceReference)&&['Open','In progress','Completed','Cancelled'].includes(f.Status)&&['Low','Medium','High'].includes(f.Priority)&&typeof f.Title==='string'&&f.Title.trim()&&typeof f.Description==='string'&&f.Description.trim()&&f.Created===r.createdTime&&instant(f.Created)<=upper,'INVALID_TASK_FIELDS');return r}\nfunction page(s,r,now){ck(obj(r)&&r.statusCode===200&&exact(r.body,Object.hasOwn(r.body??{},'offset')?['records','offset']:['records'])&&Array.isArray(r.body.records)&&r.body.records.length<=100,'INVALID_TASK_PAGE');for(const x of r.body.records){row(x,s.stage==='prelist'?instant(s.asOf):now);ck(!s.rows.some(a=>a.id===x.id||a.fields.TaskID===x.fields.TaskID||a.fields.SourceReference===x.fields.SourceReference),'DUPLICATE_TASK');s.rows.push(clone(x))}s.pageCount++;ck(s.pageCount<=100,'PAGE_CAP');if(Object.hasOwn(r.body,'offset')){let n=r.body.offset;ck(typeof n==='string'&&n.length>0&&n.length<=4096&&!s.offsets.includes(n)&&s.pageCount<100,'INVALID_PAGINATION');s.offsets.push(n);s.offset=n;return false}s.offset=null;return true}\nfunction own(s,r,allowClosed=false){row(r,instant(s.observedAt));const expected=clone(s.taskFields);if(allowClosed)expected.Status=r.fields.Status;const actual=clone(r.fields);delete actual.Created;ck(equal(actual,expected),'TASK_READBACK_MISMATCH');return r}\nfunction listInit(s,stage){s.stage=stage;s.rows=[];s.offset=null;s.offsets=[];s.pageCount=0;return s}\nfunction outcome(s,status){return {stage:'done',result:{status,taskId:s.taskConfirmed?s.taskFields.TaskID:null,taskCreated:s.taskConfirmed===true,notification:s.alertConfirmed?'confirmed':s.taskConfirmed?'pending':'none'}}}\n\nfunction step(s){return s.mode==='alert'?{step:'SEND_ALERT',ref:s.taskFields.TaskID+':OWNER',digest:s.alertDigest}:{step:'TASK',ref:s.taskFields.TaskID,digest:s.taskDigest}}\nfunction dispatch(s){if(s.stage==='done')return {route:4,call:s.result};const base={operationId:s.operationId,executionToken:s.token};if(s.stage==='prelist'||s.stage==='postlist')return {route:1,call:{method:'GET',url:url(s.cfg,null,s.offset)}};if(s.stage==='readback')return {route:1,call:{method:'GET',url:url(s.cfg,s.created.id)}};if(s.stage==='create')return {route:2,call:{method:'POST',url:`https://api.airtable.com/v0/${s.cfg.baseId}/${s.cfg.tasksTableId}`,body:{fields:s.taskFields,typecast:false,returnFieldsByFieldId:false}}};if(s.stage==='send')return {route:3,call:{chatId:s.cfg.ownerChatId,text:s.message}};\n switch(s.stage){case'acquire':return {route:0,call:{...base,command:'acquire',kind:s.mode==='alert'?'alert.send':s.mode==='replay'?'snapshot.read':'task.escalate',principalScope:'CUSTOMER',fingerprint:s.fingerprint}};case'freeze':return {route:0,call:{...base,command:'freeze_plan',plan:s.mode==='replay'?[]:[step(s)]}};case'intent':return {route:0,call:{...base,command:'progress',action:'intent',...step(s),evidence:null}};case'confirm':return {route:0,call:{...base,command:'progress',action:'confirmed',...step(s),evidence:s.evidence}};case'finish':return {route:0,call:{...base,command:'finish',outcome:'succeeded',resultRef:s.mode==='replay'?null:s.mode==='alert'?s.alertRef:s.taskFields.TaskID,errorCode:null}};case'reject':return {route:0,call:{...base,command:'finish',outcome:'rejected',resultRef:null,errorCode:s.rejectCode??'ESCALATION_UNAVAILABLE'}};case'hold':return {route:0,call:{...base,command:'progress',action:'hold',step:null,ref:null,digest:null,evidence:null}};default:throw Error('INVALID_STAGE')}}\nconst response=(r,t)=>exact(r,['status','result'])&&r.status===t&&r.result===null;\nfunction terminal(r,ref){return exact(r,['status','result'])&&r.status==='succeeded'&&exact(r.result,['status','resultRef','errorCode'])&&r.result.status==='succeeded'&&r.result.resultRef===ref&&r.result.errorCode===null}\nfunction beginAlert(s,d){s.taskConfirmed=true;s.mode='alert';s.owned=false;s.effectIntent=false;s.operationId=s.alertOp;s.token=s.alertToken;s.message=`Customer escalation\\nTask: ${s.taskFields.TaskID}\\nIssue: ${ISSUE[s.p.issueCode]}\\nPriority: ${s.taskFields.Priority}`;s.alertDigest=d.hash(canonical({chatId:s.cfg.ownerChatId,text:s.message}));s.fingerprint=d.hash(canonical({kind:'alert.send',taskId:s.taskFields.TaskID,ownerChatId:s.cfg.ownerChatId,ownerBotId:s.cfg.ownerBotId,digest:s.alertDigest}));s.stage='acquire';return s}\nfunction advance(old,sent,r,d){let s=clone(old);try{if(!equal(sent,dispatch(s)))return outcome(s,s.taskConfirmed?'partial':'unavailable');const now=d.now();s.observedAt=new Date(now).toISOString();switch(s.stage){\ncase'acquire':{\n if(s.mode==='task'&&terminal(r,s.taskFields.TaskID)){s.mode='replay';s.operationId=d.uuid();s.token=d.uuid();ck(uid(s.operationId)&&uid(s.token)&&s.operationId!==s.token);s.fingerprint=d.hash(canonical({kind:'snapshot.read',taskId:s.taskFields.TaskID}));return s}\n if(s.mode==='alert'&&r?.status==='succeeded'){ck(exact(r,['status','result'])&&exact(r.result,['status','resultRef','errorCode'])&&r.result.status==='succeeded'&&r.result.errorCode===null&&typeof r.result.resultRef==='string'&&new RegExp('^TG:'+s.cfg.ownerChatId+':[1-9][0-9]*$').test(r.result.resultRef),'INVALID_COMPLETED_ALERT');s.alertConfirmed=true;return outcome(s,'ok')}\n ck(exact(r,['status','result']));if(r.status!=='acquired')return outcome(s,s.taskConfirmed?'partial':r.status==='rejected'?'rejected':'unavailable');ck(exact(r.result,['status','effectiveAt'])&&r.result.status==='acquired'&&instant(r.result.effectiveAt)<=now,'INVALID_ACQUIRE');s.asOf=new Date(instant(r.result.effectiveAt)).toISOString();s.owned=true;if(s.mode==='alert'){s.stage='freeze';return s}if(s.mode==='task'){const age=instant(s.asOf)-instant(s.p.eventAt);if(age<0||age>s.cfg.maxEventAgeSeconds*1000){s.rejectCode='STALE_ESCALATION_EVENT';s.stage='reject';return s}}return listInit(s,'prelist')}\ncase'prelist':{\n if(!page(s,r,now))return s;const matches=s.rows.filter(x=>x.fields.TaskID===s.taskFields.TaskID||x.fields.SourceReference===s.taskFields.SourceReference);\n if(s.mode==='replay'){ck(matches.length===1,'MISSING_COMMITTED_TASK');s.created=own(s,matches[0],true);s.taskDigest=d.hash(canonical(s.taskFields));s.stage='freeze';return s}\n ck(matches.length===0,'UNJOURNALED_EXISTING_TASK');let count=0;for(const t of s.rows){if(!t.fields.SourceReference.startsWith('CUSTOMER_ESCALATION:'))continue;const m=/^Conversation ([a-f0-9-]{36})\\nEvent ([a-f0-9-]{36})\\nIssue (policy_review|order_enquiry|public_information|other)\\nProducts (none|PRD-00[123](?:,PRD-00[123])*)$/.exec(t.fields.Description);ck(m&&uid(m[1])&&uid(m[2])&&t.fields.SourceReference==='CUSTOMER_ESCALATION:'+m[2],'INVALID_ESCALATION_HISTORY');if(m[1]===s.p.conversationId&&instant(t.createdTime)>instant(s.asOf)-s.cfg.windowSeconds*1000)count++}if(count>=s.cfg.maxPerConversation){s.rejectCode='ESCALATION_RATE_LIMIT';s.stage='reject';return s}s.taskDigest=d.hash(canonical(s.taskFields));s.stage='freeze';return s}\ncase'freeze':ck(response(r,'frozen'),'UNVERIFIED_FREEZE');s.stage=s.mode==='replay'?'finish':'intent';return s;\ncase'intent':ck(response(r,'recorded'),'UNVERIFIED_INTENT');s.effectIntent=true;s.stage=s.mode==='alert'?'send':'create';return s;\ncase'create':ck(obj(r)&&[200,201].includes(r.statusCode),'UNKNOWN_CREATE');s.created=own(s,r.body);s.stage='readback';return s;\ncase'readback':ck(obj(r)&&r.statusCode===200,'INVALID_GET');const got=own(s,r.body);ck(equal(got,s.created),'INDEPENDENT_GET_MISMATCH');s.independent=got;return listInit(s,'postlist');\ncase'postlist':if(!page(s,r,now))return s;{const matches=s.rows.filter(x=>x.fields.TaskID===s.taskFields.TaskID||x.fields.SourceReference===s.taskFields.SourceReference);ck(matches.length===1&&equal(matches[0],s.independent),'TABLE_MEMBERSHIP_MISMATCH');s.evidence='AT:'+s.created.id+':'+d.hash(canonical(s.created));s.stage='confirm';return s}\ncase'send':{\n ck(exact(r,['ok','result'])&&r.ok===true&&obj(r.result),'UNKNOWN_SEND');const m=r.result;ck(Number.isSafeInteger(m.message_id)&&m.message_id>0&&obj(m.chat)&&m.chat.type==='private'&&String(m.chat.id)===s.cfg.ownerChatId&&obj(m.from)&&m.from.is_bot===true&&String(m.from.id)===s.cfg.ownerBotId&&m.text===s.message&&Number.isSafeInteger(m.date)&&m.date>=Math.floor(instant(s.asOf)/1000)-1&&m.date<=Math.floor(now/1000)+1&&!m.entities?.length&&!m.reply_markup,'UNVERIFIED_SEND');s.alertRef='TG:'+s.cfg.ownerChatId+':'+m.message_id;s.evidence=s.alertRef+':'+d.hash(canonical({messageId:m.message_id,chatId:s.cfg.ownerChatId,botId:s.cfg.ownerBotId,date:m.date,text:m.text}));s.stage='confirm';return s}\ncase'confirm':ck(response(r,'recorded'),'UNVERIFIED_CONFIRM');s.stage='finish';return s;\ncase'finish':ck(response(r,'succeeded'),'UNKNOWN_FINISH');s.owned=false;if(s.mode==='alert'){s.alertConfirmed=true;return outcome(s,'ok')}return beginAlert(s,d);\ncase'reject':return outcome(s,s.taskConfirmed?'partial':s.rejectCode==='ESCALATION_RATE_LIMIT'&&response(r,'rejected')?'rate_limited':'unavailable');\ncase'hold':return outcome(s,s.taskConfirmed?'partial':'unavailable');default:return outcome(s,s.taskConfirmed?'partial':'unavailable')}\n }catch{if(s.owned){if(s.effectIntent||['freeze','intent','confirm','finish','create','readback','postlist','send'].includes(s.stage)){s.stage='hold';return s}s.stage='reject';return s}return outcome(s,s.taskConfirmed?'partial':'unavailable')}}\n\nreturn {\n  uuid5,\n  advance\n,dispatch};\n})();\nconst items=$input.all();if(items.length!==1)throw Error('ONE_RESPONSE_REQUIRED');let prior;try{prior=$('Dispatch').itemMatching(0).json;}catch{throw Error('UNKNOWN_ITEM_ASSOCIATION');}if(!prior.state)throw Error('MISSING_PRIOR_STATE');\nconst crypto=require('crypto');const d={uuid:()=>crypto.randomUUID(),uuid5:n=>E.uuid5(n,crypto),hash:x=>crypto.createHash('sha256').update(x,'utf8').digest('hex'),now:()=>Date.now()};\n// Original Phase 1 contract. No network calls, worker, provider retries or automatic recovery.\nfunction createRecoveryContract(crypto,Buffer){\n const fail=(ok,message='INVALID_RECOVERY_CONTRACT')=>{if(!ok)throw Error(message)},obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),exact=(x,ks)=>obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n const clone=x=>JSON.parse(JSON.stringify(x)),uid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x),opaque=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{10,160}$/.test(x),hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);\n function canonical(x){if(x===null||typeof x==='string'||typeof x==='boolean')return JSON.stringify(x);if(typeof x==='number'){fail(Number.isFinite(x)&&Math.abs(x)<=Number.MAX_SAFE_INTEGER);return JSON.stringify(x)}if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';fail(obj(x));return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'}\n const equal=(a,b)=>canonical(a)===canonical(b),hash=s=>crypto.createHash('sha256').update(s,'utf8').digest('hex');\n function instant(x){fail(typeof x==='string'&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x);return x}\n function privateConfig(c){fail(exact(c,['ready','folderId','ownerPermissionId','contractRelease'])&&c.ready===true&&opaque(c.folderId)&&typeof c.ownerPermissionId==='string'&&/^[A-Za-z0-9_-]{1,160}$/.test(c.ownerPermissionId)&&hex(c.contractRelease),'RECOVERY_NOT_CONFIGURED')}\n function noSecrets(x){if(Array.isArray(x))return x.forEach(noSecrets);if(!obj(x))return;for(const [k,v]of Object.entries(x)){fail(!/(?:password|secret|credential|authorization|token|api.?key)/i.test(k),'RECOVERY_SECRET_FIELD');noSecrets(v)}}\n function boundPlan(record,bytes){const contextDigest=hash(bytes);return record.effects.map(e=>({step:e.step,ref:e.ref,digest:hash(canonical({contextDigest,effect:e.semanticEffect}))}))}\n function validateRecord(r){fail(exact(r,['schemaVersion','operationId','kind','principalScope','capsuleFileId','contractRelease','effectiveAt','request','effects'])&&r.schemaVersion===2&&uid(r.operationId)&&typeof r.kind==='string'&&/^[a-z][a-z.]{1,63}$/.test(r.kind)&&['OWNER','CUSTOMER','SYSTEM:SALES','SYSTEM:REPLY'].includes(r.principalScope)&&opaque(r.capsuleFileId)&&hex(r.contractRelease)&&obj(r.request));instant(r.effectiveAt);fail(Array.isArray(r.effects)&&r.effects.length>0&&r.effects.length<=64);const steps=new Set();for(const e of r.effects){fail(exact(e,['step','ref','semanticEffect'])&&typeof e.step==='string'&&/^[A-Z0-9_-]{1,80}$/.test(e.step)&&!steps.has(e.step)&&typeof e.ref==='string'&&/^[A-Za-z0-9._:-]{1,160}$/.test(e.ref)&&obj(e.semanticEffect));steps.add(e.step)}noSecrets(r)}\n function seal(identity,description,fileId,c){privateConfig(c);fail(uid(identity.operationId)&&uid(identity.executionToken)&&hex(identity.fingerprint)&&obj(description)&&Array.isArray(description.effects));fail(hash(canonical(description.request))===identity.fingerprint,'REQUEST_FINGERPRINT_MISMATCH');const record={schemaVersion:2,operationId:identity.operationId,kind:identity.kind,principalScope:identity.principalScope,capsuleFileId:fileId,contractRelease:c.contractRelease,effectiveAt:instant(identity.effectiveAt),request:clone(description.request),effects:clone(description.effects)};validateRecord(record);const bytes=canonical(record);fail(Buffer.byteLength(bytes,'utf8')<=1048576,'RECOVERY_RECORD_TOO_LARGE');return {bytes,plan:boundPlan(record,bytes)}}\n function verify(bytes,journal,c){privateConfig(c);fail(typeof bytes==='string'&&Buffer.byteLength(bytes,'utf8')>0&&Buffer.byteLength(bytes,'utf8')<=1048576);const r=JSON.parse(bytes);validateRecord(r);fail(r.operationId===journal.operationId&&r.kind===journal.kind&&r.principalScope===journal.principalScope&&r.contractRelease===c.contractRelease&&r.capsuleFileId===journal.capsuleFileId&&r.effectiveAt===journal.effectiveAt&&hash(canonical(r.request))===journal.fingerprint,'ORIGINAL_IDENTITY_MISMATCH');fail(equal(boundPlan(r,bytes),journal.plan),'ORIGINAL_FROZEN_PLAN_MISMATCH');return r}\n const base='https://www.googleapis.com/drive/v3',get=(url,query={})=>({method:'GET',url,query});\n function meta(id){return get(base+'/files/'+id,{fields:'id,name,mimeType,trashed,driveId,parents,size,owners(permissionId),ownedByMe'})}\n function permission(id,r){return get(base+'/files/'+id+'/permissions',{pageSize:100,fields:'nextPageToken,permissions(id,type,role,deleted)',...(r.pageToken?{pageToken:r.pageToken}:{})})}\n function request(r,c){switch(r.phase){case'folder_meta':return meta(c.folderId);case'folder_acl':return permission(c.folderId,r);case'generate':return get(base+'/files/generateIds',{count:1,space:'drive'});case'file_meta':return meta(r.fileId);case'file_acl':return permission(r.fileId,r);case'readback':return get(base+'/files/'+r.fileId,{alt:'media'});case'store':{const boundary='rc_'+r.identity.operationId.replaceAll('-','');fail(!r.seal.bytes.includes(boundary));const m={id:r.fileId,name:r.identity.operationId+'.json',mimeType:'application/json',parents:[c.folderId]};return {method:'POST',url:'https://www.googleapis.com/upload/drive/v3/files',query:{uploadType:'multipart',fields:'id'},contentType:'multipart/related; boundary='+boundary,body:['--'+boundary,'Content-Type: application/json; charset=UTF-8','',JSON.stringify(m),'--'+boundary,'Content-Type: application/json; charset=UTF-8','',r.seal.bytes,'--'+boundary+'--',''].join('\\r\\n')}}default:throw Error('INVALID_RECOVERY_STAGE')}}\n function responseBody(r){fail(obj(r)&&r.statusCode===200&&typeof r.body==='string','RECOVERY_PROVIDER_UNCERTAIN');const b=JSON.parse(r.body);fail(obj(b)&&!Object.hasOwn(b,'error')&&!Object.hasOwn(b,'details'));return b}\n function metadata(b,id,c,folder,r){fail(b.id===id&&b.trashed===false&&!b.driveId&&b.ownedByMe===true&&Array.isArray(b.owners)&&b.owners.length===1&&b.owners[0].permissionId===c.ownerPermissionId,'RECOVERY_OWNER_MISMATCH');if(folder){fail(b.mimeType==='application/vnd.google-apps.folder');return}fail(b.mimeType==='application/json'&&b.name===r.identity.operationId+'.json'&&equal(b.parents,[c.folderId])&&b.size===String(Buffer.byteLength(r.seal.bytes,'utf8')),'RECOVERY_FILE_METADATA_MISMATCH')}\n function acl(r,b,c,next){fail(Array.isArray(b.permissions)&&b.permissions.length<=100);r.permissions.push(...b.permissions);fail(r.permissions.length<=1000&&r.aclPages<10);r.aclPages++;if(Object.hasOwn(b,'nextPageToken')){const t=b.nextPageToken;fail(typeof t==='string'&&t.length>0&&t.length<=4096&&!r.seen.includes(t)&&r.aclPages<10,'INCOMPLETE_RECOVERY_ACL');r.seen.push(t);r.pageToken=t;return}fail(r.permissions.length===1);const a=r.permissions[0];fail(a.id===c.ownerPermissionId&&a.type==='user'&&a.role==='owner'&&a.deleted!==true,'RECOVERY_NOT_PRIVATE');delete r.pageToken;delete r.permissions;delete r.seen;delete r.aclPages;r.phase=next}\n function startAcl(r,phase){r.phase=phase;r.permissions=[];r.seen=[];r.aclPages=0;return r}\n function advanceStorage(r,response,c,description){if(r.phase==='store'){fail(obj(response)&&([200,201].includes(response.statusCode)&&JSON.parse(response.body).id===r.fileId||response.statusCode===409),'RECOVERY_STORE_UNCERTAIN');r.phase='file_meta';return r}\n  if(r.phase==='readback'){fail(obj(response)&&response.statusCode===200&&typeof response.body==='string'&&response.body===r.seal.bytes,'RECOVERY_BYTES_MISMATCH');verify(response.body,{...r.identity,capsuleFileId:r.fileId,plan:r.seal.plan},c);r.phase='complete';return r}\n  const b=responseBody(response);switch(r.phase){case'folder_meta':metadata(b,c.folderId,c,true,r);return startAcl(r,'folder_acl');case'folder_acl':acl(r,b,c,'generate');return r;case'generate':fail(Array.isArray(b.ids)&&b.ids.length===1&&opaque(b.ids[0]));r.fileId=b.ids[0];r.seal=seal(r.identity,description,r.fileId,c);r.phase='freeze';return r;case'file_meta':metadata(b,r.fileId,c,false,r);return startAcl(r,'file_acl');case'file_acl':acl(r,b,c,'readback');return r;default:throw Error('INVALID_RECOVERY_STAGE')}\n }\n return {\n  canonical,\n  equal,\n  hash,\n  privateConfig,\n  verify,\n  request,\n  advanceStorage\n};\n}\n\n// Binds existing business coordinators to RC-01 without replacing their validators or replaying them.\nfunction createRecoveryBoundary(R,describe,cfg,recoveryRoute){\n const copy=x=>JSON.parse(JSON.stringify(x)),check=(x,m='RECOVERY_BOUNDARY_MISMATCH')=>{if(!x)throw Error(m)},active=r=>r&&!['acquiring','preparing','complete','failed'].includes(r.phase);\n function descriptor(s){const d=describe(s);check(d&&Array.isArray(d.effects)&&Array.isArray(d.legacyPlan)&&d.effects.length===d.legacyPlan.length&&d.effects.every((e,i)=>e.step===d.legacyPlan[i].step&&e.ref===d.legacyPlan[i].ref));return d}\n function guard(s,r){const d=descriptor(s);check(R.hash(R.canonical(d.legacyPlan))===r.legacyPlanHash,'LEGACY_PLAN_CHANGED');const record=R.verify(r.seal.bytes,{...r.identity,capsuleFileId:r.fileId,plan:r.seal.plan},cfg);check(R.equal(d.request,record.request)&&R.equal(d.effects,record.effects),'PREPARED_ORIGINAL_CHANGED');return d}\n function dispatch(original,baseDispatch){const s=copy(original),call=baseDispatch(s),r=s._rc;\n  if(call.call?.command==='acquire'&&call.call.kind!=='snapshot.read'){\n   R.privateConfig(cfg);if(!r||r.identity.operationId!==call.call.operationId||r.identity.executionToken!==call.call.executionToken)s._rc={phase:'acquiring',identity:{operationId:call.call.operationId,executionToken:call.call.executionToken,kind:call.call.kind,principalScope:call.call.principalScope,fingerprint:call.call.fingerprint}};\n   return{state:s,...call};\n  }\n  if(active(r)){\n   if(r.phase==='freeze'){guard(s,r);return{state:s,route:call.route,call:{...call.call,plan:copy(r.seal.plan)}}}\n   if(r.seal)guard(s,r);return{state:s,route:recoveryRoute,call:R.request(r,cfg)};\n  }\n  if(call.call?.command==='freeze_plan'&&call.call.plan.length){check(r?.phase==='preparing'&&r.identity.operationId===call.call.operationId,'MISSING_ACQUIRED_RECOVERY_IDENTITY');const d=descriptor(s);check(R.equal(d.legacyPlan,call.call.plan)&&R.hash(R.canonical(d.request))===r.identity.fingerprint);r.legacyPlanHash=R.hash(R.canonical(d.legacyPlan));r.phase='folder_meta';return{state:s,route:recoveryRoute,call:R.request(r,cfg)}}\n  const businessIntent=call.call?.command==='progress'&&['intent','confirmed'].includes(call.call.action);\n  const businessEffect=typeof call.call?.method==='string'&&['POST','PATCH','PUT','DELETE'].includes(call.call.method)||['send','create'].includes(s.stage);\n  if(businessIntent||businessEffect){check(r?.phase==='complete','ORIGINAL_NOT_RETAINED');guard(s,r)}\n  if(businessIntent){const p=r.seal.plan.find(x=>x.step===call.call.step&&x.ref===call.call.ref);check(p,'UNKNOWN_ORIGINAL_STEP');return{state:s,route:call.route,call:{...call.call,digest:p.digest}}}\n  return{state:s,...call};\n }\n function advance(original,sent,response,dep,baseDispatch,baseAdvance){const prepared=dispatch(original,baseDispatch),s=prepared.state,r=s._rc;check(R.equal(sent,Object.fromEntries(Object.entries(prepared).filter(([k])=>k!=='state'))),'UNMATCHED_RECOVERY_RESPONSE');\n  try{\n   if(active(r)){\n    if(r.phase==='freeze'){check(R.equal(response,{status:'frozen',result:null}),'FROZEN_PLAN_UNCERTAIN');r.phase='store';return s}\n    R.advanceStorage(r,response,cfg,descriptor(s));\n    if(r.phase!=='complete')return s;\n    guard(s,r);return baseAdvance(s,baseDispatch(s),{status:'frozen',result:null},dep);\n   }\n   const oldCall=baseDispatch(s),next=baseAdvance(s,oldCall,response,dep);\n   if(oldCall.call?.command==='acquire'&&oldCall.call.kind!=='snapshot.read'&&response?.status==='acquired'&&next.stage!=='done'){\n    check(response.result?.status==='acquired'&&typeof response.result.effectiveAt==='string');next._rc={phase:'preparing',identity:{...s._rc.identity,effectiveAt:new Date(response.result.effectiveAt).toISOString()}};\n   }\n   if(oldCall.call?.command==='acquire'&&oldCall.call.kind==='snapshot.read')delete next._rc;\n   return next;\n  }catch(e){if(r&&r.phase!=='acquiring'){r.phase='failed';s.stage='hold';return s}throw e}\n }\n return{\n  advance\n};\n}\n\nfunction describeRecovery(s){\nconst standard=(kind,payload,scope='OWNER')=>({schemaVersion:1,kind,principalScope:scope,payload}),pack=(request,plan,effects)=>({request,legacyPlan:plan,effects:effects.map((e,i)=>({step:plan[i].step,ref:plan[i].ref,semanticEffect:e}))});\n\n  if(s.mode==='alert')return pack({kind:'alert.send',taskId:s.taskFields.TaskID,ownerChatId:s.cfg.ownerChatId,ownerBotId:s.cfg.ownerBotId,digest:s.alertDigest},[{step:'SEND_ALERT',ref:s.taskFields.TaskID+':OWNER',digest:s.alertDigest}],[{chatId:s.cfg.ownerChatId,botId:s.cfg.ownerBotId,text:s.message}]);\n  return pack({kind:'task.escalate',principalScope:'CUSTOMER',payload:s.p},[{step:'TASK',ref:s.taskFields.TaskID,digest:s.taskDigest}],[{table:'Tasks',fields:s.taskFields}]);\n \n}\n\nconst RCV=createRecoveryContract(require('crypto'),Buffer);const RCB=createRecoveryBoundary(RCV,describeRecovery,{\"ready\":false,\"folderId\":\"REPLACE_WITH_PRIVATE_RECOVERY_FOLDER_ID\",\"ownerPermissionId\":\"REPLACE_WITH_OWNER_PERMISSION_ID\",\"contractRelease\":\"026931323ac4506fb93d7d6e58e1218cabce4bea4a19bf0b5ecab1e5eceb01e5\"},5);\nreturn [{json:RCB.advance(prior.state,{route:prior.route,call:prior.call},items[0].json,d,E.dispatch,E.advance),pairedItem:{item:0}}];"
+      },
+      "id": "4e468dcb-fb4f-5c06-9905-ed87cf45d680"
+    },
+    {
+      "name": "Return result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        520
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const x=$input.all();if(x.length!==1||!x[0].json.call)throw Error('INVALID_TERMINAL');const r=x[0].json.call;if(Object.keys(r).sort().join(',')!=='notification,status,taskCreated,taskId'||!['ok','partial','unavailable','rejected','rate_limited'].includes(r.status)||typeof r.taskCreated!=='boolean'||!['confirmed','pending','none'].includes(r.notification)||((r.taskId!==null)!==r.taskCreated))throw Error('INVALID_RESULT');return [{json:r,pairedItem:{item:0}}];"
+      },
+      "id": "d835aedd-2776-5569-beaf-1cd6694dfb5e"
+    },
+    {
+      "name": "Create task",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        320
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.call.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": false,
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.call.body }}"
+      },
+      "id": "65e15fef-d943-59a8-b8fb-1ba0a3de42ad",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "name": "Pace write",
+      "id": "fa62fe09-cd43-5aa0-87b1-926c5e28a4da",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 1,
+        "unit": "seconds"
+      },
+      "position": [
+        950,
+        320
+      ]
+    },
+    {
+      "name": "Notify owner",
+      "id": "a71a7296-b121-5baa-9fad-b94f996af391",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.call.chatId }}",
+        "text": "={{ $json.call.text }}",
+        "replyMarkup": "none",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "position": [
+        1180,
+        450
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "d2da3fd4-442a-580b-84ee-b3e9221604e4",
+      "name": "Private recovery record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        1150
+      ],
+      "retryOnFail": false,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "REPLACE_WITH_RECOVERY_DRIVE_CREDENTIAL_ID",
+          "name": "Owner private recovery Drive"
+        }
+      },
+      "parameters": {
+        "method": "={{ $json.call.method }}",
+        "url": "={{ $json.call.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={{ JSON.stringify($json.call.query || {}) }}",
+        "sendBody": "={{ $json.call.method === \"POST\" }}",
+        "contentType": "raw",
+        "rawContentType": "={{ $json.call.contentType || \"application/json\" }}",
+        "body": "={{ $json.call.body || \"\" }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Internal input": {
+      "main": [
+        [
+          {
+            "node": "Initialize escalation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialize escalation": {
+      "main": [
+        [
+          {
+            "node": "Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "CORE input",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pace read",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pace write",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify owner",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Private recovery record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CORE input": {
+      "main": [
+        [
+          {
+            "node": "Call CORE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call CORE": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pace read": {
+      "main": [
+        [
+          {
+            "node": "Airtable read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable read": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pace write": {
+      "main": [
+        [
+          {
+            "node": "Create task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create task": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify owner": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply response": {
+      "main": [
+        [
+          {
+            "node": "Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Private recovery record": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "none"
+  },
+  "pinData": {}
+}

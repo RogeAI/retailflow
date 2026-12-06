@@ -1,0 +1,37 @@
+{
+  "purpose": "Internal local owner-read verification; native workflows use built-in DateTime,not npm dependencies",
+  "runtime": "Actual Node24.22.3,Luxon3.7.2; Python3.12.16 standard library. No requests/Streamlit installed in this batch.",
+  "packageJson": {
+    "private": true,
+    "dependencies": {
+      "luxon": "3.7.2"
+    }
+  },
+  "packageLock": {
+    "name": "wf-mgr01-verify",
+    "lockfileVersion": 3,
+    "requires": true,
+    "packages": {
+      "": {
+        "dependencies": {
+          "luxon": "3.7.2"
+        }
+      },
+      "node_modules/luxon": {
+        "version": "3.7.2",
+        "resolved": "https://registry.npmjs.org/luxon/-/luxon-3.7.2.tgz",
+        "integrity": "sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==",
+        "license": "MIT",
+        "engines": {
+          "node": ">=12"
+        }
+      }
+    }
+  },
+  "replay": "Place helper,Owner_Reads_Offline_Verification_v0.1.js,WF-MGR-02_v0.3.json,WF-APP-01_v0.7.json and app_v0.3 directory together. Use isolated lockfile installation of Luxon3.7.2; NODE_PATH=<installation>/node_modules node Owner_Reads_Offline_Verification_v0.1.js; cd app_v0.3; python -m unittest -v test_owner_read_contract. No network calls in tests. npm installation is external dependency preparation,not part of native workflow.",
+  "existingInputs": {
+    "WF-MGR-02_v0.2.json": "9d79768169f9eb336dde63a11fcde46ac1404ab170628b75cc9a22cc88df73b9",
+    "WF-APP-01_v0.6.json": "052c7e5731da8244bd7108f3895ee8e2580c012ca2ad241edf90223366de6d27"
+  },
+  "licensing": "Luxon MIT; dependency source is not copied into the project implementation."
+}

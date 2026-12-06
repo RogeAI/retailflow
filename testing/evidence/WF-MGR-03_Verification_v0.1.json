@@ -1,0 +1,396 @@
+{
+  "workflow": "WF-MGR-03",
+  "version": "0.1",
+  "date": "2026-12-03",
+  "localRuntime": "v24.22.3",
+  "luxon": "3.7.2",
+  "checks": [
+    {
+      "id": "M3-01",
+      "name": "All seven default prerequisites fail closed without analytics or effect",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-02",
+      "name": "Private configured owner, strict language/API/native metadata required",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-03",
+      "name": "Manual/test execution is rejected even at08:00",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-04",
+      "name": "Full daily English report uses yesterday net KPIs and current snapshot",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-05",
+      "name": "Hebrew daily templates preserve verified amounts and period",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-06",
+      "name": "One existing summary read with fresh request ID, no model or business mutations",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-07",
+      "name": "Late08:01 and early07:59 starts skip without catch-up",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-08",
+      "name": "Stale schedule event, future timestamp or wrong civil date refused",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-09",
+      "name": "Equivalent instant with wrong declared Israel offset refused",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-10",
+      "name": "Native schedule envelope extra authority and tampered fields refused",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-11",
+      "name": "Stable daily event and purpose IDs match independent UUIDv5 reference",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-12",
+      "name": "Owner destination or report date changes daily purpose identity",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-13",
+      "name": "Previous civil day boundary 2026-12-31 (24h)",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-14",
+      "name": "Previous civil day boundary 2026-02-28 (24h)",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-15",
+      "name": "Previous civil day boundary 2024-02-29 (24h)",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-16",
+      "name": "Previous civil day boundary 2026-03-27 (23h)",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-17",
+      "name": "Previous civil day boundary 2026-10-25 (25h)",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-18",
+      "name": "Actual native cron helper fixes08:00 hour/minute with stable seconds",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-19",
+      "name": "Actual native misfire resolver reads configured skip and30-second grace",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-20",
+      "name": "Reused report routines are verbatim current manager functions",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-21",
+      "name": "Payment at yesterday start included and at today start excluded",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-22",
+      "name": "Empty prior-day period gives zero and N/A, not missing data",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-23",
+      "name": "Unavailable analytics sends explicit unavailable notice, no invented figures",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-24",
+      "name": "Wrong analytics ID/period/status or stale snapshot cannot become a report",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-25",
+      "name": "Private fields, inconsistent ratios/stock or missing ties invalidate all metrics",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-26",
+      "name": "Snapshot freshness rechecked before acquire, freeze and send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-27",
+      "name": "Unavailable notice still obeys180-second execution budget before effects",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-28",
+      "name": "Recommendations are fixed verified review suggestions, never transactions",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-29",
+      "name": "Daily recovery context contains native schedule/purpose and no fake Telegram event",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-30",
+      "name": "Persisted-context proof precedes controller intent and send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-31",
+      "name": "Missing/redacted/foreign/oversized execution proof causes no acquire or send",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-32",
+      "name": "Changed or duplicate prepared daily context cannot prove persistence",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-33",
+      "name": "All generated OWNER alert commands accepted by existing CORE validator",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-34",
+      "name": "Completed daily report is not resent or relabeled current-data-verified",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-35",
+      "name": "Busy/running/conflict/recovery journals never resume blindly",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-36",
+      "name": "Freeze and intent uncertainty hold ownership without sending",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-37",
+      "name": "Wrong bot/chat/text/date/message ID cannot confirm owner delivery",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-38",
+      "name": "Ambiguous provider result/confirmation/finish never resends or claims success",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-39",
+      "name": "Whole-body HTML escaping preserves source ampersand display",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-40",
+      "name": "Oversized rendered text requests narrowing without silently truncating facts",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-41",
+      "name": "Dispatch call is a copy; altered association stops without effects",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-42",
+      "name": "Generated native initializer ignores public enable/scope claims",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-43",
+      "name": "Generated initializer with test-only config reaches previous-day analytics",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-44",
+      "name": "Generated Dispatch/Apply exact native history and cardinality checked",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "M3-S01",
+      "name": "Twelve-node graph, exact native schedule fields, default-off/no model/credentials/retries",
+      "level": "Static",
+      "result": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalPass": 44,
+    "staticPass": 1,
+    "failed": 0,
+    "targetRuntimePass": 0
+  },
+  "limitations": [
+    "Frozen synthetic local clock; original generated Code/native crypto/Luxon and existing analytics/CORE validation functions executed with mocked child services/API/history/Telegram.",
+    "Narrow actual tagged native cron-generation function invoked locally; this is not native scheduler execution, publication, misfire-engine or runtime authentication proof.",
+    "No model is selected for the fixed daily report. Deterministic rendering/recommendations satisfy the approved optional-model path; no claimed inference/failure simulation.",
+    "Actual plan/version/editor/owner/scheduler/credential/caller identity, native persistence/retention/loop/provider decoding/quiescence/manual recovery and target latency remain blocking.",
+    "No live target platform/API/SQL/database/provider/model/import/deployment or GitHub mutation; prior component tests not rerun/recounted."
+  ],
+  "authoritativeReview": {
+    "id": "V-65",
+    "result": "Pass",
+    "scope": "Limited primary source/schema/scheduling applicability; installed scheduler/account/runtime not verified.",
+    "date": "2026-12-03",
+    "baseline": "n8n@2.49.8; native ScheduleTrigger1.4",
+    "sources": [
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Schedule/ScheduleTrigger.node.ts",
+        "sha256": "a28d7cf439b17161de7dc1fb00c994f3d4d3924212dde9f852f4452f993eba9c"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Schedule/GenericFunctions.ts",
+        "sha256": "96aba393963cdaefeaf64b3c8561d1aab47922a620ba7ee128a0b8ad2eecc85f"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/scheduling/schedule-trigger-node/schedule-trigger-job-registrar.ts",
+        "sha256": "d20548f8b07acc492acc0f5de6376baafa12089f2cd04820048a88eeeb99fb5f"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/scheduling/schedule-trigger-node/schedule-trigger-task.ts",
+        "sha256": "98e02a7f424e5dc625e6423e6f35b17ef20418e9bd2154f93b95a401432d5eb0"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/scheduling/schedule-trigger-node/schedule-trigger-task-handler.ts",
+        "sha256": "67023c49da409edbe053120e0a05014053928fdf9cbcbd70d9ccffa883bc168d"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/core/src/execution-engine/node-execution-context/utils/get-additional-keys.ts",
+        "sha256": "c91ad846e53dccb1182074a08b99eab6afbb86afb41d516de956fe5aeb13c3e9"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/credentials/TelegramApi.credentials.ts",
+        "sha256": "d3b32adf059c0d3204b6dc39613b0b20f9a5c0d75d137f1886ba769498e5cdf1",
+        "reuse": "Existing exact tagged source reused; no prior functional/source facts recounted."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/execution-lifecycle/save-execution-progress.ts",
+        "sha256": "df1c042e694a34b1b41190eed014853be7ab262219dd17be3afde07b11655f91",
+        "reuse": "Existing exact tagged source reused; no prior functional/source facts recounted."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/public-api/v1/controllers/executions.public.controller.ts",
+        "sha256": "ebe701544c1d3f24eed8e0918763bc2cff74709e52551aba61b56c1a7bf84ae7",
+        "reuse": "Existing exact tagged source reused; no prior functional/source facts recounted."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/cli/src/public-api/v1/handlers/executions/spec/paths/getExecution.generated.yml",
+        "sha256": "b776d30a08dd56bde3dd0f446ade3915478df3ebd367e6081868b99273d05520",
+        "reuse": "Existing exact tagged source reused; no prior functional/source facts recounted."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflow/ExecuteWorkflow.node.ts",
+        "sha256": "314ec700fd589b2611d287a0d8cea6796ca8f097a2bae206da59e244825bd29e",
+        "reuse": "Existing exact tagged source reused; no prior functional/source facts recounted."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflowTrigger/ExecuteWorkflowTrigger.node.ts",
+        "sha256": "33a80d36b51edcb2e7493567db2cc7b64afb4dfd3d2aa3a5e2e8d9ef557f084a",
+        "reuse": "Existing exact tagged source reused; no prior functional/source facts recounted."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Switch/V3/SwitchV3.node.ts",
+        "sha256": "ceae2b44ca89753059ecd2b0c517f137a64d34d1055db4d6f10572f682db8963",
+        "reuse": "Existing exact tagged source reused; no prior functional/source facts recounted."
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/HttpRequest/V3/HttpRequestV3.node.ts",
+        "sha256": "30324fc788272324c127eaf518829736fbbc199a3ce306dc83e5942c85c5907b",
+        "reuse": "Existing exact tagged source reused; no prior functional/source facts recounted."
+      }
+    ],
+    "urls": [
+      "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger",
+      "https://docs.n8n.io/build/manage-workflows/configure-workflow-settings.md",
+      "https://moment.github.io/luxon/api-docs/index.html"
+    ],
+    "facts": [
+      "Native ScheduleTrigger1.4 supports explicit daysInterval1,triggerAtHour8,triggerAtMinute0,misfirePolicy skip,misfireGraceSeconds30 in node.parameters; no unsupported node.settings envelope. Actual durable registrar reads these exact parameters and propagates policy/grace.",
+      "Native day cron includes a stable hashed second0..59, not necessarily08:00:00. Actual tagged toCronExpression and misfire resolution functions invoked locally with native crypto and a stub enum/logger; not a running scheduler.",
+      "Durable buildScheduleTriggerItem uses scheduledFor timestamp, while legacy trigger emits current time; both have the same11-key native envelope. Parent verifies timestamp/actual clock in current08:00 Israel minute,30s age,same local date and correct offset. Native misfire skip remains a verified-before-enabling deployment prerequisite, not proof from the parent alone.",
+      "getAdditionalKeys exposes native $execution.mode as test for manual,production otherwise. There is no public/internal trigger; production string in input never establishes identity.",
+      "Published workflow needed for actual schedule; candidate active=false,callerPolicy none and seven false operator guards. Actual scheduler publication/job policy/effective grace,clock,timezone,versions and editor/owner identity remain unverified.",
+      "Existing strict analytics projection/registry/render/readback functions reused verbatim; exact original source-function comparison is one new integration check. Shared WF-MGR-02 owns KPI arithmetic; no new business calculations or model call.",
+      "Existing source progress saver can swallow persistence errors. Exact original prepared daily-context readback before effects remains mandatory; actual API plan/retention/redaction/parent-child/manual recovery remains blocking."
+    ],
+    "proportionality": "12 native nodes,no LLM/tools/autonomous writes/vector store/new integration/business table/workflow ID. Fixed daily reporting uses already permitted optional-model path and deterministic report,unavailable notice and recommendations. Original coordinator plus necessary verbatim shared report/contract functions embedded in three isolated Code nodes; no full interactive routing/model module copied. Native DateTime only; pinned offline Luxon and internal source fixture for reproducibility."
+  },
+  "validationHistory": {
+    "final": "44 local functional/logical cases,M3-S01 and V-65 limited primary review; no failures or target runtime. Final exact-hash replay required before upload.",
+    "counts": "One extra current-source misfire helper integration check added before final freeze. Earlier development run43 passes not separately counted. Prior702 records/629 functional passes retained unchanged.",
+    "visuals": "Original exact graph/config SVG rendered and inspected as design representation,not a live screenshot."
+  },
+  "artifactSha256": {
+    "Daily_Summary_v0.1.js": "424abfcb30de836bdd683988df2689696ed2e9d360be1abcf6e5bb2806caf6ab",
+    "WF-MGR-03_v0.1.json": "b87f9a541d8fc8c9c4c756892ca7ae7890b9ebae7c3ce809c1dd991ef778b248",
+    "WF-MGR-03_Design_v0.1.svg": "400bebec03c82bc466a8e94593c56fa3ffe1347a006309111b6bee8c65cd2489",
+    "WF-MGR-03_Offline_Verification_v0.1.js": "1250583126d37ff8f20fdeb6601bf9850c9b7e11c75d91c5c03945da965bec5a",
+    "WF-MGR-03_Offline_Dependencies_v0.1.json": "009102ac73ff3eff21d76f07cff646db6a548bc5fb6a30b1b205b04f32818489",
+    "WF-MGR-03_Source_Fixture_v0.1.json": "ea8ebe5977ce652a70b1c6033350768bddb27ba629cb836fb44a33df680d4dc2",
+    "Owner_Manager_v0.1.js": "78a3e98ff48c849c87e62a0eb0b595f4e13d6fd1e6636bf714420d487a600a38",
+    "WF-MGR-02_v0.2.json": "9d79768169f9eb336dde63a11fcde46ac1404ab170628b75cc9a22cc88df73b9",
+    "WF-CORE-01_v0.1.json": "eeb4d1a61e04b4567915473582755e0a455420d22e47f0810e5bf6d0379bd0f2"
+  }
+}

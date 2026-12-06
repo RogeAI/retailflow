@@ -1,0 +1,163 @@
+{
+  "workflow": "WF-SAL-02",
+  "version": "0.2",
+  "date": "2026-12-03",
+  "method": "Consolidated actual offline evidence: SAL2-FLOW-01..12 exact generated JS executed in local V8 with synthetic provider/controller/AI/hash/MIME fixtures; SAL2-INTEGRATED-01..08 exact uploaded and downloaded candidate code executed with Node.js v22.16.0 native SHA-256, UUIDv5, Buffer/MIME, advancing synthetic clock, independently modeled CORE exclusive lock and ordered journal. No network, provider, AI or n8n target runtime.",
+  "tests": [
+    {
+      "id": "SAL2-FLOW-01",
+      "scope": "Scheduled candidate snapshot releases lock before model; complete ordered store/send/transition path",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-02",
+      "scope": "Frozen original reference and digest precede journaled send and state; confirmation order exact",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-03",
+      "scope": "No-interest or no-consent lead never reaches model or send",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-04",
+      "scope": "Invalid model references and malformed response produce review before mutation",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-05",
+      "scope": "Nonprivate folder prevents freeze, storage or sending",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-06",
+      "scope": "Uncertain store or tampered stored original holds and never sends",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-07",
+      "scope": "Revoked consent or changed mailbox after retention holds before send",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-08",
+      "scope": "Already recorded store/send intent never authorizes external call",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-09",
+      "scope": "Unknown send and invalid sent readback never update lead or retry",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-10",
+      "scope": "Mismatched lead readback holds; no terminal success",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-11",
+      "scope": "Completed replay skips provider effects",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-FLOW-12",
+      "scope": "Exact default-off initializer does not load native crypto; graph compiles and all route branches reachable by configured output",
+      "level": "static",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-INTEGRATED-01",
+      "scope": "Exact saved candidate initial send with native crypto/MIME and advancing clock; 72-hour due date and ordered CORE plan",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-INTEGRATED-02",
+      "scope": "Full due follow-up with native MIME: stable v5 identity, matching thread/subject/references, count 1 and cleared follow-up date",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-INTEGRATED-03",
+      "scope": "Hebrew follow-up actual Unicode raw MIME round trip and existing Hebrew subject",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-INTEGRATED-04",
+      "scope": "Full mailbox pagination with unrelated message: both scans collect all messages and preserve exact prior thread",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-INTEGRATED-05",
+      "scope": "Inbound reply before final draft and not-yet-due follow-up suppress sending without effects",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-INTEGRATED-06",
+      "scope": "Same pre-generated ID 409 conflict requires exact original readback; matching archive allows progression, changed bytes hold",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-INTEGRATED-07",
+      "scope": "Age beyond 30 seconds after final profile and send intent holds without Gmail mutation",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-INTEGRATED-08",
+      "scope": "Tampered actual raw recipient prevents confirmed send and lead update; lock remains held",
+      "level": "functional/logical",
+      "status": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalLogical": 19,
+    "static": 1,
+    "runtime": 0
+  },
+  "sources": [
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/",
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/",
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow/",
+    "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.chainllm/",
+    "https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatopenai/",
+    "https://developers.google.com/workspace/drive/api/guides/create-file",
+    "https://developers.google.com/workspace/drive/api/guides/manage-uploads",
+    "https://developers.google.com/workspace/drive/api/reference/rest/v3/permissions/list",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users/getProfile",
+    "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  ],
+  "designProposal": "Reuse existing Drive integration with restricted owner-only synthetic recovery folder; extend sales-specific plan to STORE_ORIGINAL, SEND_INITIAL/FOLLOWUP, LEAD_STATE. No new business table/service. Owner review and retention/access verification required before approval. Journal reference binds exact Drive ID and canonical content hash; recovery operator must retrieve immutable journal, verify original and quiescence. No automatic replay.",
+  "limitations": [
+    "Exact target n8n 2.49.8 schema and actual AI chain output/caller/credential and native runner compatibility unverified. No import, activation, model or provider execution. Source current docs, some exact node source unavailable. Default configuration has four false guards and placeholders.",
+    "Recovery original seal persisted before Gmail intent using private Drive; proposed STORE_ORIGINAL step requires expected-step contract alignment; actual SQL/role and recovery operator procedure pending. Cannot abandon a confirmed store step after opt-out change; retain lock for authorized reconciliation.",
+    "Gmail .invalid synthetic addresses intentionally cannot send live. English configured language; Hebrew possible in helper, follow-up same label; target actual language handling pending. External reply/permission race remains; complete scan <=500 and age <=30 seconds is conservative. Review result is sanitized; durable owner review visibility and actual scheduler latency/quotas pending.",
+    "No direct model-selected recipient, no invented product interest, no automatic retry. Workflow technically unapproved.",
+    "The initial and follow-up orchestration, Hebrew raw MIME, pagination, 409 conflict verification, stale scan and tampered recipient were tested with native crypto and Buffer after download. Still mocked external APIs, controller and model output; actual n8n node wiring/execution and SQL remain unverified.",
+    "The STORE_ORIGINAL private-folder proposal is a working candidate using existing Drive, not owner-approved production storage. No actual folder or credentials provisioned. Controller recovery operator procedure and permissions/retention still require verification; guard false."
+  ],
+  "source": {
+    "filename": "WF-SAL-02_v0.1.json",
+    "sha1": "9b48efd2bd0dfc6137b39d2ae9fea0f81e4b3b12",
+    "sha256": "b53ca3a49f6166430ec938ec7329541ca0326c53c8b95e068894885b8f080885",
+    "size": 172102
+  },
+  "nativeHarnessSha256": "8da3da1d28e50cfe7a2adeae264ab031ca2f72878a669e33cf5716d64090151b",
+  "nativeResultFileSha256": "06c9aefd7e60f3674db165441578de7f89c14b4e8cbf9720631bbf9b37b1b4c2"
+}

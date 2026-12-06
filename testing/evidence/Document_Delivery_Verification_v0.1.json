@@ -1,0 +1,869 @@
+{
+  "scope": "Exact embedded pure delivery state machine with saved document renderer/adapter; mock CORE, Airtable, Drive and Gmail responses, injected hash/encoding/UUID fixtures. No native crypto, MIME, provider, n8n pairing/import or durable recovery execution. 409 fixture simulates file already created with same ID; not proof of actual API semantics.",
+  "checks": [
+    {
+      "id": "DELIVERY-01",
+      "description": "Store acquires separate snapshot and store operations, confirms Drive and metadata",
+      "pass": true
+    },
+    {
+      "id": "DELIVERY-02",
+      "description": "Owner-approved send confirms Gmail and metadata without public sharing",
+      "pass": true
+    },
+    {
+      "id": "DELIVERY-03",
+      "description": "Public folder permissions prevent file create",
+      "pass": true
+    },
+    {
+      "id": "DELIVERY-04",
+      "description": "Content mismatch prevents Stored status",
+      "pass": true
+    },
+    {
+      "id": "DELIVERY-05",
+      "description": "Drive 409 requires same-ID verification before confirmation",
+      "pass": true
+    },
+    {
+      "id": "DELIVERY-06",
+      "description": "Unknown Gmail send retains recovery without updating Sent",
+      "pass": true
+    },
+    {
+      "id": "DELIVERY-07",
+      "description": "Changed recipient blocks send",
+      "pass": true
+    },
+    {
+      "id": "DELIVERY-08",
+      "description": "Repeated intent does not authorize provider call",
+      "pass": true
+    },
+    {
+      "id": "DELIVERY-09",
+      "description": "Gmail readback recipient mismatch blocks confirmation",
+      "pass": true
+    },
+    {
+      "id": "DELIVERY-10",
+      "description": "Disabled config blocks before any call",
+      "pass": true
+    }
+  ],
+  "static": true,
+  "results": {
+    "stored": {
+      "status": "succeeded",
+      "resultRef": "DOC-12345678-1234-4abc-8abc-1234567890ab-TAX",
+      "errorCode": null
+    },
+    "sent": {
+      "status": "succeeded",
+      "resultRef": "DOC-12345678-1234-4abc-8abc-1234567890ab-TAX",
+      "errorCode": null
+    },
+    "unknownMail": {
+      "status": "recovery_required",
+      "resultRef": null,
+      "errorCode": "RECONCILE_REQUIRED"
+    }
+  },
+  "traces": {
+    "store": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "status": "acquired"
+      },
+      {
+        "stage": "snapshot_freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "status": "frozen"
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "snapshot_finish",
+        "route": 0,
+        "command": "finish",
+        "status": "succeeded"
+      },
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "status": "acquired"
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "folder_permissions",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "generate",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "status": "frozen"
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "drive_create",
+        "route": 4,
+        "command": "POST",
+        "status": 200
+      },
+      {
+        "stage": "file_meta",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_permissions",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_content",
+        "route": 5,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "metadata_before",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "metadata_write",
+        "route": 2,
+        "command": "PATCH",
+        "status": 200
+      },
+      {
+        "stage": "metadata_after",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "finish",
+        "route": 0,
+        "command": "finish",
+        "status": "succeeded"
+      }
+    ],
+    "send": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "status": "acquired"
+      },
+      {
+        "stage": "snapshot_freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "status": "frozen"
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "snapshot_finish",
+        "route": 0,
+        "command": "finish",
+        "status": "succeeded"
+      },
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "status": "acquired"
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_meta",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_permissions",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_content",
+        "route": 5,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "status": "frozen"
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "gmail_send",
+        "route": 6,
+        "command": "POST",
+        "status": 200
+      },
+      {
+        "stage": "gmail_get",
+        "route": 6,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "metadata_before",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "metadata_write",
+        "route": 2,
+        "command": "PATCH",
+        "status": 200
+      },
+      {
+        "stage": "metadata_after",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "finish",
+        "route": 0,
+        "command": "finish",
+        "status": "succeeded"
+      }
+    ],
+    "conflict": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "status": "acquired"
+      },
+      {
+        "stage": "snapshot_freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "status": "frozen"
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "snapshot_finish",
+        "route": 0,
+        "command": "finish",
+        "status": "succeeded"
+      },
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "status": "acquired"
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "folder_permissions",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "generate",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "status": "frozen"
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "drive_create",
+        "route": 4,
+        "command": "POST",
+        "status": 409
+      },
+      {
+        "stage": "file_meta",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_permissions",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_content",
+        "route": 5,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "metadata_before",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "metadata_write",
+        "route": 2,
+        "command": "PATCH",
+        "status": 200
+      },
+      {
+        "stage": "metadata_after",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "finish",
+        "route": 0,
+        "command": "finish",
+        "status": "succeeded"
+      }
+    ],
+    "unknownMail": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "status": "acquired"
+      },
+      {
+        "stage": "snapshot_freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "status": "frozen"
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "snapshot_finish",
+        "route": 0,
+        "command": "finish",
+        "status": "succeeded"
+      },
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "status": "acquired"
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "read",
+        "route": 1,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_meta",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_permissions",
+        "route": 3,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "file_content",
+        "route": 5,
+        "command": "GET",
+        "status": 200
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "status": "frozen"
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "status": "recorded"
+      },
+      {
+        "stage": "gmail_send",
+        "route": 6,
+        "command": "POST",
+        "status": 503
+      },
+      {
+        "stage": "hold",
+        "route": 0,
+        "command": "progress",
+        "status": "recovery_required"
+      }
+    ]
+  }
+}

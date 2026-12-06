@@ -1,0 +1,142 @@
+{
+  "workflow": "WF-SAL-01",
+  "version": "0.1",
+  "date": "2026-12-01",
+  "method": "Executed exact generated JS model and initialization wrapper in local V8 isolate, with synthetic Airtable responses and mocked CORE, hash, UUID and date conversion. No external provider or n8n runtime.",
+  "tests": [
+    {
+      "id": "SAL1-01",
+      "scope": "Registration normalizes email, retains plus tag, creates stable ID, explicit consent and zero follow-ups",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-02",
+      "scope": "Unconsented lead remains unconsented with no invented evidence; omitted false checkbox handled",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-03",
+      "scope": "Duplicate email rejects without write or consent overwrite",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-04",
+      "scope": "Explicit unsubscribe retains converted customer link, history, consent source and count",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-05",
+      "scope": "Consent update false revokes and clears due date",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-06",
+      "scope": "Unsubscribed lead cannot be resubscribed",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-07",
+      "scope": "Authorized evidence update preserves lifecycle and immutable fields",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-08",
+      "scope": "Future and older consent dates rejected before freeze or write",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-09",
+      "scope": "Missing consent evidence, wrong scope, injection and unsupported route rejected before lock",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-10",
+      "scope": "Freeze uncertainty or already-recorded intent never authorizes a write",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-11",
+      "scope": "Provider uncertainty and readback mismatch hold lock",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-12",
+      "scope": "Read failure before effects rejects safely and never writes",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-13",
+      "scope": "Confirmed replay returns stable ID without provider calls; busy does not write",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-14",
+      "scope": "Final complete read detects unrelated changed record; unknown finish cannot return success",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-15",
+      "scope": "Complete cursor pagination and repeated cursor fail closed",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL1-16",
+      "scope": "Saved initializer is inactive even without crypto and all node code compiles, graph fixed and no secrets",
+      "level": "static",
+      "status": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalLogical": 15,
+    "static": 1,
+    "runtime": 0
+  },
+  "sources": [
+    {
+      "url": "https://support.airtable.com/articles/6292134965-getting-started-with-airtable-s-web-api",
+      "fact": "record pages, offsets, omitted false/blank values"
+    },
+    {
+      "url": "https://support.airtable.com/articles/2111090641-airtable-api-common-troubleshooting",
+      "fact": "REST paths, JSON writes, typecast, 429"
+    },
+    {
+      "url": "https://support.airtable.com/articles/7735693959-Managing-API-call-limits-in-Airtable",
+      "fact": "read/write APIs, rate and plan limits"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow/",
+      "fact": "ID-based subworkflow, passthrough trigger, waiting and caller settings"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/",
+      "fact": "GET/POST/PATCH, Header Auth, JSON query/body"
+    },
+    {
+      "url": "https://docs.n8n.io/code/cookbook/luxon/",
+      "fact": "date/time zone handling"
+    }
+  ],
+  "limitations": [
+    "Exact n8n 2.49.8 node schemas and API update-record representation not retrieved, provider field-clearing/null and zero count semantics need verification; no import or target runtime.",
+    "Owner-attested consent source is required but actual evidence retrieval/legal proof remains pending. Date-only value normalized to Israel local midnight marker, not actual consent event time. Actual Luxon/DST not exercised.",
+    "Foreign links are preserved and record-ID shape checked; existence of linked Customer/Product records not independently verified in this lead-table-only mutation slice.",
+    "Original durable full plan reconstruction, native crypto, SQL/driver, paired-item correlation, caller authorization, execution retention and latency remain blocking. No automatic outreach. Gateway routes not bound. Optional Company/ProductInterest not in current UI payload; existing values preserved. No scope reduction."
+  ],
+  "decision": "Use duplicate rejection rather than silent overwrite; explicit opt-out preserves history and prevents resubscription; exact full pre/post lead snapshot comparison; default disabled."
+}

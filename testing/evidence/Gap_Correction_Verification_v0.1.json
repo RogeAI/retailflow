@@ -1,0 +1,665 @@
+{
+  "version": "0.1",
+  "date": "2026-12-05",
+  "scope": "Prepared gap correction with bounded local/static verification",
+  "authorization": "GO for correction to existing gaps; matching task auto-completion approved by owner reply1",
+  "checks": [
+    {
+      "id": "GAP-R01",
+      "name": "Classifier review persists one owner task and exact original before creation",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R02",
+      "name": "Missing authentication creates review without changing lead",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R03",
+      "name": "Unverified trust boundary cannot authorize a lead mutation",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R04",
+      "name": "Forged authentication service is rejected",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R05",
+      "name": "DMARC failure is rejected",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R06",
+      "name": "Duplicate authentication headers require review",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R07",
+      "name": "Quoted instructions require durable review",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R08",
+      "name": "Invalid model output requires durable review",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R09",
+      "name": "Possible refusal never becomes an interested transition",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R10",
+      "name": "Aligned trusted receiver explicit opt-out retains one original and changes consent once",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R11",
+      "name": "Fixture authentication remains explicitly test-only",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R12",
+      "name": "Unknown task creation holds identity; no retry or second task",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R13",
+      "name": "Replayed review event uses its stable completed task identity without another create",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R14",
+      "name": "Mismatched terminal proof cannot certify or recreate a review task",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-R15",
+      "name": "Nonaligned DKIM domain cannot authorize a direct opt-out",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "reply_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S01",
+      "name": "First observation creates exactly one task and episode for untouched low product",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S02",
+      "name": "Repeated low observation has no new task or write",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S03",
+      "name": "Owner completing a task while still low does not reset or recreate episode",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S04",
+      "name": "Recovery above threshold closes only matching open task before clearing marker",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S05",
+      "name": "Terminal task status/history survive recovery",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S06",
+      "name": "New low episode after recovery produces a different stable task",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S07",
+      "name": "All three products including inactive products follow the approved rule",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S08",
+      "name": "Unexpected task/marker mismatch holds without inventing an episode",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S09",
+      "name": "Empty reconciliation succeeds without business effects",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S10",
+      "name": "Affected order/reservation/payment/cancellation behaviors retain their invariants",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": true
+    },
+    {
+      "id": "GAP-S11",
+      "name": "Pending alert sends once, confirms, marks Sent and reads back under one bound original",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S12",
+      "name": "Already Sent history is not sent again",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S13",
+      "name": "Recovered pending episode gets a historical message without reopening its task",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S14",
+      "name": "Unknown send holds without resend or Sent marker",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S15",
+      "name": "Verified send followed by uncertain marker holds without a second send",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S16",
+      "name": "Mismatched provider reply never produces Sent",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S17",
+      "name": "Confirmed terminal alert verifies Sent and skips rather than resending",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-S18",
+      "name": "Existing daily report still retains its original and delivers one summary",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": true
+    },
+    {
+      "id": "GAP-S19",
+      "name": "Manual helper can validate a held low-stock original without authorizing replay",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "stock_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-I01",
+      "name": "Confirmed stock mutation requests private maintenance with original operation locator",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "integration_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-I02",
+      "name": "Reads, customer/task actions and rejected/unknown mutations do not schedule post-commit work",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "integration_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-I03",
+      "name": "Unknown maintenance response preserves already confirmed business result",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "integration_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-I04",
+      "name": "Internal maintenance initializer defaults to blocked",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "integration_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-I05",
+      "name": "Private input accepts only the fixed purpose and opaque origin after configured gates",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "integration_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-I06",
+      "name": "New controller kind is accepted as a parameterized internal acquire",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "integration_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-I07",
+      "name": "Daily schedule has both original summary and stock-maintenance paths",
+      "result": "Pass",
+      "level": "Static / technical",
+      "evidence": "integration_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-I08",
+      "name": "Shared response correlation uses item ancestry rather than branch run counters",
+      "result": "Pass",
+      "level": "Static / technical",
+      "evidence": "integration_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-I09",
+      "name": "Scheduled stock entry validates the existing native 08:00 Israel envelope",
+      "result": "Pass",
+      "level": "Functional / logical",
+      "evidence": "integration_test_results.json",
+      "reverification": false
+    },
+    {
+      "id": "GAP-A01",
+      "name": "Gmail full-message evidence and restricted RFC8601 trusted-receiver contract",
+      "level": "Source / authoritative",
+      "result": "Pass",
+      "evidence": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/get ; https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages ; https://www.rfc-editor.org/rfc/rfc8601",
+      "observed": "Gmail exposes headers, not a trusted sender-verification Boolean. Authentication-Results is consumed only after an independently verified ingress trust boundary. Missing/failed/nonaligned evidence goes to durable owner review."
+    },
+    {
+      "id": "GAP-A02",
+      "name": "Airtable single-record create and partial field updates",
+      "level": "Source / authoritative",
+      "result": "Pass",
+      "evidence": "https://airtable.com/developers/web/api/create-records ; https://airtable.com/developers/web/api/update-record",
+      "observed": "Single-record POST returns id/createdTime/fields; PATCH changes specified fields only. Created/readonly fields are not sent. Original, intent, identity and readback guards remain."
+    },
+    {
+      "id": "GAP-A03",
+      "name": "Telegram native response and sendMessage evidence",
+      "level": "Source / authoritative",
+      "result": "Pass",
+      "evidence": "https://core.telegram.org/bots/api#sendmessage ; retained selected Telegram.node.ts",
+      "observed": "Existing Telegram node returns the provider envelope. Recipient, private chat, bot, exact text, timestamp and message ID are checked before SEND_ALERT confirmation; Sent follows its own intent/write/readback/confirmation."
+    },
+    {
+      "id": "GAP-A04",
+      "name": "Native caller allowlist and paired-item response association",
+      "level": "Source / authoritative",
+      "result": "Pass",
+      "evidence": "https://docs.n8n.io/hosting/configuration/environment-variables/workflows/ ; retained selected interfaces.ts and workflow-data-proxy.ts",
+      "observed": "Official caller-policy values include workflowsFromAList; retained interface exposes callerIds as a string. Shared response handling uses itemMatching ancestry. Selected public schema URL was inaccessible; caller/plan/engine behavior remains a setup verification, not an executed claim."
+    },
+    {
+      "id": "GAP-V01",
+      "name": "Current graph, source, code and proportionality validation",
+      "level": "Static / technical",
+      "result": "Pass",
+      "evidence": "static_verification.json",
+      "observed": "17 workflows; 263 nodes; 103 Code; 335 connections; 19 native types. Six files changed, eleven byte-identical. All Code compiles, no undeclared names/duplicate identities/edges, all core nodes reachable and changed helpers pruned idempotently."
+    },
+    {
+      "id": "GAP-V02",
+      "name": "Exact n8n canvas/node/parameter/source correspondence",
+      "level": "Static / technical",
+      "result": "Pass",
+      "evidence": "screen_verification.json",
+      "observed": "17 canvases and 263 node panels. 280 PNGs, full JSON/HTML and native asset licensing retained. Design representations; no captured-screen or execution claim."
+    },
+    {
+      "id": "GAP-V03",
+      "name": "Saved documentation, traceability and workbook reconciliation",
+      "level": "Static / technical",
+      "result": "Pass",
+      "evidence": "workbook_validation.json",
+      "observed": "Current file references, policy, helper/native hashes, reciprocal requirement/case/evidence links and every node index checked. Original evidence A:H and formal execution statuses preserved; saved features/formulas and changed views verified."
+    }
+  ],
+  "static": {
+    "version": "0.1",
+    "timestampUtc": "2026-12-05T20:46:35.582Z",
+    "node": "v24.22.3",
+    "parser": "7.28.5",
+    "workflows": 17,
+    "nodes": 263,
+    "codeNodes": 103,
+    "edges": 335,
+    "types": 19,
+    "changedWorkflows": 6,
+    "unchangedWorkflows": 11,
+    "addedNodes": 15,
+    "embeddedJavaScriptCharacters": 958992,
+    "previousEmbeddedJavaScriptCharacters": 928397,
+    "allCodeCompiles": true,
+    "noUndeclaredNames": true,
+    "canonicalTypeVersionsSupported": true,
+    "duplicateIdsNamesEdges": false,
+    "allCoreNodesReachable": true,
+    "changedCodePruningIdempotent": true,
+    "retainedOfficialSourceHashes": 20,
+    "dependenciesAddedToApplication": false,
+    "SQLFunctionBodiesChanged": false,
+    "agentModelPromptsChanged": false,
+    "limitations": "Selected registry/static artifacts only; no native engine import/runtime, provider/receiver trust/SQL/UI execution. Temporary build tooling restored, not application dependencies."
+  },
+  "native": [
+    {
+      "family": "WF-APP-01",
+      "previous": "WF-APP-01_v0.10.json",
+      "file": "WF-APP-01_v0.11.json",
+      "changed": true,
+      "contractRelease": "5c89d23145b189747b6eaea098faa4abc3c15ac0b0dc0038002c50a60b724bf6",
+      "sha256": "69dcbdc1a76d9784cb869c1610b963eea9ddd5f01106cc847f2c659ff3b73647",
+      "nodes": 35,
+      "recoveryRoute": null,
+      "sha1": "9bee196cf199e447dcf92dda47af35c7d77d9940",
+      "bytes": 93075
+    },
+    {
+      "family": "WF-CORE-01",
+      "previous": "WF-CORE-01_v0.1.json",
+      "file": "WF-CORE-01_v0.2.json",
+      "changed": true,
+      "contractRelease": null,
+      "sha256": "b3fde8fa93b1243eea67e6b4c2ecf6adb1b1263e64e686456c1fb4a226e489b5",
+      "nodes": 9,
+      "recoveryRoute": null,
+      "sha1": "806bea2821c0737d551d389110580d210a4c1877",
+      "bytes": 12303
+    },
+    {
+      "family": "WF-CS-01",
+      "previous": "WF-CS-01_v0.3.json",
+      "file": "WF-CS-01_v0.3.json",
+      "changed": false,
+      "contractRelease": "baa5f7f9362c5d690d1bd41793ab62020c7eb2eca0a7ddd25da56a3113f0d8c6",
+      "sha256": "bca29b87d5220c7751cee76c7d91ea13cba8fe2ce09b651199c2f531c52e5e41",
+      "nodes": 21,
+      "recoveryRoute": 8,
+      "sha1": "29caa3dd6d33fc954edb905a2205a6548235d4fd",
+      "bytes": 93502
+    },
+    {
+      "family": "WF-CS-02",
+      "previous": "WF-CS-02_v0.2.json",
+      "file": "WF-CS-02_v0.2.json",
+      "changed": false,
+      "contractRelease": null,
+      "sha256": "c3f5064ece5a95c77696f14185a9d92fa9662b7b1d34094a8c0a6e340057feeb",
+      "nodes": 10,
+      "recoveryRoute": null,
+      "sha1": "336221a84f20965a612893400ad584a1bfe2e469",
+      "bytes": 21231
+    },
+    {
+      "family": "WF-CS-03",
+      "previous": "WF-CS-03_v0.2.json",
+      "file": "WF-CS-03_v0.2.json",
+      "changed": false,
+      "contractRelease": null,
+      "sha256": "929d44964062c341043813edc914ca5400cbf898fa0cf36a005d62d7a467c99d",
+      "nodes": 10,
+      "recoveryRoute": null,
+      "sha1": "5de971cde3fe764e18d858f9c6ede1bfe36de4b1",
+      "bytes": 24818
+    },
+    {
+      "family": "WF-CS-04",
+      "previous": "WF-CS-04_v0.3.json",
+      "file": "WF-CS-04_v0.3.json",
+      "changed": false,
+      "contractRelease": "026931323ac4506fb93d7d6e58e1218cabce4bea4a19bf0b5ecab1e5eceb01e5",
+      "sha256": "a8d7ea81239fee2774dce5340ac320359132fb0bacce6920a4f8db4186689190",
+      "nodes": 14,
+      "recoveryRoute": 5,
+      "sha1": "534d59a64db478410d308ef884f5b21dbda58dc9",
+      "bytes": 54564
+    },
+    {
+      "family": "WF-FIN-01",
+      "previous": "WF-FIN-01_v0.1.json",
+      "file": "WF-FIN-01_v0.1.json",
+      "changed": false,
+      "contractRelease": null,
+      "sha256": "677b0829f3210f07f6096afd91aa54cfd24d2ad6661ccef18f589ed4642c17e5",
+      "nodes": 2,
+      "recoveryRoute": null,
+      "sha1": "2ff23c7e2154c418596f8f770cdfb16b5dca6706",
+      "bytes": 5169
+    },
+    {
+      "family": "WF-FIN-02",
+      "previous": "WF-FIN-02_v0.3.json",
+      "file": "WF-FIN-02_v0.4.json",
+      "changed": true,
+      "contractRelease": "3b39b0a10b99b6241dd496943577c450d969a6eaec85864ddf74a8b76577ea38",
+      "sha256": "1c96308a66754eaddb08632a40644e7ddca3c806339f7018e9172dcff0e9857f",
+      "nodes": 13,
+      "recoveryRoute": 5,
+      "sha1": "1e50bc34893febb017fcf5174973b79656068c44",
+      "bytes": 109315
+    },
+    {
+      "family": "WF-FIN-03",
+      "previous": "WF-FIN-03_v0.3.json",
+      "file": "WF-FIN-03_v0.3.json",
+      "changed": false,
+      "contractRelease": "8b4a5fa1382262a23299371c3967ce9fc48a40161966d8752d18bf6500cccde8",
+      "sha256": "429756b7836833b6415dfb933983b1a43b1e6002f1cf8a51c60b4906ffe3732e",
+      "nodes": 19,
+      "recoveryRoute": 8,
+      "sha1": "ab2f51baf36a7cc4a7c7e4819bb3455ce1178ac4",
+      "bytes": 99824
+    },
+    {
+      "family": "WF-MGR-01",
+      "previous": "WF-MGR-01_v0.4.json",
+      "file": "WF-MGR-01_v0.4.json",
+      "changed": false,
+      "contractRelease": "43c2101e879df6113f8caa5c95f804b8ad98f65d851553f7f36afb5240d6ae7c",
+      "sha256": "5045ddf659b6bd0ca480f2fa1f3af116611cb61e3d58d48db868fe10e6a8b999",
+      "nodes": 19,
+      "recoveryRoute": 6,
+      "sha1": "8da50d947384fb4704786bc2410cf139c45e6c42",
+      "bytes": 92257
+    },
+    {
+      "family": "WF-MGR-02",
+      "previous": "WF-MGR-02_v0.4.json",
+      "file": "WF-MGR-02_v0.4.json",
+      "changed": false,
+      "contractRelease": null,
+      "sha256": "0650c3a8c50dee96986013a305faa34be13a0450aac703704607cc496402b31a",
+      "nodes": 10,
+      "recoveryRoute": null,
+      "sha1": "e7ef814f2433308b5fabe2abfd461f38d1552ed2",
+      "bytes": 70024
+    },
+    {
+      "family": "WF-MGR-03",
+      "previous": "WF-MGR-03_v0.4.json",
+      "file": "WF-MGR-03_v0.5.json",
+      "changed": true,
+      "contractRelease": "492f21e3cb628aa2129474d2b05ca3af92b26b7eead4eac75e155e60fd93e5bc",
+      "sha256": "6e3f331c971de8b450a53127770815d0751bca5388c5ea1f5ee6ac08bbb0aabb",
+      "nodes": 22,
+      "recoveryRoute": 5,
+      "sha1": "6eea1c1a7ba7a69fccda7dd6e3c175b9c507ddf7",
+      "bytes": 96180
+    },
+    {
+      "family": "WF-SAL-01",
+      "previous": "WF-SAL-01_v0.5.json",
+      "file": "WF-SAL-01_v0.5.json",
+      "changed": false,
+      "contractRelease": "9f5e052430649c867321ae95c0740d48ccf6296cce9befa360d9960824f0bcc9",
+      "sha256": "f774aea4ca046f2bea7f98c7edef265cf3cd6b12dff34514bb71badb3a55cfc5",
+      "nodes": 13,
+      "recoveryRoute": 4,
+      "sha1": "e59f11130fe897a0dd64f7a95ca45579a51943a6",
+      "bytes": 56930
+    },
+    {
+      "family": "WF-SAL-02",
+      "previous": "WF-SAL-02_v0.3.json",
+      "file": "WF-SAL-02_v0.3.json",
+      "changed": false,
+      "contractRelease": "5439dc75f3ccf1a3558076b30e57a38615b9a1ac327ac6aec688ab7ab8503641",
+      "sha256": "146ef7f354bf51d935881693a3be8194fec5bd1a0e46e4b0e06bd01e3930d8a3",
+      "nodes": 19,
+      "recoveryRoute": 7,
+      "sha1": "7e6603dd80582b8017293fee55b9708a965f9e23",
+      "bytes": 118769
+    },
+    {
+      "family": "WF-SAL-03",
+      "previous": "WF-SAL-03_v0.4.json",
+      "file": "WF-SAL-03_v0.5.json",
+      "changed": true,
+      "contractRelease": "378e8423b4aa72f2cd1694c3da9a73b0a64837430246d25c964195aa01ea5ee7",
+      "sha256": "7b39b7730a363f296c9817bb02dcc7d925d0579734a70ca563d15878ba68d430",
+      "nodes": 19,
+      "recoveryRoute": 6,
+      "sha1": "05488801644af2c56f5005816d150aadcb868e5d",
+      "bytes": 76676
+    },
+    {
+      "family": "WF-SAL-04",
+      "previous": "WF-SAL-04_v0.4.json",
+      "file": "WF-SAL-04_v0.4.json",
+      "changed": false,
+      "contractRelease": "15050fa2e890ffb4ac12a8a8a178388ff80d4998f8c9a1446158a6443cd22982",
+      "sha256": "7adce3b5c915d1e74cba8ecebea6247d1b9aa8589af652543ddef3b0ce2d4aee",
+      "nodes": 13,
+      "recoveryRoute": 4,
+      "sha1": "122f1a8b5c90fec7145996d0ab4a0c1a3a6d75d2",
+      "bytes": 62811
+    },
+    {
+      "family": "WF-SAL-05",
+      "previous": "WF-SAL-05_v0.3.json",
+      "file": "WF-SAL-05_v0.4.json",
+      "changed": true,
+      "contractRelease": "3f2332be78c9b74fe4bf7a004c55cd5f4bf81bca20e6da6ba8e1030e222c1471",
+      "sha256": "5a258aab66935ea6ba931c2f72b9a0fc5727bab6222ec17f3584c459e5f3a821",
+      "nodes": 15,
+      "recoveryRoute": 5,
+      "sha1": "df5e44adea356fb0016d6a508dad32670276f90b",
+      "bytes": 111491
+    }
+  ],
+  "summary": {
+    "recordCount": 981,
+    "functionalPass": 850,
+    "newFunctionalChecks": 39,
+    "affectedRegressionGroups": 2,
+    "openIssues": 3,
+    "requirements": 99,
+    "formalNotRun": 30,
+    "componentRows": 316
+  },
+  "limitations": [
+    "No native n8n/import, real receiver trust, provider/account/permissions, SQL engine or UI execution.",
+    "All actual platform IDs/credentials and caller/receiver trust flags remain placeholders/default-off.",
+    "RFC8601 assertions require a verified receiving trust boundary; fixture hashes are test-only.",
+    "Unknown effects retain manual Phase1 recovery; no blind send/replay/automatic compensation.",
+    "Message/record/page caps are explicit; no unbounded mailbox or enterprise-load claim."
+  ],
+  "correctedDuringVerification": [
+    "Recovery validator lacked the already-supported alert.low_stock kind; v0.2 adds that exact kind without a generic underscore relaxation.",
+    "Shared daily/stock response association now uses item ancestry, avoiding branch-run-counter ambiguity.",
+    "Temporary harness URL guard and builder replacement-string expansion were corrected before final candidate checks; no historical project outcome overwritten."
+  ],
+  "runtimePass": 0,
+  "finalReleaseApproval": false
+}

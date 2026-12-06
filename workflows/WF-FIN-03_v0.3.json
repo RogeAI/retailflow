@@ -1,0 +1,756 @@
+{
+  "name": "WF-FIN-03 | Financial document storage and controlled delivery",
+  "nodes": [
+    {
+      "name": "Internal input",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "position": [
+        0,
+        400
+      ],
+      "id": "a1030000-0000-4000-8000-000000000001",
+      "retryOnFail": false
+    },
+    {
+      "name": "Initialize delivery",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const A=(()=>{// Trusted internal candidate; no network calls. Transport evidence and native digest are supplied only by parent.\n\nconst S={\n  \"Customers\": [\n    \"CustomerID\",\n    {\n      \"CustomerID\": \"key\",\n      \"Name\": \"text\",\n      \"Email\": \"email\"\n    }\n  ],\n  \"Products\": [\n    \"ProductID\",\n    {\n      \"ProductID\": \"key\",\n      \"Name\": \"text\",\n      \"Category\": \"text\",\n      \"Model\": \"text\",\n      \"Description\": \"text\",\n      \"UnitCost\": \"money\",\n      \"SellingPrice\": \"money\",\n      \"ReorderLevel\": \"uint\",\n      \"Status\": [\n        \"Active\",\n        \"Inactive\"\n      ],\n      \"LowStockEpisodeID\": \"nullableUuid\"\n    }\n  ],\n  \"Orders\": [\n    \"OrderID\",\n    {\n      \"OrderID\": \"key\",\n      \"CustomerID\": \"link:Customers\",\n      \"OrderDate\": \"date\",\n      \"Status\": [\n        \"Preparing\",\n        \"Reserved\",\n        \"Paid\",\n        \"Cancelled\",\n        \"Recovery required\"\n      ],\n      \"Subtotal\": \"money\",\n      \"VATRate\": \"vat\",\n      \"VATAmount\": \"money\",\n      \"Total\": \"money\"\n    }\n  ],\n  \"OrderItems\": [\n    \"OrderItemID\",\n    {\n      \"OrderItemID\": \"key\",\n      \"OrderID\": \"link:Orders\",\n      \"ProductID\": \"link:Products\",\n      \"Quantity\": \"positive\",\n      \"UnitPrice\": \"money\",\n      \"UnitCost\": \"money\",\n      \"LineTotal\": \"money\"\n    }\n  ],\n  \"InventoryMovements\": [\n    \"MovementID\",\n    {\n      \"MovementID\": \"key\",\n      \"ProductID\": \"link:Products\",\n      \"OrderItemID\": \"optionalLink:OrderItems\",\n      \"MovementType\": [\n        \"Initial\",\n        \"Sale\",\n        \"Replenishment\",\n        \"Adjustment\"\n      ],\n      \"QuantityChange\": \"signed\",\n      \"Date\": \"date\",\n      \"Reason\": \"optionalText\"\n    }\n  ],\n  \"FinancialDocuments\": [\n    \"DocumentID\",\n    {\n      \"DocumentID\": \"key\",\n      \"DocumentNumber\": \"positive\",\n      \"DocumentType\": [\n        \"Invoice\",\n        \"Tax invoice\",\n        \"Receipt\"\n      ],\n      \"OrderID\": \"link:Orders\",\n      \"PaymentID\": \"optionalLink:Payments\",\n      \"IssueDate\": \"date\",\n      \"Amount\": \"money\",\n      \"VATAmount\": \"money\",\n      \"Total\": \"money\",\n      \"Status\": [\n        \"Pending render\",\n        \"Stored\",\n        \"Sent\",\n        \"Delivery failed\",\n        \"Recovery required\"\n      ],\n      \"DocumentURL\": \"optionalText\"\n    }\n  ],\n  \"Payments\": [\n    \"PaymentID\",\n    {\n      \"PaymentID\": \"key\",\n      \"OrderID\": \"link:Orders\",\n      \"Amount\": \"money\",\n      \"PaymentMethod\": [\n        \"Simulated\"\n      ],\n      \"PaymentDate\": \"date\",\n      \"Status\": [\n        \"Confirmed\",\n        \"Recovery required\"\n      ],\n      \"Reference\": \"uuid\"\n    }\n  ],\n  \"Tasks\": [\n    \"TaskID\",\n    {\n      \"TaskID\": \"key\",\n      \"Title\": \"text\",\n      \"Description\": \"text\",\n      \"Priority\": [\n        \"Low\",\n        \"Medium\",\n        \"High\"\n      ],\n      \"Status\": [\n        \"Open\",\n        \"In progress\",\n        \"Completed\",\n        \"Cancelled\"\n      ],\n      \"DueDate\": \"optionalDate\",\n      \"SourceReference\": \"text\",\n      \"AlertStatus\": \"nullableAlert\"\n    }\n  ]\n};\n\nfunction canonical(value){\n  if(value===null||typeof value===\"boolean\"||typeof value===\"string\")return JSON.stringify(value);\n  if(typeof value===\"number\"){\n    if(!Number.isSafeInteger(value))throw Error(\"INTEGER_REQUIRED\");\n    return JSON.stringify(value);\n  }\n  if(Array.isArray(value))return \"[\"+value.map(canonical).join(\",\")+\"]\";\n  if(value && typeof value===\"object\" && (Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null)){\n    return \"{\"+Object.keys(value).sort().map(k=>JSON.stringify(k)+\":\"+canonical(value[k])).join(\",\")+\"}\";\n  }\n  throw Error(\"UNSUPPORTED_CANONICAL_VALUE\");\n}\n\nfunction ck(x,m){if(!x)throw Error(m)}\n\nfunction obj(x){return x!==null&&typeof x===\"object\"&&!Array.isArray(x)}\n\nfunction exact(x,ks){return obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k))}\n\nfunction rid(x){return typeof x===\"string\"&&/^rec[A-Za-z0-9]{14}$/.test(x)}\n\nfunction bid(x){return typeof x===\"string\"&&/^[A-Za-z0-9._:-]{1,160}$/.test(x)}\n\nfunction uid(x){return typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x)}\n\nfunction dt(x){ck(typeof x===\"string\"&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$/.test(x)&&Number.isFinite(Date.parse(x)),\"BAD_DATE\");return new Date(x).toISOString()}\n\nfunction cents(x){ck(typeof x===\"number\"&&Number.isFinite(x)&&x>=0,\"BAD_CURRENCY\");const s=String(x);ck(/^(0|[1-9]\\d*)(\\.\\d{1,2})?$/.test(s),\"BAD_PRECISION\");const [a,b=\"\"]=s.split(\".\");const n=BigInt(a)*100n+BigInt(b.padEnd(2,\"0\"));ck(n<=BigInt(Number.MAX_SAFE_INTEGER),\"UNSAFE_CURRENCY\");return Number(n)}\n\n\n\nfunction blank(x){return x===undefined||x===null||x===\"\"}\n\nfunction config(c){ck(exact(c,[\"baseId\",\"tableIds\"])&&typeof c.baseId===\"string\"&&/^app[A-Za-z0-9]{14}$/.test(c.baseId)&&exact(c.tableIds,Object.keys(S)),\"BAD_CONFIG\");ck(Object.values(c.tableIds).every(v=>typeof v===\"string\"&&/^tbl[A-Za-z0-9]{14}$/.test(v))&&new Set(Object.values(c.tableIds)).size===Object.keys(S).length,\"BAD_TABLE_IDS\")}\n\nfunction list(c,t,offset=null){config(c);ck(Object.hasOwn(S,t),\"BAD_TABLE\");ck(offset===null||typeof offset===\"string\"&&offset.length>0&&offset.length<=4096,\"BAD_OFFSET\");return {method:\"GET\",url:`https://api.airtable.com/v0/${c.baseId}/${c.tableIds[t]}`,query:{pageSize:100,returnFieldsByFieldId:false,...(offset===null?{}:{offset})}}}\n\n\n\n\n\n\n\n\n\nfunction read(t,v,idx){\n if(Array.isArray(t)){ck(t.includes(v),\"BAD_SELECT\");return v}\n if(t.startsWith(\"link:\")||t.startsWith(\"optionalLink:\")){if(t.startsWith(\"optionalLink:\")&&(blank(v)||Array.isArray(v)&&v.length===0))return null;const target=t.split(\":\")[1];ck(Array.isArray(v)&&v.length===1&&rid(v[0])&&idx[target].byRecord.has(v[0]),\"BAD_LINK_CARDINALITY_OR_TARGET\");return idx[target].byRecord.get(v[0])}\n switch(t){case\"key\":ck(bid(v),\"BAD_KEY\");return v;case\"text\":ck(typeof v===\"string\"&&v.trim().length>0,\"BAD_TEXT\");return v;case\"email\":ck(typeof v===\"string\"&&/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v),\"BAD_EMAIL\");return v;case\"optionalText\":return blank(v)?null:read(\"text\",v,idx);case\"date\":return dt(v);case\"optionalDate\":return blank(v)?null:dt(v);case\"money\":return cents(v);case\"vat\":{const n=cents(v);ck(n<=10000,\"BAD_VAT\");return n}case\"uint\":case\"positive\":case\"signed\":ck(Number.isSafeInteger(v)&&(t===\"uint\"?v>=0:t===\"positive\"?v>0:v!==0),\"BAD_INTEGER\");return v;case\"uuid\":ck(uid(v),\"BAD_UUID\");return v;case\"nullableUuid\":return blank(v)?null:read(\"uuid\",v,idx);case\"nullableAlert\":return blank(v)?null:read([\"Pending\",\"Sent\"],v,idx);default:throw Error(\"BAD_TYPE\")}\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nreturn {\n  list,\n  canonical\n};})();\nconst D=(function renderer(A){\n const ck=(v,e)=>{if(!v)throw Error(e)}, uid=x=>typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{12}$/.test(x);\n \n \n \n const email=x=>typeof x===\"string\"&&x.length<=254&&/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$/.test(x)&&!x.split(\"@\")[0].split(\".\").some(y=>!y);\n \n \n \n \n \n return {\n  email\n};\n})(A);\n\nconst E=(function delivery(A,D){\n \n const copy=x=>JSON.parse(JSON.stringify(x)),eq=(a,b)=>A.canonical(a)===A.canonical(b),ok=(v,e)=>{if(!v)throw Error(e)},obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x),keys=(x,k)=>obj(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));\n const opaque=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,200}$/.test(x),id=x=>typeof x===\"string\"&&/^DOC-[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}-(INV|TAX|REC)$/.test(x),hash=x=>typeof x===\"string\"&&/^[a-f0-9]{64}$/.test(x);\n const done=(s,status,resultRef=null,errorCode=null)=>{s.stage=\"done\";s.result={status,resultRef,errorCode};return s};\n \n \n \n \n \n \n function start(input,cfg,d){\n  const s={stage:\"done\",result:null,cfg:copy(cfg),owned:false,phase:\"snapshot\",pages:{},index:0,offset:null,seen:[],buffer:[]};\n  if(cfg.enabled!==true||cfg.recoveryEvidenceVerified!==true)return done(s,\"unavailable\",null,\"CONFIGURATION_BLOCKED\");\n  try{\n   ok(opaque(cfg.folderId)&&opaque(cfg.ownerPermissionId)&&D.email(cfg.sender)&&cfg.sender===cfg.ownerEmail,\"INVALID_CONFIG\");\n   A.list(cfg.airtable,\"Orders\");\n   ok(keys(input,[\"kind\",\"documentId\",\"principalScope\",\"ownerConfirmed\",\"approvedRecipient\"])&&[\"document.store\",\"document.send\"].includes(input.kind)&&id(input.documentId)&&input.principalScope===\"OWNER\",\"INVALID_INPUT\");\n   ok(input.kind===\"document.store\"?input.ownerConfirmed===false&&input.approvedRecipient===null:input.ownerConfirmed===true&&D.email(input.approvedRecipient),\"INVALID_APPROVAL\");\n   s.input=input;s.readId=d.uuid();s.token=d.uuid();s.opId=d.derive([\"financial-document\",input.kind,input.documentId]);s.fp=d.hash(A.canonical({schemaVersion:1,kind:input.kind,principalScope:\"OWNER\",payload:{documentId:input.documentId,approvedRecipient:input.approvedRecipient}}));ok(hash(s.fp),\"INVALID_DIGEST\");s.stage=\"acquire\";return s\n  }catch{return done(s,\"rejected\",null,\"INVALID_INPUT\")}\n }\n \n \n \n \n \n \n \n \n \n \n \n \n \n function initialize(input,cfg,d){const s=start(input,cfg,d);if(s.stage===\"acquire\")s.readHash=d.hash(A.canonical({schemaVersion:1,kind:\"snapshot.read\",principalScope:\"OWNER\",payload:{documentId:input.documentId}}));return s}\n return {\n  start: initialize\n};\n})(A,D);\nconst cfg={\"enabled\":false,\"recoveryEvidenceVerified\":false,\"airtable\":{\"baseId\":\"REPLACE_WITH_BASE_ID\",\"tableIds\":{\"Customers\":\"REPLACE_WITH_CUSTOMERS_TABLE_ID\",\"Products\":\"REPLACE_WITH_PRODUCTS_TABLE_ID\",\"Orders\":\"REPLACE_WITH_ORDERS_TABLE_ID\",\"OrderItems\":\"REPLACE_WITH_ORDERITEMS_TABLE_ID\",\"InventoryMovements\":\"REPLACE_WITH_INVENTORYMOVEMENTS_TABLE_ID\",\"FinancialDocuments\":\"REPLACE_WITH_FINANCIALDOCUMENTS_TABLE_ID\",\"Payments\":\"REPLACE_WITH_PAYMENTS_TABLE_ID\",\"Tasks\":\"REPLACE_WITH_TASKS_TABLE_ID\"}},\"folderId\":\"REPLACE_WITH_PRIVATE_FOLDER_ID\",\"ownerPermissionId\":\"REPLACE_WITH_OWNER_PERMISSION_ID\",\"ownerEmail\":\"REPLACE_WITH_OWNER_EMAIL\",\"sender\":\"REPLACE_WITH_OWNER_EMAIL\"};\nif(!cfg.enabled||!cfg.recoveryEvidenceVerified)return [{json:{stage:'done',result:{status:'unavailable',resultRef:null,errorCode:'CONFIGURATION_BLOCKED'}},pairedItem:{item:0}}];\nconst crypto=require('crypto');\nconst assert=(v,e)=>{if(!v)throw Error(e)};const uid=x=>typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);\nfunction uuid5(namespace,name,crypto){\n  assert(uid(namespace)||namespace===\"6ba7b810-9dad-11d1-80b4-00c04fd430c8\",\"INVALID_NAMESPACE\");\n  assert(typeof name===\"string\"&&name.length>0,\"INVALID_NAME\");\n  const ns=Buffer.from(namespace.replace(/-/g,\"\"),\"hex\");\n  const b=crypto.createHash(\"sha1\").update(ns).update(name,\"utf8\").digest().subarray(0,16);\n  b[6]=(b[6]&15)|80;b[8]=(b[8]&63)|128;\n  const h=b.toString(\"hex\");\n  return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join(\"-\");\n}\nconst dep={uuid:()=>crypto.randomUUID(),derive:name=>uuid5('cd64f1b8-e5d8-4b8a-9207-2c5750953d1b',A.canonical(name),crypto),hash:x=>crypto.createHash('sha256').update(x,'utf8').digest('hex'),base64:x=>Buffer.from(x,'utf8').toString('base64'),base64url:x=>Buffer.from(x,'utf8').toString('base64url'),decode64url:x=>Buffer.from(x,'base64url').toString('utf8')};\nconst x=$input.all();if(x.length!==1||x[0].binary)throw Error('BAD_INPUT');return [{json:E.start(x[0].json,cfg,dep),pairedItem:{item:0}}];"
+      },
+      "position": [
+        220,
+        400
+      ],
+      "id": "a1030000-0000-4000-8000-000000000002",
+      "retryOnFail": false
+    },
+    {
+      "name": "Dispatch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const A=(()=>{// Trusted internal candidate; no network calls. Transport evidence and native digest are supplied only by parent.\n\nconst S={\n  \"Customers\": [\n    \"CustomerID\",\n    {\n      \"CustomerID\": \"key\",\n      \"Name\": \"text\",\n      \"Email\": \"email\"\n    }\n  ],\n  \"Products\": [\n    \"ProductID\",\n    {\n      \"ProductID\": \"key\",\n      \"Name\": \"text\",\n      \"Category\": \"text\",\n      \"Model\": \"text\",\n      \"Description\": \"text\",\n      \"UnitCost\": \"money\",\n      \"SellingPrice\": \"money\",\n      \"ReorderLevel\": \"uint\",\n      \"Status\": [\n        \"Active\",\n        \"Inactive\"\n      ],\n      \"LowStockEpisodeID\": \"nullableUuid\"\n    }\n  ],\n  \"Orders\": [\n    \"OrderID\",\n    {\n      \"OrderID\": \"key\",\n      \"CustomerID\": \"link:Customers\",\n      \"OrderDate\": \"date\",\n      \"Status\": [\n        \"Preparing\",\n        \"Reserved\",\n        \"Paid\",\n        \"Cancelled\",\n        \"Recovery required\"\n      ],\n      \"Subtotal\": \"money\",\n      \"VATRate\": \"vat\",\n      \"VATAmount\": \"money\",\n      \"Total\": \"money\"\n    }\n  ],\n  \"OrderItems\": [\n    \"OrderItemID\",\n    {\n      \"OrderItemID\": \"key\",\n      \"OrderID\": \"link:Orders\",\n      \"ProductID\": \"link:Products\",\n      \"Quantity\": \"positive\",\n      \"UnitPrice\": \"money\",\n      \"UnitCost\": \"money\",\n      \"LineTotal\": \"money\"\n    }\n  ],\n  \"InventoryMovements\": [\n    \"MovementID\",\n    {\n      \"MovementID\": \"key\",\n      \"ProductID\": \"link:Products\",\n      \"OrderItemID\": \"optionalLink:OrderItems\",\n      \"MovementType\": [\n        \"Initial\",\n        \"Sale\",\n        \"Replenishment\",\n        \"Adjustment\"\n      ],\n      \"QuantityChange\": \"signed\",\n      \"Date\": \"date\",\n      \"Reason\": \"optionalText\"\n    }\n  ],\n  \"FinancialDocuments\": [\n    \"DocumentID\",\n    {\n      \"DocumentID\": \"key\",\n      \"DocumentNumber\": \"positive\",\n      \"DocumentType\": [\n        \"Invoice\",\n        \"Tax invoice\",\n        \"Receipt\"\n      ],\n      \"OrderID\": \"link:Orders\",\n      \"PaymentID\": \"optionalLink:Payments\",\n      \"IssueDate\": \"date\",\n      \"Amount\": \"money\",\n      \"VATAmount\": \"money\",\n      \"Total\": \"money\",\n      \"Status\": [\n        \"Pending render\",\n        \"Stored\",\n        \"Sent\",\n        \"Delivery failed\",\n        \"Recovery required\"\n      ],\n      \"DocumentURL\": \"optionalText\"\n    }\n  ],\n  \"Payments\": [\n    \"PaymentID\",\n    {\n      \"PaymentID\": \"key\",\n      \"OrderID\": \"link:Orders\",\n      \"Amount\": \"money\",\n      \"PaymentMethod\": [\n        \"Simulated\"\n      ],\n      \"PaymentDate\": \"date\",\n      \"Status\": [\n        \"Confirmed\",\n        \"Recovery required\"\n      ],\n      \"Reference\": \"uuid\"\n    }\n  ],\n  \"Tasks\": [\n    \"TaskID\",\n    {\n      \"TaskID\": \"key\",\n      \"Title\": \"text\",\n      \"Description\": \"text\",\n      \"Priority\": [\n        \"Low\",\n        \"Medium\",\n        \"High\"\n      ],\n      \"Status\": [\n        \"Open\",\n        \"In progress\",\n        \"Completed\",\n        \"Cancelled\"\n      ],\n      \"DueDate\": \"optionalDate\",\n      \"SourceReference\": \"text\",\n      \"AlertStatus\": \"nullableAlert\"\n    }\n  ]\n};\n\nfunction canonical(value){\n  if(value===null||typeof value===\"boolean\"||typeof value===\"string\")return JSON.stringify(value);\n  if(typeof value===\"number\"){\n    if(!Number.isSafeInteger(value))throw Error(\"INTEGER_REQUIRED\");\n    return JSON.stringify(value);\n  }\n  if(Array.isArray(value))return \"[\"+value.map(canonical).join(\",\")+\"]\";\n  if(value && typeof value===\"object\" && (Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null)){\n    return \"{\"+Object.keys(value).sort().map(k=>JSON.stringify(k)+\":\"+canonical(value[k])).join(\",\")+\"}\";\n  }\n  throw Error(\"UNSUPPORTED_CANONICAL_VALUE\");\n}\n\nfunction ck(x,m){if(!x)throw Error(m)}\n\nfunction obj(x){return x!==null&&typeof x===\"object\"&&!Array.isArray(x)}\n\nfunction exact(x,ks){return obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k))}\n\nfunction rid(x){return typeof x===\"string\"&&/^rec[A-Za-z0-9]{14}$/.test(x)}\n\nfunction bid(x){return typeof x===\"string\"&&/^[A-Za-z0-9._:-]{1,160}$/.test(x)}\n\nfunction uid(x){return typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x)}\n\nfunction dt(x){ck(typeof x===\"string\"&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$/.test(x)&&Number.isFinite(Date.parse(x)),\"BAD_DATE\");return new Date(x).toISOString()}\n\nfunction cents(x){ck(typeof x===\"number\"&&Number.isFinite(x)&&x>=0,\"BAD_CURRENCY\");const s=String(x);ck(/^(0|[1-9]\\d*)(\\.\\d{1,2})?$/.test(s),\"BAD_PRECISION\");const [a,b=\"\"]=s.split(\".\");const n=BigInt(a)*100n+BigInt(b.padEnd(2,\"0\"));ck(n<=BigInt(Number.MAX_SAFE_INTEGER),\"UNSAFE_CURRENCY\");return Number(n)}\n\n\n\nfunction blank(x){return x===undefined||x===null||x===\"\"}\n\nfunction config(c){ck(exact(c,[\"baseId\",\"tableIds\"])&&typeof c.baseId===\"string\"&&/^app[A-Za-z0-9]{14}$/.test(c.baseId)&&exact(c.tableIds,Object.keys(S)),\"BAD_CONFIG\");ck(Object.values(c.tableIds).every(v=>typeof v===\"string\"&&/^tbl[A-Za-z0-9]{14}$/.test(v))&&new Set(Object.values(c.tableIds)).size===Object.keys(S).length,\"BAD_TABLE_IDS\")}\n\nfunction list(c,t,offset=null){config(c);ck(Object.hasOwn(S,t),\"BAD_TABLE\");ck(offset===null||typeof offset===\"string\"&&offset.length>0&&offset.length<=4096,\"BAD_OFFSET\");return {method:\"GET\",url:`https://api.airtable.com/v0/${c.baseId}/${c.tableIds[t]}`,query:{pageSize:100,returnFieldsByFieldId:false,...(offset===null?{}:{offset})}}}\n\nfunction get(c,t,id){config(c);ck(Object.hasOwn(S,t)&&rid(id),\"BAD_RECORD\");return {method:\"GET\",url:`https://api.airtable.com/v0/${c.baseId}/${c.tableIds[t]}/${id}`,query:{returnFieldsByFieldId:false}}}\n\n\n\n\n\n\n\nfunction read(t,v,idx){\n if(Array.isArray(t)){ck(t.includes(v),\"BAD_SELECT\");return v}\n if(t.startsWith(\"link:\")||t.startsWith(\"optionalLink:\")){if(t.startsWith(\"optionalLink:\")&&(blank(v)||Array.isArray(v)&&v.length===0))return null;const target=t.split(\":\")[1];ck(Array.isArray(v)&&v.length===1&&rid(v[0])&&idx[target].byRecord.has(v[0]),\"BAD_LINK_CARDINALITY_OR_TARGET\");return idx[target].byRecord.get(v[0])}\n switch(t){case\"key\":ck(bid(v),\"BAD_KEY\");return v;case\"text\":ck(typeof v===\"string\"&&v.trim().length>0,\"BAD_TEXT\");return v;case\"email\":ck(typeof v===\"string\"&&/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v),\"BAD_EMAIL\");return v;case\"optionalText\":return blank(v)?null:read(\"text\",v,idx);case\"date\":return dt(v);case\"optionalDate\":return blank(v)?null:dt(v);case\"money\":return cents(v);case\"vat\":{const n=cents(v);ck(n<=10000,\"BAD_VAT\");return n}case\"uint\":case\"positive\":case\"signed\":ck(Number.isSafeInteger(v)&&(t===\"uint\"?v>=0:t===\"positive\"?v>0:v!==0),\"BAD_INTEGER\");return v;case\"uuid\":ck(uid(v),\"BAD_UUID\");return v;case\"nullableUuid\":return blank(v)?null:read(\"uuid\",v,idx);case\"nullableAlert\":return blank(v)?null:read([\"Pending\",\"Sent\"],v,idx);default:throw Error(\"BAD_TYPE\")}\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nreturn {\n  list,\n  get,\n  canonical\n};})();\nconst D=(function renderer(A){\n const ck=(v,e)=>{if(!v)throw Error(e)}, uid=x=>typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{12}$/.test(x);\n \n \n \n \n \n \n \n \n \n return {};\n})(A);\n\nconst E=(function delivery(A,D){\n const T=[\"Customers\",\"Products\",\"Orders\",\"OrderItems\",\"InventoryMovements\",\"FinancialDocuments\",\"Payments\",\"Tasks\"];\n const copy=x=>JSON.parse(JSON.stringify(x)),eq=(a,b)=>A.canonical(a)===A.canonical(b),ok=(v,e)=>{if(!v)throw Error(e)},obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x),keys=(x,k)=>obj(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));\n const opaque=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,200}$/.test(x),id=x=>typeof x===\"string\"&&/^DOC-[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}-(INV|TAX|REC)$/.test(x),hash=x=>typeof x===\"string\"&&/^[a-f0-9]{64}$/.test(x);\n \n \n const req=(method,url,query={},body=null,contentType=null)=>({method,url,query,body,contentType});\n const core=(s,command,extra)=>({command,operationId:s.phase===\"snapshot\"?s.readId:s.opId,executionToken:s.token,...extra});\n const fileURL=x=>\"https://www.googleapis.com/drive/v3/files/\"+x;\n const link=x=>\"https://drive.google.com/file/d/\"+x+\"/view\";\n const FIELDS=\"id,name,mimeType,parents,trashed,driveId,appProperties,sha256Checksum\";\n \n \n \n \n \n \n \n \n function dispatch(s){\n  const c=s.cfg;let call;\n  switch(s.stage){\n  case\"done\":return {route:7,call:s.result};\n  case\"acquire\":return {route:0,call:core(s,\"acquire\",{kind:s.phase===\"snapshot\"?\"snapshot.read\":s.input.kind,principalScope:\"OWNER\",fingerprint:s.phase===\"snapshot\"?s.readHash:s.fp})};\n  case\"snapshot_freeze\":return {route:0,call:core(s,\"freeze_plan\",{plan:[]})};\n  case\"read\":return {route:1,call:A.list(c.airtable,T[s.index],s.offset)};\n  case\"snapshot_finish\":return {route:0,call:core(s,\"finish\",{outcome:\"succeeded\",resultRef:null,errorCode:null})};\n  case\"folder_permissions\":return {route:3,call:req(\"GET\",fileURL(c.folderId)+\"/permissions\",{fields:\"nextPageToken,permissions(id,type,role,emailAddress,deleted)\",pageSize:100})};\n  case\"generate\":return {route:3,call:req(\"GET\",\"https://www.googleapis.com/drive/v3/files/generateIds\",{count:1,space:\"drive\",type:\"files\"})};\n  case\"freeze\":return {route:0,call:core(s,\"freeze_plan\",{plan:s.frozenPlan})};\n  case\"intent\":return {route:0,call:core(s,\"progress\",{action:\"intent\",...s.frozenPlan[s.effectIndex],evidence:null})};\n  case\"drive_create\":{\n   const boundary=\"erp-\"+s.opId,meta={id:s.fileId,name:s.document.documentId+\".html\",mimeType:\"text/html\",parents:[c.folderId],appProperties:{documentId:s.document.documentId,contentSha256:s.contentHash}};\n   ok(!s.html.includes(\"--\"+boundary),\"BOUNDARY_COLLISION\");\n   const body=`--${boundary}\\r\\nContent-Type: application/json; charset=UTF-8\\r\\n\\r\\n${JSON.stringify(meta)}\\r\\n--${boundary}\\r\\nContent-Type: text/html; charset=UTF-8\\r\\n\\r\\n${s.html}\\r\\n--${boundary}--\\r\\n`;\n   return {route:4,call:req(\"POST\",\"https://www.googleapis.com/upload/drive/v3/files\",{uploadType:\"multipart\",fields:FIELDS},body,\"multipart/related; boundary=\"+boundary)}}\n  case\"file_meta\":return {route:3,call:req(\"GET\",fileURL(s.fileId),{fields:FIELDS})};\n  case\"file_permissions\":return {route:3,call:req(\"GET\",fileURL(s.fileId)+\"/permissions\",{fields:\"nextPageToken,permissions(id,type,role,emailAddress,deleted)\",pageSize:100})};\n  case\"file_content\":return {route:5,call:req(\"GET\",fileURL(s.fileId),{alt:\"media\"})};\n  case\"gmail_send\":return {route:6,call:req(\"POST\",\"https://gmail.googleapis.com/gmail/v1/users/me/messages/send\",{},{raw:s.mime.raw})};\n  case\"gmail_get\":return {route:6,call:req(\"GET\",\"https://gmail.googleapis.com/gmail/v1/users/me/messages/\"+s.messageId,{format:\"full\"})};\n  case\"gmail_attachment\":return {route:6,call:req(\"GET\",\"https://gmail.googleapis.com/gmail/v1/users/me/messages/\"+s.messageId+\"/attachments/\"+s.attachmentId)};\n  case\"metadata_before\":case\"metadata_after\":return {route:1,call:A.get(c.airtable,\"FinancialDocuments\",s.document.recordId)};\n  case\"metadata_write\":{\n   const r=s.input.kind===\"document.store\"?{Status:\"Stored\",DocumentURL:link(s.fileId)}:{Status:\"Sent\"};\n   return {route:2,call:req(\"PATCH\",A.get(c.airtable,\"FinancialDocuments\",s.document.recordId).url,{},{fields:r,typecast:false})}}\n  case\"confirm\":return {route:0,call:core(s,\"progress\",{action:\"confirmed\",...s.frozenPlan[s.effectIndex],evidence:s.evidence})};\n  case\"finish\":return {route:0,call:core(s,\"finish\",{outcome:\"succeeded\",resultRef:s.input.documentId,errorCode:null})};\n  case\"reject\":return {route:0,call:core(s,\"finish\",{outcome:\"rejected\",resultRef:null,errorCode:\"DOCUMENT_INELIGIBLE\"})};\n  case\"hold\":return {route:0,call:core(s,\"progress\",{action:\"hold\",step:null,ref:null,digest:null,evidence:null})};\n  default:throw Error(\"UNKNOWN_STAGE\");\n  }\n }\n \n \n \n \n \n \n return {\n  dispatch\n};\n})(A,D);\nconst x=$input.all();if(x.length!==1)throw Error('BAD_STATE');// Original Phase 1 contract. No network calls, worker, provider retries or automatic recovery.\nfunction createRecoveryContract(crypto,Buffer){\n const fail=(ok,message='INVALID_RECOVERY_CONTRACT')=>{if(!ok)throw Error(message)},obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),exact=(x,ks)=>obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n const clone=x=>JSON.parse(JSON.stringify(x)),uid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x),opaque=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{10,160}$/.test(x),hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);\n function canonical(x){if(x===null||typeof x==='string'||typeof x==='boolean')return JSON.stringify(x);if(typeof x==='number'){fail(Number.isFinite(x)&&Math.abs(x)<=Number.MAX_SAFE_INTEGER);return JSON.stringify(x)}if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';fail(obj(x));return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'}\n const equal=(a,b)=>canonical(a)===canonical(b),hash=s=>crypto.createHash('sha256').update(s,'utf8').digest('hex');\n function instant(x){fail(typeof x==='string'&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x);return x}\n function privateConfig(c){fail(exact(c,['ready','folderId','ownerPermissionId','contractRelease'])&&c.ready===true&&opaque(c.folderId)&&typeof c.ownerPermissionId==='string'&&/^[A-Za-z0-9_-]{1,160}$/.test(c.ownerPermissionId)&&hex(c.contractRelease),'RECOVERY_NOT_CONFIGURED')}\n function noSecrets(x){if(Array.isArray(x))return x.forEach(noSecrets);if(!obj(x))return;for(const [k,v]of Object.entries(x)){fail(!/(?:password|secret|credential|authorization|token|api.?key)/i.test(k),'RECOVERY_SECRET_FIELD');noSecrets(v)}}\n function boundPlan(record,bytes){const contextDigest=hash(bytes);return record.effects.map(e=>({step:e.step,ref:e.ref,digest:hash(canonical({contextDigest,effect:e.semanticEffect}))}))}\n function validateRecord(r){fail(exact(r,['schemaVersion','operationId','kind','principalScope','capsuleFileId','contractRelease','effectiveAt','request','effects'])&&r.schemaVersion===2&&uid(r.operationId)&&typeof r.kind==='string'&&/^[a-z][a-z.]{1,63}$/.test(r.kind)&&['OWNER','CUSTOMER','SYSTEM:SALES','SYSTEM:REPLY'].includes(r.principalScope)&&opaque(r.capsuleFileId)&&hex(r.contractRelease)&&obj(r.request));instant(r.effectiveAt);fail(Array.isArray(r.effects)&&r.effects.length>0&&r.effects.length<=64);const steps=new Set();for(const e of r.effects){fail(exact(e,['step','ref','semanticEffect'])&&typeof e.step==='string'&&/^[A-Z0-9_-]{1,80}$/.test(e.step)&&!steps.has(e.step)&&typeof e.ref==='string'&&/^[A-Za-z0-9._:-]{1,160}$/.test(e.ref)&&obj(e.semanticEffect));steps.add(e.step)}noSecrets(r)}\n \n function verify(bytes,journal,c){privateConfig(c);fail(typeof bytes==='string'&&Buffer.byteLength(bytes,'utf8')>0&&Buffer.byteLength(bytes,'utf8')<=1048576);const r=JSON.parse(bytes);validateRecord(r);fail(r.operationId===journal.operationId&&r.kind===journal.kind&&r.principalScope===journal.principalScope&&r.contractRelease===c.contractRelease&&r.capsuleFileId===journal.capsuleFileId&&r.effectiveAt===journal.effectiveAt&&hash(canonical(r.request))===journal.fingerprint,'ORIGINAL_IDENTITY_MISMATCH');fail(equal(boundPlan(r,bytes),journal.plan),'ORIGINAL_FROZEN_PLAN_MISMATCH');return r}\n const base='https://www.googleapis.com/drive/v3',get=(url,query={})=>({method:'GET',url,query});\n function meta(id){return get(base+'/files/'+id,{fields:'id,name,mimeType,trashed,driveId,parents,size,owners(permissionId),ownedByMe'})}\n function permission(id,r){return get(base+'/files/'+id+'/permissions',{pageSize:100,fields:'nextPageToken,permissions(id,type,role,deleted)',...(r.pageToken?{pageToken:r.pageToken}:{})})}\n function request(r,c){switch(r.phase){case'folder_meta':return meta(c.folderId);case'folder_acl':return permission(c.folderId,r);case'generate':return get(base+'/files/generateIds',{count:1,space:'drive'});case'file_meta':return meta(r.fileId);case'file_acl':return permission(r.fileId,r);case'readback':return get(base+'/files/'+r.fileId,{alt:'media'});case'store':{const boundary='rc_'+r.identity.operationId.replaceAll('-','');fail(!r.seal.bytes.includes(boundary));const m={id:r.fileId,name:r.identity.operationId+'.json',mimeType:'application/json',parents:[c.folderId]};return {method:'POST',url:'https://www.googleapis.com/upload/drive/v3/files',query:{uploadType:'multipart',fields:'id'},contentType:'multipart/related; boundary='+boundary,body:['--'+boundary,'Content-Type: application/json; charset=UTF-8','',JSON.stringify(m),'--'+boundary,'Content-Type: application/json; charset=UTF-8','',r.seal.bytes,'--'+boundary+'--',''].join('\\r\\n')}}default:throw Error('INVALID_RECOVERY_STAGE')}}\n \n \n \n \n \n return {\n  canonical,\n  equal,\n  hash,\n  privateConfig,\n  verify,\n  request\n};\n}\n\n// Binds existing business coordinators to RC-01 without replacing their validators or replaying them.\nfunction createRecoveryBoundary(R,describe,cfg,recoveryRoute){\n const copy=x=>JSON.parse(JSON.stringify(x)),check=(x,m='RECOVERY_BOUNDARY_MISMATCH')=>{if(!x)throw Error(m)},active=r=>r&&!['acquiring','preparing','complete','failed'].includes(r.phase);\n function descriptor(s){const d=describe(s);check(d&&Array.isArray(d.effects)&&Array.isArray(d.legacyPlan)&&d.effects.length===d.legacyPlan.length&&d.effects.every((e,i)=>e.step===d.legacyPlan[i].step&&e.ref===d.legacyPlan[i].ref));return d}\n function guard(s,r){const d=descriptor(s);check(R.hash(R.canonical(d.legacyPlan))===r.legacyPlanHash,'LEGACY_PLAN_CHANGED');const record=R.verify(r.seal.bytes,{...r.identity,capsuleFileId:r.fileId,plan:r.seal.plan},cfg);check(R.equal(d.request,record.request)&&R.equal(d.effects,record.effects),'PREPARED_ORIGINAL_CHANGED');return d}\n function dispatch(original,baseDispatch){const s=copy(original),call=baseDispatch(s),r=s._rc;\n  if(call.call?.command==='acquire'&&call.call.kind!=='snapshot.read'){\n   R.privateConfig(cfg);if(!r||r.identity.operationId!==call.call.operationId||r.identity.executionToken!==call.call.executionToken)s._rc={phase:'acquiring',identity:{operationId:call.call.operationId,executionToken:call.call.executionToken,kind:call.call.kind,principalScope:call.call.principalScope,fingerprint:call.call.fingerprint}};\n   return{state:s,...call};\n  }\n  if(active(r)){\n   if(r.phase==='freeze'){guard(s,r);return{state:s,route:call.route,call:{...call.call,plan:copy(r.seal.plan)}}}\n   if(r.seal)guard(s,r);return{state:s,route:recoveryRoute,call:R.request(r,cfg)};\n  }\n  if(call.call?.command==='freeze_plan'&&call.call.plan.length){check(r?.phase==='preparing'&&r.identity.operationId===call.call.operationId,'MISSING_ACQUIRED_RECOVERY_IDENTITY');const d=descriptor(s);check(R.equal(d.legacyPlan,call.call.plan)&&R.hash(R.canonical(d.request))===r.identity.fingerprint);r.legacyPlanHash=R.hash(R.canonical(d.legacyPlan));r.phase='folder_meta';return{state:s,route:recoveryRoute,call:R.request(r,cfg)}}\n  const businessIntent=call.call?.command==='progress'&&['intent','confirmed'].includes(call.call.action);\n  const businessEffect=typeof call.call?.method==='string'&&['POST','PATCH','PUT','DELETE'].includes(call.call.method)||['send','create'].includes(s.stage);\n  if(businessIntent||businessEffect){check(r?.phase==='complete','ORIGINAL_NOT_RETAINED');guard(s,r)}\n  if(businessIntent){const p=r.seal.plan.find(x=>x.step===call.call.step&&x.ref===call.call.ref);check(p,'UNKNOWN_ORIGINAL_STEP');return{state:s,route:call.route,call:{...call.call,digest:p.digest}}}\n  return{state:s,...call};\n }\n \n return{\n  dispatch\n};\n}\n\nfunction describeRecovery(s){\nconst standard=(kind,payload,scope='OWNER')=>({schemaVersion:1,kind,principalScope:scope,payload}),pack=(request,plan,effects)=>({request,legacyPlan:plan,effects:effects.map((e,i)=>({step:plan[i].step,ref:plan[i].ref,semanticEffect:e}))});\nreturn pack(standard(s.input.kind,{documentId:s.input.documentId,approvedRecipient:s.input.approvedRecipient}),s.frozenPlan,s.effects.map(e=>e.step==='DRIVE_FILE'?{...e,content:s.html,mimeType:'text/html',document:s.document}:e.step==='SEND_DOCUMENT'?{...e,rawMime:s.mime.raw,sender:s.cfg.sender,document:s.document,ownerApproval:{confirmed:s.input.ownerConfirmed,recipient:s.input.approvedRecipient}}:e));\n}\n\nconst RCV=createRecoveryContract(require('crypto'),Buffer);const RCB=createRecoveryBoundary(RCV,describeRecovery,{\"ready\":false,\"folderId\":\"REPLACE_WITH_PRIVATE_RECOVERY_FOLDER_ID\",\"ownerPermissionId\":\"REPLACE_WITH_OWNER_PERMISSION_ID\",\"contractRelease\":\"8b4a5fa1382262a23299371c3967ce9fc48a40161966d8752d18bf6500cccde8\"},8);\nreturn [{json:{state:x[0].json,...RCB.dispatch(x[0].json,E.dispatch)},pairedItem:{item:0}}];"
+      },
+      "position": [
+        440,
+        400
+      ],
+      "id": "a1030000-0000-4000-8000-000000000003",
+      "retryOnFail": false
+    },
+    {
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 9,
+        "output": "={{ $json.route }}"
+      },
+      "position": [
+        660,
+        400
+      ],
+      "id": "a1030000-0000-4000-8000-000000000004",
+      "retryOnFail": false
+    },
+    {
+      "name": "CORE input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const x=$input.all();if(x.length!==1)throw Error('BAD_DISPATCH');return [{json:x[0].json.call,pairedItem:{item:0}}];"
+      },
+      "position": [
+        880,
+        0
+      ],
+      "id": "a1030000-0000-4000-8000-000000000005",
+      "retryOnFail": false
+    },
+    {
+      "name": "Call CORE",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_WF_CORE_01_ID",
+          "mode": "id"
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "position": [
+        1100,
+        0
+      ],
+      "id": "a1030000-0000-4000-8000-000000000006",
+      "retryOnFail": false
+    },
+    {
+      "name": "Pace read",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 1,
+        "unit": "seconds"
+      },
+      "position": [
+        880,
+        140
+      ],
+      "id": "a1030000-0000-4000-8000-000000000007",
+      "retryOnFail": false
+    },
+    {
+      "name": "Airtable read",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.call.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={{ JSON.stringify($json.call.query) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "position": [
+        1100,
+        140
+      ],
+      "id": "a1030000-0000-4000-8000-000000000008",
+      "retryOnFail": false
+    },
+    {
+      "name": "Pace write",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 1,
+        "unit": "seconds"
+      },
+      "position": [
+        880,
+        280
+      ],
+      "id": "a1030000-0000-4000-8000-000000000009",
+      "retryOnFail": false
+    },
+    {
+      "name": "Airtable update",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "PATCH",
+        "url": "={{ $json.call.url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.call.body) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "position": [
+        1100,
+        280
+      ],
+      "id": "a1030000-0000-4000-8000-000000000010",
+      "retryOnFail": false
+    },
+    {
+      "name": "Drive metadata",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.call.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={{ JSON.stringify($json.call.query) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "position": [
+        1100,
+        420
+      ],
+      "id": "a1030000-0000-4000-8000-000000000011",
+      "retryOnFail": false
+    },
+    {
+      "name": "Drive upload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.call.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={{ JSON.stringify($json.call.query) }}",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "={{ $json.call.contentType }}",
+        "body": "={{ $json.call.body }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "position": [
+        1100,
+        560
+      ],
+      "id": "a1030000-0000-4000-8000-000000000012",
+      "retryOnFail": false
+    },
+    {
+      "name": "Drive content",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.call.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={{ JSON.stringify($json.call.query) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      },
+      "position": [
+        1100,
+        700
+      ],
+      "id": "a1030000-0000-4000-8000-000000000013",
+      "retryOnFail": false
+    },
+    {
+      "name": "Gmail route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 2,
+        "output": "={{ $json.call.method === 'POST' ? 0 : 1 }}"
+      },
+      "position": [
+        880,
+        840
+      ],
+      "id": "a1030000-0000-4000-8000-000000000014",
+      "retryOnFail": false
+    },
+    {
+      "name": "Gmail send",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.call.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.call.body) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "position": [
+        1100,
+        820
+      ],
+      "id": "a1030000-0000-4000-8000-000000000015",
+      "retryOnFail": false
+    },
+    {
+      "name": "Gmail read",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.call.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={{ JSON.stringify($json.call.query) }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "position": [
+        1100,
+        960
+      ],
+      "id": "a1030000-0000-4000-8000-000000000016",
+      "retryOnFail": false
+    },
+    {
+      "name": "Apply response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const A=(()=>{// Trusted internal candidate; no network calls. Transport evidence and native digest are supplied only by parent.\n\nconst S={\n  \"Customers\": [\n    \"CustomerID\",\n    {\n      \"CustomerID\": \"key\",\n      \"Name\": \"text\",\n      \"Email\": \"email\"\n    }\n  ],\n  \"Products\": [\n    \"ProductID\",\n    {\n      \"ProductID\": \"key\",\n      \"Name\": \"text\",\n      \"Category\": \"text\",\n      \"Model\": \"text\",\n      \"Description\": \"text\",\n      \"UnitCost\": \"money\",\n      \"SellingPrice\": \"money\",\n      \"ReorderLevel\": \"uint\",\n      \"Status\": [\n        \"Active\",\n        \"Inactive\"\n      ],\n      \"LowStockEpisodeID\": \"nullableUuid\"\n    }\n  ],\n  \"Orders\": [\n    \"OrderID\",\n    {\n      \"OrderID\": \"key\",\n      \"CustomerID\": \"link:Customers\",\n      \"OrderDate\": \"date\",\n      \"Status\": [\n        \"Preparing\",\n        \"Reserved\",\n        \"Paid\",\n        \"Cancelled\",\n        \"Recovery required\"\n      ],\n      \"Subtotal\": \"money\",\n      \"VATRate\": \"vat\",\n      \"VATAmount\": \"money\",\n      \"Total\": \"money\"\n    }\n  ],\n  \"OrderItems\": [\n    \"OrderItemID\",\n    {\n      \"OrderItemID\": \"key\",\n      \"OrderID\": \"link:Orders\",\n      \"ProductID\": \"link:Products\",\n      \"Quantity\": \"positive\",\n      \"UnitPrice\": \"money\",\n      \"UnitCost\": \"money\",\n      \"LineTotal\": \"money\"\n    }\n  ],\n  \"InventoryMovements\": [\n    \"MovementID\",\n    {\n      \"MovementID\": \"key\",\n      \"ProductID\": \"link:Products\",\n      \"OrderItemID\": \"optionalLink:OrderItems\",\n      \"MovementType\": [\n        \"Initial\",\n        \"Sale\",\n        \"Replenishment\",\n        \"Adjustment\"\n      ],\n      \"QuantityChange\": \"signed\",\n      \"Date\": \"date\",\n      \"Reason\": \"optionalText\"\n    }\n  ],\n  \"FinancialDocuments\": [\n    \"DocumentID\",\n    {\n      \"DocumentID\": \"key\",\n      \"DocumentNumber\": \"positive\",\n      \"DocumentType\": [\n        \"Invoice\",\n        \"Tax invoice\",\n        \"Receipt\"\n      ],\n      \"OrderID\": \"link:Orders\",\n      \"PaymentID\": \"optionalLink:Payments\",\n      \"IssueDate\": \"date\",\n      \"Amount\": \"money\",\n      \"VATAmount\": \"money\",\n      \"Total\": \"money\",\n      \"Status\": [\n        \"Pending render\",\n        \"Stored\",\n        \"Sent\",\n        \"Delivery failed\",\n        \"Recovery required\"\n      ],\n      \"DocumentURL\": \"optionalText\"\n    }\n  ],\n  \"Payments\": [\n    \"PaymentID\",\n    {\n      \"PaymentID\": \"key\",\n      \"OrderID\": \"link:Orders\",\n      \"Amount\": \"money\",\n      \"PaymentMethod\": [\n        \"Simulated\"\n      ],\n      \"PaymentDate\": \"date\",\n      \"Status\": [\n        \"Confirmed\",\n        \"Recovery required\"\n      ],\n      \"Reference\": \"uuid\"\n    }\n  ],\n  \"Tasks\": [\n    \"TaskID\",\n    {\n      \"TaskID\": \"key\",\n      \"Title\": \"text\",\n      \"Description\": \"text\",\n      \"Priority\": [\n        \"Low\",\n        \"Medium\",\n        \"High\"\n      ],\n      \"Status\": [\n        \"Open\",\n        \"In progress\",\n        \"Completed\",\n        \"Cancelled\"\n      ],\n      \"DueDate\": \"optionalDate\",\n      \"SourceReference\": \"text\",\n      \"AlertStatus\": \"nullableAlert\"\n    }\n  ]\n};\n\nfunction canonical(value){\n  if(value===null||typeof value===\"boolean\"||typeof value===\"string\")return JSON.stringify(value);\n  if(typeof value===\"number\"){\n    if(!Number.isSafeInteger(value))throw Error(\"INTEGER_REQUIRED\");\n    return JSON.stringify(value);\n  }\n  if(Array.isArray(value))return \"[\"+value.map(canonical).join(\",\")+\"]\";\n  if(value && typeof value===\"object\" && (Object.getPrototypeOf(value)===Object.prototype||Object.getPrototypeOf(value)===null)){\n    return \"{\"+Object.keys(value).sort().map(k=>JSON.stringify(k)+\":\"+canonical(value[k])).join(\",\")+\"}\";\n  }\n  throw Error(\"UNSUPPORTED_CANONICAL_VALUE\");\n}\n\nfunction ck(x,m){if(!x)throw Error(m)}\n\nfunction obj(x){return x!==null&&typeof x===\"object\"&&!Array.isArray(x)}\n\nfunction exact(x,ks){return obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k))}\n\nfunction rid(x){return typeof x===\"string\"&&/^rec[A-Za-z0-9]{14}$/.test(x)}\n\nfunction bid(x){return typeof x===\"string\"&&/^[A-Za-z0-9._:-]{1,160}$/.test(x)}\n\nfunction uid(x){return typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x)}\n\nfunction dt(x){ck(typeof x===\"string\"&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d+)?(?:Z|[+-]\\d\\d:\\d\\d)$/.test(x)&&Number.isFinite(Date.parse(x)),\"BAD_DATE\");return new Date(x).toISOString()}\n\nfunction cents(x){ck(typeof x===\"number\"&&Number.isFinite(x)&&x>=0,\"BAD_CURRENCY\");const s=String(x);ck(/^(0|[1-9]\\d*)(\\.\\d{1,2})?$/.test(s),\"BAD_PRECISION\");const [a,b=\"\"]=s.split(\".\");const n=BigInt(a)*100n+BigInt(b.padEnd(2,\"0\"));ck(n<=BigInt(Number.MAX_SAFE_INTEGER),\"UNSAFE_CURRENCY\");return Number(n)}\n\n\n\nfunction blank(x){return x===undefined||x===null||x===\"\"}\n\nfunction config(c){ck(exact(c,[\"baseId\",\"tableIds\"])&&typeof c.baseId===\"string\"&&/^app[A-Za-z0-9]{14}$/.test(c.baseId)&&exact(c.tableIds,Object.keys(S)),\"BAD_CONFIG\");ck(Object.values(c.tableIds).every(v=>typeof v===\"string\"&&/^tbl[A-Za-z0-9]{14}$/.test(v))&&new Set(Object.values(c.tableIds)).size===Object.keys(S).length,\"BAD_TABLE_IDS\")}\n\nfunction list(c,t,offset=null){config(c);ck(Object.hasOwn(S,t),\"BAD_TABLE\");ck(offset===null||typeof offset===\"string\"&&offset.length>0&&offset.length<=4096,\"BAD_OFFSET\");return {method:\"GET\",url:`https://api.airtable.com/v0/${c.baseId}/${c.tableIds[t]}`,query:{pageSize:100,returnFieldsByFieldId:false,...(offset===null?{}:{offset})}}}\n\nfunction get(c,t,id){config(c);ck(Object.hasOwn(S,t)&&rid(id),\"BAD_RECORD\");return {method:\"GET\",url:`https://api.airtable.com/v0/${c.baseId}/${c.tableIds[t]}/${id}`,query:{returnFieldsByFieldId:false}}}\n\nfunction record(r){ck(obj(r)&&rid(r.id)&&obj(r.fields)&&!Object.hasOwn(r,\"details\")&&!Object.hasOwn(r,\"error\"),\"BAD_OR_REDACTED_RECORD\");dt(r.createdTime);return r}\n\nfunction collect(c,t,pages){ck(Array.isArray(pages)&&pages.length>0,\"MISSING_PAGES\");let offset=null;const offsets=new Set(),ids=new Set(),out=[];for(let i=0;i<pages.length;i++){const p=pages[i];ck(obj(p)&&canonical(p.request)===canonical(list(c,t,offset))&&p.statusCode===200&&obj(p.body)&&Array.isArray(p.body.records)&&p.body.records.length<=100&&!Object.hasOwn(p.body,\"details\")&&!Object.hasOwn(p.body,\"error\"),\"BAD_PAGE\");for(const r of p.body.records){record(r);ck(!ids.has(r.id),\"DUPLICATE_RECORD\");ids.add(r.id);out.push(r)}if(Object.hasOwn(p.body,\"offset\")){const n=p.body.offset;ck(typeof n===\"string\"&&n.length>0&&n.length<=4096&&!offsets.has(n)&&i<pages.length-1,\"INCOMPLETE_OR_CYCLIC_PAGES\");offsets.add(n);offset=n}else{ck(i===pages.length-1,\"EXTRA_PAGE\");offset=null}}ck(offset===null,\"INCOMPLETE_PAGES\");return out}\n\nfunction index(c,pages){config(c);ck(exact(pages,Object.keys(S)),\"INCOMPLETE_TABLE_SET\");const idx={};for(const [t,[k]] of Object.entries(S)){const byKey=new Map(),byRecord=new Map();for(const r of collect(c,t,pages[t])){const x=r.fields[k];ck(bid(x)&&!byKey.has(x),\"DUPLICATE_OR_MISSING_BUSINESS_ID\");byKey.set(x,r);byRecord.set(r.id,x)}idx[t]={byKey,byRecord}}return idx}\n\nfunction read(t,v,idx){\n if(Array.isArray(t)){ck(t.includes(v),\"BAD_SELECT\");return v}\n if(t.startsWith(\"link:\")||t.startsWith(\"optionalLink:\")){if(t.startsWith(\"optionalLink:\")&&(blank(v)||Array.isArray(v)&&v.length===0))return null;const target=t.split(\":\")[1];ck(Array.isArray(v)&&v.length===1&&rid(v[0])&&idx[target].byRecord.has(v[0]),\"BAD_LINK_CARDINALITY_OR_TARGET\");return idx[target].byRecord.get(v[0])}\n switch(t){case\"key\":ck(bid(v),\"BAD_KEY\");return v;case\"text\":ck(typeof v===\"string\"&&v.trim().length>0,\"BAD_TEXT\");return v;case\"email\":ck(typeof v===\"string\"&&/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v),\"BAD_EMAIL\");return v;case\"optionalText\":return blank(v)?null:read(\"text\",v,idx);case\"date\":return dt(v);case\"optionalDate\":return blank(v)?null:dt(v);case\"money\":return cents(v);case\"vat\":{const n=cents(v);ck(n<=10000,\"BAD_VAT\");return n}case\"uint\":case\"positive\":case\"signed\":ck(Number.isSafeInteger(v)&&(t===\"uint\"?v>=0:t===\"positive\"?v>0:v!==0),\"BAD_INTEGER\");return v;case\"uuid\":ck(uid(v),\"BAD_UUID\");return v;case\"nullableUuid\":return blank(v)?null:read(\"uuid\",v,idx);case\"nullableAlert\":return blank(v)?null:read([\"Pending\",\"Sent\"],v,idx);default:throw Error(\"BAD_TYPE\")}\n}\n\nfunction normalize(c,pages){\n const idx=index(c,pages),r={};\n for(const [t,[,fields]] of Object.entries(S))r[t]=[...idx[t].byKey.values()].map(x=>Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,read(v,x.fields[k],idx)])));\n const snap={complete:true,\n customers:r.Customers.map(x=>({id:x.CustomerID})),\n products:r.Products.map(x=>({id:x.ProductID,status:x.Status,priceAg:x.SellingPrice,costAg:x.UnitCost,threshold:x.ReorderLevel,episode:x.LowStockEpisodeID})),\n orders:r.Orders.map(x=>({id:x.OrderID,customerId:x.CustomerID,status:x.Status,subtotalAg:x.Subtotal,vatAg:x.VATAmount,totalAg:x.Total,vatBps:x.VATRate})),\n items:r.OrderItems.map(x=>{ck(BigInt(x.Quantity)*BigInt(x.UnitPrice)===BigInt(x.LineTotal),\"LINE_TOTAL_MISMATCH\");return {id:x.OrderItemID,orderId:x.OrderID,productId:x.ProductID,quantity:x.Quantity,priceAg:x.UnitPrice,costAg:x.UnitCost}}),\n payments:r.Payments.map(x=>({id:x.PaymentID,orderId:x.OrderID,status:x.Status,amountAg:x.Amount})),\n movements:r.InventoryMovements.map(x=>{ck((x.MovementType===\"Sale\")===(x.OrderItemID!==null)&&(x.MovementType!==\"Adjustment\"||x.Reason!==null),\"MOVEMENT_LINK_OR_REASON\");return {id:x.MovementID,productId:x.ProductID,delta:x.QuantityChange,type:x.MovementType,itemId:x.OrderItemID}}),\n documents:r.FinancialDocuments.map(x=>{ck(![\"Stored\",\"Sent\"].includes(x.Status)||x.DocumentURL!==null,\"MISSING_DOCUMENT_URL\");return {id:x.DocumentID,orderId:x.OrderID,type:x.DocumentType,number:x.DocumentNumber,paymentId:x.PaymentID,amountAg:x.Amount,vatAg:x.VATAmount,totalAg:x.Total}}),\n tasks:r.Tasks.map(x=>({id:x.TaskID,sourceRef:x.SourceReference,status:x.Status,alertStatus:x.AlertStatus}))};\n const low=snap.tasks.filter(t=>t.sourceRef.startsWith(\"LOW_STOCK:\"));ck(new Set(low.map(t=>t.sourceRef)).size===low.length&&low.every(t=>/^LOW_STOCK:PRD-00[123]:[a-f0-9-]{36}$/.test(t.sourceRef)&&uid(t.sourceRef.split(\":\")[2])&&[\"Pending\",\"Sent\"].includes(t.alertStatus)),\"BAD_LOW_STOCK_HISTORY\");\n ck(snap.tasks.every(t=>t.sourceRef.startsWith(\"LOW_STOCK:\")||t.alertStatus===null),\"UNEXPECTED_ALERT_STATUS\");return snap\n}\n\n\n\n\n\n\n\n\n\n\n\n\nreturn {\n  list,\n  get,\n  normalize,\n  canonical\n};})();\nconst D=(function renderer(A){\n const ck=(v,e)=>{if(!v)throw Error(e)}, uid=x=>typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{12}$/.test(x);\n const esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\n const money=x=>{ck(Number.isSafeInteger(x)&&x>=0,\"INVALID_MONEY\");return `${Math.floor(x/100)}.${String(x%100).padStart(2,\"0\")} ₪`};\n const date=x=>{ck(typeof x===\"string\"&&Number.isFinite(Date.parse(x)),\"INVALID_DATE\");return new Intl.DateTimeFormat(\"en-GB\",{timeZone:\"Asia/Jerusalem\",day:\"2-digit\",month:\"2-digit\",year:\"numeric\"}).format(new Date(x))};\n const email=x=>typeof x===\"string\"&&x.length<=254&&/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$/.test(x)&&!x.split(\"@\")[0].split(\".\").some(y=>!y);\n const names={\"PRD-001\":\"מסך\",\"PRD-002\":\"מקלדת\",\"PRD-003\":\"עכבר\"};\n const titles={\"Invoice\":\"דרישת תשלום\",\"Tax invoice\":\"חשבונית מס לימודית\",\"Receipt\":\"קבלה לימודית\"};\n function extract(cfg,pages,documentId){\n  const s=A.normalize(cfg,pages), docs=s.documents.filter(x=>x.id===documentId);ck(docs.length===1,\"DOCUMENT_NOT_FOUND\");const d=docs[0],o=s.orders.find(x=>x.id===d.orderId);ck(o&&[\"Reserved\",\"Paid\",\"Cancelled\"].includes(o.status),\"ORDER_NOT_COMMITTED\");\n  const raw=(t,k,v)=>{const x=pages[t].flatMap(p=>p.body.records).filter(r=>r.fields[k]===v);ck(x.length===1,\"RAW_ID_MISMATCH\");return x[0]};\n  const doc=raw(\"FinancialDocuments\",\"DocumentID\",d.id),customer=raw(\"Customers\",\"CustomerID\",o.customerId),order=raw(\"Orders\",\"OrderID\",o.id);\n  const l=s.items.filter(x=>x.orderId===o.id).sort((a,b)=>a.productId.localeCompare(b.productId));ck(l.length>0&&new Set(l.map(x=>x.productId)).size===l.length&&l.every(x=>Object.hasOwn(names,x.productId)),\"BAD_ITEMS\");\n  const net=l.reduce((n,x)=>n+BigInt(x.quantity)*BigInt(x.priceAg),0n),vat=(net*BigInt(o.vatBps)+5000n)/10000n;ck(net===BigInt(o.subtotalAg)&&vat===BigInt(o.vatAg)&&net+vat===BigInt(o.totalAg)&&d.amountAg===o.subtotalAg&&d.vatAg===o.vatAg&&d.totalAg===o.totalAg,\"DOCUMENT_TOTAL_MISMATCH\");\n  const paid=s.payments.filter(x=>x.orderId===o.id);\n  if(d.type===\"Invoice\"){ck(d.paymentId===null,\"INVOICE_PAYMENT_LINK\");if(o.status===\"Paid\")ck(paid.length===1&&paid[0].status===\"Confirmed\"&&paid[0].amountAg===o.totalAg,\"PAYMENT_MISMATCH\");else ck(paid.length===0,\"UNEXPECTED_PAYMENT\")}\n  else ck(o.status===\"Paid\"&&paid.length===1&&paid[0].id===d.paymentId&&paid[0].status===\"Confirmed\"&&paid[0].amountAg===o.totalAg,\"PAYMENT_REQUIRED\");\n  ck(d.id===`DOC-${o.id.slice(4)}-${({\"Invoice\":\"INV\",\"Tax invoice\":\"TAX\",\"Receipt\":\"REC\"})[d.type]}`,\"DOCUMENT_ID_MISMATCH\");\n  ck(s.documents.filter(x=>x.type===d.type&&x.number===d.number).length===1,\"DUPLICATE_NUMBER\");\n  ck(email(customer.fields.Email)&&typeof customer.fields.Name===\"string\"&&customer.fields.Name.trim().length>0&&customer.fields.Name.length<=200,\"INVALID_CUSTOMER\");\n  return {documentId:d.id,documentNumber:d.number,type:d.type,issueDate:doc.fields.IssueDate,orderId:o.id,orderDate:order.fields.OrderDate,orderStatus:o.status,status:doc.fields.Status,recordId:doc.id,documentURL:doc.fields.DocumentURL??null,customerId:o.customerId,customerName:customer.fields.Name,recipient:customer.fields.Email,subtotalAg:d.amountAg,vatAg:d.vatAg,totalAg:d.totalAg,vatBps:o.vatBps,items:l.map(x=>({productId:x.productId,quantity:x.quantity,unitPriceAg:x.priceAg,lineTotalAg:x.quantity*x.priceAg})),paymentDate:d.paymentId?raw(\"Payments\",\"PaymentID\",d.paymentId).fields.PaymentDate:null,paymentId:d.paymentId};\n }\n function render(d){\n  ck(Object.hasOwn(titles,d.type)&&Number.isSafeInteger(d.documentNumber)&&d.documentNumber>0,\"INVALID_DOCUMENT\");\n  ck(d.type===\"Invoice\"||d.orderStatus===\"Paid\"&&d.paymentDate!==null,\"PAYMENT_REQUIRED\");\n  const title=titles[d.type],rows=d.items.map(x=>`<tr><td>${esc(names[x.productId])} <bdi>${esc(x.productId)}</bdi></td><td>${x.quantity}</td><td><bdi>${money(x.unitPriceAg)}</bdi></td><td><bdi>${money(x.lineTotalAg)}</bdi></td></tr>`).join(\"\");\n  const status=d.orderStatus===\"Cancelled\"?\"הזמנה בוטלה – אין לדרוש תשלום.\":d.orderStatus===\"Paid\"?\"התשלום המדומה אושר.\":\"דרישת תשלום מדומה בלבד.\";\n  const payment=d.paymentDate?`<p>מועד תשלום מדומה: ${esc(date(d.paymentDate))}</p>`:\"\";\n  return `<!doctype html><html lang=\"he\" dir=\"rtl\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>${title} ${d.documentNumber}</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#203046;background:#f5f7fa;margin:0;padding:30px}main{max-width:850px;margin:auto;background:white;padding:30px;border:1px solid #d8e0e9}header{border-bottom:3px solid #28776c;padding-bottom:16px}h1{margin:10px 0;color:#203046}small{color:#52677e}.notice{background:#fff4d8;border:1px solid #d6b96b;padding:12px;font-weight:bold;margin:18px 0}table{border-collapse:collapse;width:100%;margin:20px 0}th,td{padding:10px;border-bottom:1px solid #dbe2eb;text-align:right}th{background:#edf2f7}.totals{max-width:360px;margin-right:auto}.total{font-weight:bold;background:#e4f3ee}footer{border-top:1px solid #dbe2eb;margin-top:30px;padding-top:15px;font-size:12px;color:#52677e}bdi{direction:ltr}@media print{body{background:white;padding:0}main{border:0}}</style></head><body><main><header><small>AI-ERP | חנות מחשבים ואביזרים – עסק מדומה</small><h1>${title} מס׳ ${d.documentNumber}</h1><div>תאריך הנפקה: ${esc(date(d.issueDate))}</div><div>מזהה מסמך: <bdi>${esc(d.documentId)}</bdi></div></header><div class=\"notice\">מסמך לימודי בלבד – אינו מסמך מס תקף ואינו מעיד על עסקה או תשלום אמיתיים.</div><p>לקוח: ${esc(d.customerName)}</p><p>הזמנה: <bdi>${esc(d.orderId)}</bdi> | תאריך: ${esc(date(d.orderDate))}</p><p>${status}</p>${payment}<table><thead><tr><th>מוצר</th><th>כמות</th><th>מחיר יחידה לפני מע״מ</th><th>סה״כ לפני מע״מ</th></tr></thead><tbody>${rows}</tbody></table><table class=\"totals\"><tr><td>סכום לפני מע״מ</td><td><bdi>${money(d.subtotalAg)}</bdi></td></tr><tr><td>מע״מ (${(d.vatBps/100).toFixed(2)}%)</td><td><bdi>${money(d.vatAg)}</bdi></td></tr><tr class=\"total\"><td>סה״כ</td><td><bdi>${money(d.totalAg)}</bdi></td></tr></table><footer>הדגמה סינתטית במסגרת פרויקט לימודי. מצב ההזמנה מוצג בזמן יצירת הקובץ; יש לבדוק מצב עדכני במערכת. אין פרטי סליקה או התחייבות משפטית.</footer></main></body></html>`;\n }\n \n return {\n  extract,\n  render\n};\n})(A);\n\nconst E=(function delivery(A,D){\n const T=[\"Customers\",\"Products\",\"Orders\",\"OrderItems\",\"InventoryMovements\",\"FinancialDocuments\",\"Payments\",\"Tasks\"];\n const copy=x=>JSON.parse(JSON.stringify(x)),eq=(a,b)=>A.canonical(a)===A.canonical(b),ok=(v,e)=>{if(!v)throw Error(e)},obj=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x),keys=(x,k)=>obj(x)&&Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));\n const opaque=x=>typeof x===\"string\"&&/^[A-Za-z0-9_-]{1,200}$/.test(x),id=x=>typeof x===\"string\"&&/^DOC-[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}-(INV|TAX|REC)$/.test(x),hash=x=>typeof x===\"string\"&&/^[a-f0-9]{64}$/.test(x);\n const done=(s,status,resultRef=null,errorCode=null)=>{s.stage=\"done\";s.result={status,resultRef,errorCode};return s};\n const shape=(r,status)=>keys(r,[\"status\",\"result\"])&&r.status===status&&r.result===null;\n const req=(method,url,query={},body=null,contentType=null)=>({method,url,query,body,contentType});\n const core=(s,command,extra)=>({command,operationId:s.phase===\"snapshot\"?s.readId:s.opId,executionToken:s.token,...extra});\n const fileURL=x=>\"https://www.googleapis.com/drive/v3/files/\"+x;\n const link=x=>\"https://drive.google.com/file/d/\"+x+\"/view\";\n const FIELDS=\"id,name,mimeType,parents,trashed,driveId,appProperties,sha256Checksum\";\n \n function beginRead(s){s.stage=\"read\";s.pages={};s.index=0;s.offset=null;s.seen=[];s.buffer=[];return s}\n function plan(s,d,steps){s.effects=steps;s.frozenPlan=steps.map(e=>({step:e.step,ref:e.ref,digest:d.hash(A.canonical(e))}));ok(s.frozenPlan.every(x=>hash(x.digest)),\"BAD_PLAN\");s.effectIndex=0;s.stage=\"freeze\";return s}\n function sameEffect(s,d){const e=s.effects[s.effectIndex],f=s.frozenPlan[s.effectIndex];ok(e.step===f.step&&e.ref===f.ref&&d.hash(A.canonical(e))===f.digest,\"PLAN_CHANGED\");return e}\n function permissions(r,s){ok(r.statusCode===200&&Array.isArray(r.body?.permissions)&&!r.body.nextPageToken&&r.body.permissions.length===1,\"UNVERIFIED_PERMISSIONS\");const p=r.body.permissions[0];ok(p.id===s.cfg.ownerPermissionId&&p.type===\"user\"&&p.role===\"owner\"&&p.emailAddress===s.cfg.ownerEmail&&!p.deleted,\"UNSAFE_PERMISSIONS\")}\n function metadata(r,s){const x=r.body;ok(r.statusCode===200&&obj(x)&&x.id===s.fileId&&x.name===s.document.documentId+\".html\"&&x.mimeType===\"text/html\"&&x.trashed===false&&!x.driveId&&Array.isArray(x.parents)&&x.parents.length===1&&x.parents[0]===s.cfg.folderId&&x.appProperties?.documentId===s.document.documentId&&hash(x.appProperties?.contentSha256),\"FILE_METADATA_MISMATCH\");return x.appProperties.contentSha256}\n function bodyCheck(r,s,d){ok(r.statusCode===200&&typeof r.body===\"string\"&&d.hash(r.body)===s.contentHash,\"FILE_CONTENT_MISMATCH\")}\n function mime(s,d){\n  const boundary=\"erp-\"+s.opId,subject=\"Educational financial document \"+s.document.documentId,mid=\"<\"+s.opId+\"@\"+s.cfg.sender.split(\"@\")[1]+\">\",notice=\"Educational simulation only. No real payment or tax document. See attached HTML.\";\n  const b64=x=>d.base64(x).match(/.{1,76}/g).join(\"\\r\\n\");\n  const raw=[\"From: \"+s.cfg.sender,\"To: \"+s.document.recipient,\"Subject: \"+subject,\"Message-ID: \"+mid,\"MIME-Version: 1.0\",`Content-Type: multipart/mixed; boundary=\"${boundary}\"`,\"\",`--${boundary}`,\"Content-Type: text/plain; charset=UTF-8\",\"Content-Transfer-Encoding: base64\",\"\",b64(notice),`--${boundary}`,`Content-Type: text/html; charset=UTF-8; name=\"${s.document.documentId}.html\"`,\"Content-Transfer-Encoding: base64\",`Content-Disposition: attachment; filename=\"${s.document.documentId}.html\"`,\"\",b64(s.html),`--${boundary}--`,\"\"].join(\"\\r\\n\");\n  return {raw:d.base64url(raw),subject,mid,notice}\n }\n function dispatch(s){\n  const c=s.cfg;let call;\n  switch(s.stage){\n  case\"done\":return {route:7,call:s.result};\n  case\"acquire\":return {route:0,call:core(s,\"acquire\",{kind:s.phase===\"snapshot\"?\"snapshot.read\":s.input.kind,principalScope:\"OWNER\",fingerprint:s.phase===\"snapshot\"?s.readHash:s.fp})};\n  case\"snapshot_freeze\":return {route:0,call:core(s,\"freeze_plan\",{plan:[]})};\n  case\"read\":return {route:1,call:A.list(c.airtable,T[s.index],s.offset)};\n  case\"snapshot_finish\":return {route:0,call:core(s,\"finish\",{outcome:\"succeeded\",resultRef:null,errorCode:null})};\n  case\"folder_permissions\":return {route:3,call:req(\"GET\",fileURL(c.folderId)+\"/permissions\",{fields:\"nextPageToken,permissions(id,type,role,emailAddress,deleted)\",pageSize:100})};\n  case\"generate\":return {route:3,call:req(\"GET\",\"https://www.googleapis.com/drive/v3/files/generateIds\",{count:1,space:\"drive\",type:\"files\"})};\n  case\"freeze\":return {route:0,call:core(s,\"freeze_plan\",{plan:s.frozenPlan})};\n  case\"intent\":return {route:0,call:core(s,\"progress\",{action:\"intent\",...s.frozenPlan[s.effectIndex],evidence:null})};\n  case\"drive_create\":{\n   const boundary=\"erp-\"+s.opId,meta={id:s.fileId,name:s.document.documentId+\".html\",mimeType:\"text/html\",parents:[c.folderId],appProperties:{documentId:s.document.documentId,contentSha256:s.contentHash}};\n   ok(!s.html.includes(\"--\"+boundary),\"BOUNDARY_COLLISION\");\n   const body=`--${boundary}\\r\\nContent-Type: application/json; charset=UTF-8\\r\\n\\r\\n${JSON.stringify(meta)}\\r\\n--${boundary}\\r\\nContent-Type: text/html; charset=UTF-8\\r\\n\\r\\n${s.html}\\r\\n--${boundary}--\\r\\n`;\n   return {route:4,call:req(\"POST\",\"https://www.googleapis.com/upload/drive/v3/files\",{uploadType:\"multipart\",fields:FIELDS},body,\"multipart/related; boundary=\"+boundary)}}\n  case\"file_meta\":return {route:3,call:req(\"GET\",fileURL(s.fileId),{fields:FIELDS})};\n  case\"file_permissions\":return {route:3,call:req(\"GET\",fileURL(s.fileId)+\"/permissions\",{fields:\"nextPageToken,permissions(id,type,role,emailAddress,deleted)\",pageSize:100})};\n  case\"file_content\":return {route:5,call:req(\"GET\",fileURL(s.fileId),{alt:\"media\"})};\n  case\"gmail_send\":return {route:6,call:req(\"POST\",\"https://gmail.googleapis.com/gmail/v1/users/me/messages/send\",{},{raw:s.mime.raw})};\n  case\"gmail_get\":return {route:6,call:req(\"GET\",\"https://gmail.googleapis.com/gmail/v1/users/me/messages/\"+s.messageId,{format:\"full\"})};\n  case\"gmail_attachment\":return {route:6,call:req(\"GET\",\"https://gmail.googleapis.com/gmail/v1/users/me/messages/\"+s.messageId+\"/attachments/\"+s.attachmentId)};\n  case\"metadata_before\":case\"metadata_after\":return {route:1,call:A.get(c.airtable,\"FinancialDocuments\",s.document.recordId)};\n  case\"metadata_write\":{\n   const r=s.input.kind===\"document.store\"?{Status:\"Stored\",DocumentURL:link(s.fileId)}:{Status:\"Sent\"};\n   return {route:2,call:req(\"PATCH\",A.get(c.airtable,\"FinancialDocuments\",s.document.recordId).url,{},{fields:r,typecast:false})}}\n  case\"confirm\":return {route:0,call:core(s,\"progress\",{action:\"confirmed\",...s.frozenPlan[s.effectIndex],evidence:s.evidence})};\n  case\"finish\":return {route:0,call:core(s,\"finish\",{outcome:\"succeeded\",resultRef:s.input.documentId,errorCode:null})};\n  case\"reject\":return {route:0,call:core(s,\"finish\",{outcome:\"rejected\",resultRef:null,errorCode:\"DOCUMENT_INELIGIBLE\"})};\n  case\"hold\":return {route:0,call:core(s,\"progress\",{action:\"hold\",step:null,ref:null,digest:null,evidence:null})};\n  default:throw Error(\"UNKNOWN_STAGE\");\n  }\n }\n function preparedSend(s,d){\n  s.mime=mime(s,d);\n  return plan(s,d,[{step:\"SEND_DOCUMENT\",ref:s.document.documentId+\":send\",recipient:s.document.recipient,messageId:s.mime.mid,contentHash:s.contentHash,mimeHash:d.hash(s.mime.raw)},{step:\"DOCUMENT_SENT\",ref:s.document.documentId,recordId:s.document.recordId,before:{Status:\"Stored\",DocumentURL:link(s.fileId)},after:{Status:\"Sent\"}}])\n }\n function metadataState(r,s,after){\n  ok(r.statusCode===200&&obj(r.body)&&r.body.id===s.document.recordId&&obj(r.body.fields)&&!Object.hasOwn(r.body,\"details\"),\"METADATA_UNCERTAIN\");\n  const f=r.body.fields,e=s.effects[1],wanted=after?e.after:e.before;\n  ok(f.DocumentID===s.document.documentId&&f.DocumentNumber===s.document.documentNumber&&f.DocumentType===s.document.type&&f.Amount===s.document.subtotalAg/100&&f.VATAmount===s.document.vatAg/100&&f.Total===s.document.totalAg/100,\"DOCUMENT_CHANGED\");\n  for(const [k,v] of Object.entries(wanted))ok((f[k]??null)===v,\"METADATA_STATE_MISMATCH\");\n  if(s.input.kind===\"document.send\")ok(f.DocumentURL===link(s.fileId),\"DOCUMENT_LINK_CHANGED\")\n }\n function finishAttachment(s,r,d){\n  ok(typeof r===\"string\"&&d.hash(d.decode64url(r))===s.contentHash,\"GMAIL_ATTACHMENT_MISMATCH\");s.evidence=s.messageId;s.stage=\"confirm\";return s\n }\n function gmailCheck(s,r,d){\n  const m=r.body;ok(r.statusCode===200&&obj(m)&&m.id===s.messageId&&Array.isArray(m.labelIds)&&m.labelIds.includes(\"SENT\")&&obj(m.payload),\"GMAIL_READBACK_MISMATCH\");\n  const h=m.payload.headers;ok(Array.isArray(h),\"GMAIL_HEADERS_MISSING\");\n  const header=n=>{const v=h.filter(x=>typeof x.name===\"string\"&&x.name.toLowerCase()===n);ok(v.length===1,\"GMAIL_HEADER_MISMATCH\");return v[0].value};\n  ok(header(\"to\")===s.document.recipient&&header(\"from\")===s.cfg.sender&&header(\"subject\")===s.mime.subject&&header(\"message-id\")===s.mime.mid&&!h.some(x=>[\"cc\",\"bcc\"].includes(String(x.name).toLowerCase())),\"GMAIL_RECIPIENT_MISMATCH\");\n  const parts=m.payload.parts;ok(Array.isArray(parts)&&parts.length===2,\"GMAIL_PARTS_MISMATCH\");const plain=parts.find(p=>p.mimeType===\"text/plain\"),attachment=parts.find(p=>p.mimeType===\"text/html\"&&p.filename===s.document.documentId+\".html\");\n  ok(plain&&typeof plain.body?.data===\"string\"&&d.decode64url(plain.body.data).trim()===s.mime.notice&&attachment,\"GMAIL_CONTENT_MISMATCH\");\n  if(typeof attachment.body?.data===\"string\"&&attachment.body.data.length)return finishAttachment(s,attachment.body.data,d);\n  ok(opaque(attachment.body?.attachmentId),\"GMAIL_ATTACHMENT_MISSING\");s.attachmentId=attachment.body.attachmentId;s.stage=\"gmail_attachment\";return s;\n }\n function advance(original,sent,r,d){\n  const s=copy(original);\n  try{\n   ok(JSON.stringify(sent)===JSON.stringify(dispatch(s)),\"RESPONSE_CORRELATION\");\n   switch(s.stage){\n   case\"acquire\":{\n    ok(keys(r,[\"status\",\"result\"]),\"UNKNOWN_ACQUIRE\");\n    if(r.status===\"acquired\"){ok(r.result?.status===\"acquired\"&&Number.isFinite(Date.parse(r.result.effectiveAt)),\"UNKNOWN_ACQUIRE\");s.owned=true;if(s.phase===\"snapshot\"){s.stage=\"snapshot_freeze\";return s}return beginRead(s)}\n    if(s.phase===\"operation\"&&r.status===\"succeeded\"&&r.result?.resultRef===s.input.documentId)return done(s,\"succeeded\",s.input.documentId);\n    if([\"busy\",\"running\",\"conflict\",\"recovery_required\",\"rejected\"].includes(r.status)&&r.result?.status===r.status)return done(s,r.status,null,r.status===\"rejected\"?\"PREVIOUS_REJECTION\":null);\n    return done(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\")}\n   case\"snapshot_freeze\":ok(shape(r,\"frozen\"),\"SNAPSHOT_FREEZE_UNCERTAIN\");return beginRead(s);\n   case\"read\":{\n    ok(r.statusCode===200&&obj(r.body)&&Array.isArray(r.body.records)&&r.body.records.length<=100&&!Object.hasOwn(r.body,\"details\")&&!Object.hasOwn(r.body,\"error\"),\"PAGE_UNCERTAIN\");\n    s.buffer.push({request:copy(sent.call),statusCode:200,body:copy(r.body)});ok(s.buffer.length<=100,\"PAGE_LIMIT\");\n    if(Object.hasOwn(r.body,\"offset\")){const o=r.body.offset;ok(typeof o===\"string\"&&o.length>0&&o.length<=4096&&!s.seen.includes(o)&&s.buffer.length<100,\"INVALID_OFFSET\");s.seen.push(o);s.offset=o;return s}\n    s.pages[T[s.index]]=s.buffer;s.index++;s.offset=null;s.seen=[];s.buffer=[];if(s.index<T.length)return s;\n    const doc=D.extract(s.cfg.airtable,s.pages,s.input.documentId);\n    if(s.phase===\"snapshot\"){s.preview=doc;s.stage=\"snapshot_finish\";return s}\n    s.document=doc;\n    if(s.input.kind===\"document.store\"){\n     if(doc.status!==\"Pending render\"||doc.documentURL!==null||D.render(doc)!==s.html){s.stage=\"hold\";return s}\n     s.stage=\"folder_permissions\";return s;\n    }\n    if(doc.status!==\"Stored\"||doc.recipient!==s.input.approvedRecipient||doc.type===\"Invoice\"&&doc.orderStatus!==\"Reserved\"){s.stage=\"reject\";return s}\n    const m=typeof doc.documentURL===\"string\"&&doc.documentURL.match(/^https:\\/\\/drive\\.google\\.com\\/file\\/d\\/([A-Za-z0-9_-]{10,160})\\/view$/);ok(m,\"INVALID_DOCUMENT_LINK\");s.fileId=m[1];s.stage=\"file_meta\";return s}\n   case\"snapshot_finish\":if(!shape(r,\"succeeded\"))return done(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");s.owned=false;s.html=s.input.kind===\"document.store\"?D.render(s.preview):null;s.contentHash=s.html===null?null:d.hash(s.html);s.phase=\"operation\";s.token=d.uuid();s.stage=\"acquire\";return s;\n   case\"folder_permissions\":permissions(r,s);s.stage=\"generate\";return s;\n   case\"generate\":{\n    ok(r.statusCode===200&&Array.isArray(r.body?.ids)&&r.body.ids.length===1&&opaque(r.body.ids[0]),\"DRIVE_ID_UNCERTAIN\");s.fileId=r.body.ids[0];\n    return plan(s,d,[{step:\"DRIVE_FILE\",ref:s.fileId,documentId:s.document.documentId,folderId:s.cfg.folderId,contentHash:s.contentHash},{step:\"DOCUMENT_STORED\",ref:s.document.documentId,recordId:s.document.recordId,before:{Status:\"Pending render\",DocumentURL:null},after:{Status:\"Stored\",DocumentURL:link(s.fileId)}}])}\n   case\"freeze\":ok(shape(r,\"frozen\"),\"FREEZE_UNCERTAIN\");s.stage=\"intent\";return s;\n   case\"intent\":ok(shape(r,\"recorded\"),\"INTENT_NOT_NEW\");sameEffect(s,d);s.stage=s.effectIndex===1?\"metadata_before\":s.input.kind===\"document.store\"?\"drive_create\":\"gmail_send\";return s;\n   case\"drive_create\":ok([200,201,409].includes(r.statusCode),\"DRIVE_CREATE_UNCERTAIN\");if(r.statusCode!==409)ok(r.body?.id===s.fileId,\"DRIVE_ID_MISMATCH\");s.stage=\"file_meta\";return s;\n   case\"file_meta\":{const digest=metadata(r,s);if(s.input.kind===\"document.store\")ok(digest===s.contentHash,\"FILE_HASH_MISMATCH\");else s.contentHash=digest;s.stage=\"file_permissions\";return s}\n   case\"file_permissions\":permissions(r,s);s.stage=\"file_content\";return s;\n   case\"file_content\":bodyCheck(r,s,d);if(s.input.kind===\"document.store\"){s.evidence=s.fileId;s.stage=\"confirm\";return s}s.html=r.body;return preparedSend(s,d);\n   case\"gmail_send\":ok(r.statusCode===200&&opaque(r.body?.id),\"GMAIL_SEND_UNCERTAIN\");s.messageId=r.body.id;s.stage=\"gmail_get\";return s;\n   case\"gmail_get\":return gmailCheck(s,r,d);\n   case\"gmail_attachment\":ok(r.statusCode===200&&obj(r.body),\"GMAIL_ATTACHMENT_UNCERTAIN\");return finishAttachment(s,r.body.data,d);\n   case\"metadata_before\":metadataState(r,s,false);s.stage=\"metadata_write\";return s;\n   case\"metadata_write\":metadataState(r,s,true);s.stage=\"metadata_after\";return s;\n   case\"metadata_after\":metadataState(r,s,true);s.evidence=s.document.recordId;s.stage=\"confirm\";return s;\n   case\"confirm\":ok(shape(r,\"recorded\"),\"CONFIRM_UNCERTAIN\");s.effectIndex++;s.stage=s.effectIndex===s.effects.length?\"finish\":\"intent\";return s;\n   case\"finish\":if(!shape(r,\"succeeded\"))return done(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");s.owned=false;return done(s,\"succeeded\",s.input.documentId);\n   case\"reject\":if(!shape(r,\"rejected\"))return done(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");s.owned=false;return done(s,\"rejected\",null,\"DOCUMENT_INELIGIBLE\");\n   case\"hold\":return done(s,shape(r,\"recovery_required\")?\"recovery_required\":\"outcome_unknown\",null,\"RECONCILE_REQUIRED\");\n   default:throw Error(\"UNKNOWN_STAGE\");\n   }\n  }catch{if(s.owned&&![\"finish\",\"snapshot_finish\",\"reject\",\"hold\"].includes(s.stage)){s.stage=\"hold\";return s}return done(s,\"outcome_unknown\",null,\"RECONCILE_REQUIRED\")}\n }\n \n return {\n  advance\n,dispatch};\n})(A,D);\nconst crypto=require('crypto');\nconst assert=(v,e)=>{if(!v)throw Error(e)};const uid=x=>typeof x===\"string\"&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);\nfunction uuid5(namespace,name,crypto){\n  assert(uid(namespace)||namespace===\"6ba7b810-9dad-11d1-80b4-00c04fd430c8\",\"INVALID_NAMESPACE\");\n  assert(typeof name===\"string\"&&name.length>0,\"INVALID_NAME\");\n  const ns=Buffer.from(namespace.replace(/-/g,\"\"),\"hex\");\n  const b=crypto.createHash(\"sha1\").update(ns).update(name,\"utf8\").digest().subarray(0,16);\n  b[6]=(b[6]&15)|80;b[8]=(b[8]&63)|128;\n  const h=b.toString(\"hex\");\n  return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join(\"-\");\n}\nconst dep={uuid:()=>crypto.randomUUID(),derive:name=>uuid5('cd64f1b8-e5d8-4b8a-9207-2c5750953d1b',A.canonical(name),crypto),hash:x=>crypto.createHash('sha256').update(x,'utf8').digest('hex'),base64:x=>Buffer.from(x,'utf8').toString('base64'),base64url:x=>Buffer.from(x,'utf8').toString('base64url'),decode64url:x=>Buffer.from(x,'base64url').toString('utf8')};\nconst x=$input.all();if(x.length!==1)throw Error('BAD_RESPONSE');const z=$('Dispatch').itemMatching(0).json;// Original Phase 1 contract. No network calls, worker, provider retries or automatic recovery.\nfunction createRecoveryContract(crypto,Buffer){\n const fail=(ok,message='INVALID_RECOVERY_CONTRACT')=>{if(!ok)throw Error(message)},obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),exact=(x,ks)=>obj(x)&&Object.keys(x).length===ks.length&&ks.every(k=>Object.hasOwn(x,k));\n const clone=x=>JSON.parse(JSON.stringify(x)),uid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[45][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x),opaque=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{10,160}$/.test(x),hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);\n function canonical(x){if(x===null||typeof x==='string'||typeof x==='boolean')return JSON.stringify(x);if(typeof x==='number'){fail(Number.isFinite(x)&&Math.abs(x)<=Number.MAX_SAFE_INTEGER);return JSON.stringify(x)}if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';fail(obj(x));return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}'}\n const equal=(a,b)=>canonical(a)===canonical(b),hash=s=>crypto.createHash('sha256').update(s,'utf8').digest('hex');\n function instant(x){fail(typeof x==='string'&&/^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x);return x}\n function privateConfig(c){fail(exact(c,['ready','folderId','ownerPermissionId','contractRelease'])&&c.ready===true&&opaque(c.folderId)&&typeof c.ownerPermissionId==='string'&&/^[A-Za-z0-9_-]{1,160}$/.test(c.ownerPermissionId)&&hex(c.contractRelease),'RECOVERY_NOT_CONFIGURED')}\n function noSecrets(x){if(Array.isArray(x))return x.forEach(noSecrets);if(!obj(x))return;for(const [k,v]of Object.entries(x)){fail(!/(?:password|secret|credential|authorization|token|api.?key)/i.test(k),'RECOVERY_SECRET_FIELD');noSecrets(v)}}\n function boundPlan(record,bytes){const contextDigest=hash(bytes);return record.effects.map(e=>({step:e.step,ref:e.ref,digest:hash(canonical({contextDigest,effect:e.semanticEffect}))}))}\n function validateRecord(r){fail(exact(r,['schemaVersion','operationId','kind','principalScope','capsuleFileId','contractRelease','effectiveAt','request','effects'])&&r.schemaVersion===2&&uid(r.operationId)&&typeof r.kind==='string'&&/^[a-z][a-z.]{1,63}$/.test(r.kind)&&['OWNER','CUSTOMER','SYSTEM:SALES','SYSTEM:REPLY'].includes(r.principalScope)&&opaque(r.capsuleFileId)&&hex(r.contractRelease)&&obj(r.request));instant(r.effectiveAt);fail(Array.isArray(r.effects)&&r.effects.length>0&&r.effects.length<=64);const steps=new Set();for(const e of r.effects){fail(exact(e,['step','ref','semanticEffect'])&&typeof e.step==='string'&&/^[A-Z0-9_-]{1,80}$/.test(e.step)&&!steps.has(e.step)&&typeof e.ref==='string'&&/^[A-Za-z0-9._:-]{1,160}$/.test(e.ref)&&obj(e.semanticEffect));steps.add(e.step)}noSecrets(r)}\n function seal(identity,description,fileId,c){privateConfig(c);fail(uid(identity.operationId)&&uid(identity.executionToken)&&hex(identity.fingerprint)&&obj(description)&&Array.isArray(description.effects));fail(hash(canonical(description.request))===identity.fingerprint,'REQUEST_FINGERPRINT_MISMATCH');const record={schemaVersion:2,operationId:identity.operationId,kind:identity.kind,principalScope:identity.principalScope,capsuleFileId:fileId,contractRelease:c.contractRelease,effectiveAt:instant(identity.effectiveAt),request:clone(description.request),effects:clone(description.effects)};validateRecord(record);const bytes=canonical(record);fail(Buffer.byteLength(bytes,'utf8')<=1048576,'RECOVERY_RECORD_TOO_LARGE');return {bytes,plan:boundPlan(record,bytes)}}\n function verify(bytes,journal,c){privateConfig(c);fail(typeof bytes==='string'&&Buffer.byteLength(bytes,'utf8')>0&&Buffer.byteLength(bytes,'utf8')<=1048576);const r=JSON.parse(bytes);validateRecord(r);fail(r.operationId===journal.operationId&&r.kind===journal.kind&&r.principalScope===journal.principalScope&&r.contractRelease===c.contractRelease&&r.capsuleFileId===journal.capsuleFileId&&r.effectiveAt===journal.effectiveAt&&hash(canonical(r.request))===journal.fingerprint,'ORIGINAL_IDENTITY_MISMATCH');fail(equal(boundPlan(r,bytes),journal.plan),'ORIGINAL_FROZEN_PLAN_MISMATCH');return r}\n const base='https://www.googleapis.com/drive/v3',get=(url,query={})=>({method:'GET',url,query});\n function meta(id){return get(base+'/files/'+id,{fields:'id,name,mimeType,trashed,driveId,parents,size,owners(permissionId),ownedByMe'})}\n function permission(id,r){return get(base+'/files/'+id+'/permissions',{pageSize:100,fields:'nextPageToken,permissions(id,type,role,deleted)',...(r.pageToken?{pageToken:r.pageToken}:{})})}\n function request(r,c){switch(r.phase){case'folder_meta':return meta(c.folderId);case'folder_acl':return permission(c.folderId,r);case'generate':return get(base+'/files/generateIds',{count:1,space:'drive'});case'file_meta':return meta(r.fileId);case'file_acl':return permission(r.fileId,r);case'readback':return get(base+'/files/'+r.fileId,{alt:'media'});case'store':{const boundary='rc_'+r.identity.operationId.replaceAll('-','');fail(!r.seal.bytes.includes(boundary));const m={id:r.fileId,name:r.identity.operationId+'.json',mimeType:'application/json',parents:[c.folderId]};return {method:'POST',url:'https://www.googleapis.com/upload/drive/v3/files',query:{uploadType:'multipart',fields:'id'},contentType:'multipart/related; boundary='+boundary,body:['--'+boundary,'Content-Type: application/json; charset=UTF-8','',JSON.stringify(m),'--'+boundary,'Content-Type: application/json; charset=UTF-8','',r.seal.bytes,'--'+boundary+'--',''].join('\\r\\n')}}default:throw Error('INVALID_RECOVERY_STAGE')}}\n function responseBody(r){fail(obj(r)&&r.statusCode===200&&typeof r.body==='string','RECOVERY_PROVIDER_UNCERTAIN');const b=JSON.parse(r.body);fail(obj(b)&&!Object.hasOwn(b,'error')&&!Object.hasOwn(b,'details'));return b}\n function metadata(b,id,c,folder,r){fail(b.id===id&&b.trashed===false&&!b.driveId&&b.ownedByMe===true&&Array.isArray(b.owners)&&b.owners.length===1&&b.owners[0].permissionId===c.ownerPermissionId,'RECOVERY_OWNER_MISMATCH');if(folder){fail(b.mimeType==='application/vnd.google-apps.folder');return}fail(b.mimeType==='application/json'&&b.name===r.identity.operationId+'.json'&&equal(b.parents,[c.folderId])&&b.size===String(Buffer.byteLength(r.seal.bytes,'utf8')),'RECOVERY_FILE_METADATA_MISMATCH')}\n function acl(r,b,c,next){fail(Array.isArray(b.permissions)&&b.permissions.length<=100);r.permissions.push(...b.permissions);fail(r.permissions.length<=1000&&r.aclPages<10);r.aclPages++;if(Object.hasOwn(b,'nextPageToken')){const t=b.nextPageToken;fail(typeof t==='string'&&t.length>0&&t.length<=4096&&!r.seen.includes(t)&&r.aclPages<10,'INCOMPLETE_RECOVERY_ACL');r.seen.push(t);r.pageToken=t;return}fail(r.permissions.length===1);const a=r.permissions[0];fail(a.id===c.ownerPermissionId&&a.type==='user'&&a.role==='owner'&&a.deleted!==true,'RECOVERY_NOT_PRIVATE');delete r.pageToken;delete r.permissions;delete r.seen;delete r.aclPages;r.phase=next}\n function startAcl(r,phase){r.phase=phase;r.permissions=[];r.seen=[];r.aclPages=0;return r}\n function advanceStorage(r,response,c,description){if(r.phase==='store'){fail(obj(response)&&([200,201].includes(response.statusCode)&&JSON.parse(response.body).id===r.fileId||response.statusCode===409),'RECOVERY_STORE_UNCERTAIN');r.phase='file_meta';return r}\n  if(r.phase==='readback'){fail(obj(response)&&response.statusCode===200&&typeof response.body==='string'&&response.body===r.seal.bytes,'RECOVERY_BYTES_MISMATCH');verify(response.body,{...r.identity,capsuleFileId:r.fileId,plan:r.seal.plan},c);r.phase='complete';return r}\n  const b=responseBody(response);switch(r.phase){case'folder_meta':metadata(b,c.folderId,c,true,r);return startAcl(r,'folder_acl');case'folder_acl':acl(r,b,c,'generate');return r;case'generate':fail(Array.isArray(b.ids)&&b.ids.length===1&&opaque(b.ids[0]));r.fileId=b.ids[0];r.seal=seal(r.identity,description,r.fileId,c);r.phase='freeze';return r;case'file_meta':metadata(b,r.fileId,c,false,r);return startAcl(r,'file_acl');case'file_acl':acl(r,b,c,'readback');return r;default:throw Error('INVALID_RECOVERY_STAGE')}\n }\n return {\n  canonical,\n  equal,\n  hash,\n  privateConfig,\n  verify,\n  request,\n  advanceStorage\n};\n}\n\n// Binds existing business coordinators to RC-01 without replacing their validators or replaying them.\nfunction createRecoveryBoundary(R,describe,cfg,recoveryRoute){\n const copy=x=>JSON.parse(JSON.stringify(x)),check=(x,m='RECOVERY_BOUNDARY_MISMATCH')=>{if(!x)throw Error(m)},active=r=>r&&!['acquiring','preparing','complete','failed'].includes(r.phase);\n function descriptor(s){const d=describe(s);check(d&&Array.isArray(d.effects)&&Array.isArray(d.legacyPlan)&&d.effects.length===d.legacyPlan.length&&d.effects.every((e,i)=>e.step===d.legacyPlan[i].step&&e.ref===d.legacyPlan[i].ref));return d}\n function guard(s,r){const d=descriptor(s);check(R.hash(R.canonical(d.legacyPlan))===r.legacyPlanHash,'LEGACY_PLAN_CHANGED');const record=R.verify(r.seal.bytes,{...r.identity,capsuleFileId:r.fileId,plan:r.seal.plan},cfg);check(R.equal(d.request,record.request)&&R.equal(d.effects,record.effects),'PREPARED_ORIGINAL_CHANGED');return d}\n function dispatch(original,baseDispatch){const s=copy(original),call=baseDispatch(s),r=s._rc;\n  if(call.call?.command==='acquire'&&call.call.kind!=='snapshot.read'){\n   R.privateConfig(cfg);if(!r||r.identity.operationId!==call.call.operationId||r.identity.executionToken!==call.call.executionToken)s._rc={phase:'acquiring',identity:{operationId:call.call.operationId,executionToken:call.call.executionToken,kind:call.call.kind,principalScope:call.call.principalScope,fingerprint:call.call.fingerprint}};\n   return{state:s,...call};\n  }\n  if(active(r)){\n   if(r.phase==='freeze'){guard(s,r);return{state:s,route:call.route,call:{...call.call,plan:copy(r.seal.plan)}}}\n   if(r.seal)guard(s,r);return{state:s,route:recoveryRoute,call:R.request(r,cfg)};\n  }\n  if(call.call?.command==='freeze_plan'&&call.call.plan.length){check(r?.phase==='preparing'&&r.identity.operationId===call.call.operationId,'MISSING_ACQUIRED_RECOVERY_IDENTITY');const d=descriptor(s);check(R.equal(d.legacyPlan,call.call.plan)&&R.hash(R.canonical(d.request))===r.identity.fingerprint);r.legacyPlanHash=R.hash(R.canonical(d.legacyPlan));r.phase='folder_meta';return{state:s,route:recoveryRoute,call:R.request(r,cfg)}}\n  const businessIntent=call.call?.command==='progress'&&['intent','confirmed'].includes(call.call.action);\n  const businessEffect=typeof call.call?.method==='string'&&['POST','PATCH','PUT','DELETE'].includes(call.call.method)||['send','create'].includes(s.stage);\n  if(businessIntent||businessEffect){check(r?.phase==='complete','ORIGINAL_NOT_RETAINED');guard(s,r)}\n  if(businessIntent){const p=r.seal.plan.find(x=>x.step===call.call.step&&x.ref===call.call.ref);check(p,'UNKNOWN_ORIGINAL_STEP');return{state:s,route:call.route,call:{...call.call,digest:p.digest}}}\n  return{state:s,...call};\n }\n function advance(original,sent,response,dep,baseDispatch,baseAdvance){const prepared=dispatch(original,baseDispatch),s=prepared.state,r=s._rc;check(R.equal(sent,Object.fromEntries(Object.entries(prepared).filter(([k])=>k!=='state'))),'UNMATCHED_RECOVERY_RESPONSE');\n  try{\n   if(active(r)){\n    if(r.phase==='freeze'){check(R.equal(response,{status:'frozen',result:null}),'FROZEN_PLAN_UNCERTAIN');r.phase='store';return s}\n    R.advanceStorage(r,response,cfg,descriptor(s));\n    if(r.phase!=='complete')return s;\n    guard(s,r);return baseAdvance(s,baseDispatch(s),{status:'frozen',result:null},dep);\n   }\n   const oldCall=baseDispatch(s),next=baseAdvance(s,oldCall,response,dep);\n   if(oldCall.call?.command==='acquire'&&oldCall.call.kind!=='snapshot.read'&&response?.status==='acquired'&&next.stage!=='done'){\n    check(response.result?.status==='acquired'&&typeof response.result.effectiveAt==='string');next._rc={phase:'preparing',identity:{...s._rc.identity,effectiveAt:new Date(response.result.effectiveAt).toISOString()}};\n   }\n   if(oldCall.call?.command==='acquire'&&oldCall.call.kind==='snapshot.read')delete next._rc;\n   return next;\n  }catch(e){if(r&&r.phase!=='acquiring'){r.phase='failed';s.stage='hold';return s}throw e}\n }\n return{\n  advance\n};\n}\n\nfunction describeRecovery(s){\nconst standard=(kind,payload,scope='OWNER')=>({schemaVersion:1,kind,principalScope:scope,payload}),pack=(request,plan,effects)=>({request,legacyPlan:plan,effects:effects.map((e,i)=>({step:plan[i].step,ref:plan[i].ref,semanticEffect:e}))});\nreturn pack(standard(s.input.kind,{documentId:s.input.documentId,approvedRecipient:s.input.approvedRecipient}),s.frozenPlan,s.effects.map(e=>e.step==='DRIVE_FILE'?{...e,content:s.html,mimeType:'text/html',document:s.document}:e.step==='SEND_DOCUMENT'?{...e,rawMime:s.mime.raw,sender:s.cfg.sender,document:s.document,ownerApproval:{confirmed:s.input.ownerConfirmed,recipient:s.input.approvedRecipient}}:e));\n}\n\nconst RCV=createRecoveryContract(require('crypto'),Buffer);const RCB=createRecoveryBoundary(RCV,describeRecovery,{\"ready\":false,\"folderId\":\"REPLACE_WITH_PRIVATE_RECOVERY_FOLDER_ID\",\"ownerPermissionId\":\"REPLACE_WITH_OWNER_PERMISSION_ID\",\"contractRelease\":\"8b4a5fa1382262a23299371c3967ce9fc48a40161966d8752d18bf6500cccde8\"},8);\nreturn [{json:RCB.advance(z.state,{route:z.route,call:z.call},x[0].json,dep,E.dispatch,E.advance),pairedItem:{item:0}}];"
+      },
+      "position": [
+        1360,
+        380
+      ],
+      "id": "a1030000-0000-4000-8000-000000000017",
+      "retryOnFail": false
+    },
+    {
+      "name": "Return result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const x=$input.all();if(x.length!==1)throw Error('BAD_DISPATCH');return [{json:x[0].json.call,pairedItem:{item:0}}];"
+      },
+      "position": [
+        880,
+        1080
+      ],
+      "id": "a1030000-0000-4000-8000-000000000018",
+      "retryOnFail": false
+    },
+    {
+      "id": "78264465-8b17-5751-8da7-7672e3c96825",
+      "name": "Private recovery record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        1150
+      ],
+      "retryOnFail": false,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "REPLACE_WITH_RECOVERY_DRIVE_CREDENTIAL_ID",
+          "name": "Owner private recovery Drive"
+        }
+      },
+      "parameters": {
+        "method": "={{ $json.call.method }}",
+        "url": "={{ $json.call.url }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "={{ JSON.stringify($json.call.query || {}) }}",
+        "sendBody": "={{ $json.call.method === \"POST\" }}",
+        "contentType": "raw",
+        "rawContentType": "={{ $json.call.contentType || \"application/json\" }}",
+        "body": "={{ $json.call.body || \"\" }}",
+        "options": {
+          "timeout": 15000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "body"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Internal input": {
+      "main": [
+        [
+          {
+            "node": "Initialize delivery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialize delivery": {
+      "main": [
+        [
+          {
+            "node": "Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "CORE input",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pace read",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pace write",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Drive metadata",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Drive upload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Drive content",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail route",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Private recovery record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CORE input": {
+      "main": [
+        [
+          {
+            "node": "Call CORE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pace read": {
+      "main": [
+        [
+          {
+            "node": "Airtable read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pace write": {
+      "main": [
+        [
+          {
+            "node": "Airtable update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail route": {
+      "main": [
+        [
+          {
+            "node": "Gmail send",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call CORE": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable read": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable update": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drive metadata": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drive upload": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drive content": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail send": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail read": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply response": {
+      "main": [
+        [
+          {
+            "node": "Dispatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Private recovery record": {
+      "main": [
+        [
+          {
+            "node": "Apply response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all"
+  },
+  "pinData": {}
+}

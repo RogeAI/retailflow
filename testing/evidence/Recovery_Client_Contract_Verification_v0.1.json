@@ -1,0 +1,1638 @@
+{
+  "date": "2026-12-04",
+  "scope": "Design-only shared recovery/client contract;preferred storage design still requires owner decision",
+  "checks": [
+    {
+      "id": "RC-L01",
+      "level": "Design / logical",
+      "scope": "Exact-byte root binds identity,request,release,time,effect and file locator;8tamper cases reject;no self-referential hash",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-L02",
+      "level": "Design / logical",
+      "scope": "160manual reconciliation cases preserve quiescence/ownership,never infer no-effect from absence,and never replay confirmed effects",
+      "result": "Pass"
+    },
+    {
+      "id": "GC-L01",
+      "level": "Design / logical",
+      "scope": "Five transport/correlation cases distinguish unknown from terminal;opaque cross-session receipt has no payload,token or replay authority",
+      "result": "Pass"
+    },
+    {
+      "id": "GC-GAP01",
+      "level": "Static / technical",
+      "scope": "Current Python client accepts wrong mutation business reference;required target is outcome_unknown",
+      "result": "Fail",
+      "observed": {
+        "requestId": "10000000-0000-4000-8000-000000000001",
+        "status": "ok",
+        "data": {
+          "reference": "WRONG"
+        }
+      },
+      "trackedIn": "ISS-007",
+      "boundary": "Existing unchanged code inspected/executed locally;no transport"
+    },
+    {
+      "id": "GC-GAP02",
+      "level": "Static / technical",
+      "scope": "Current Python client accepts malformed manager/dashboard/inventory objects outside five typed projections",
+      "result": "Fail",
+      "observed": {
+        "requestId": "10000000-0000-4000-8000-000000000001",
+        "status": "ok",
+        "data": {
+          "arbitrary": "invalid"
+        }
+      },
+      "trackedIn": "ISS-007",
+      "boundary": "Manager malformed object reproduced;other two branches share same unchecked generic path statically"
+    },
+    {
+      "id": "GC-GAP03",
+      "level": "Static / technical",
+      "scope": "Current client converts the gateway matched400rejected response into unknown;target permits400or422strictrejection",
+      "result": "Fail",
+      "observed": {
+        "requestId": "10000000-0000-4000-8000-000000000001",
+        "status": "outcome_unknown",
+        "data": null
+      },
+      "trackedIn": "ISS-007",
+      "boundary": "Safe but unnecessary recovery block;current gateway400branch verified statically"
+    }
+  ],
+  "authoritative": {
+    "authoritative": [
+      {
+        "id": "RC-A01",
+        "scope": "n8n progress/pruning,Drive pre-generated files/ACL,Streamlit WebSocket state and Requests timeout semantics verified",
+        "result": "Pass"
+      },
+      {
+        "id": "RC-A02",
+        "scope": "PostgreSQL18function EXECUTE privilege contract verified;existing recovery grant omission identified",
+        "result": "Pass"
+      }
+    ],
+    "urls": [
+      "https://docs.n8n.io/workflows/settings/",
+      "https://docs.n8n.io/hosting/scaling/execution-data/",
+      "https://developers.google.com/workspace/drive/api/guides/create-file",
+      "https://developers.google.com/workspace/drive/api/guides/manage-uploads",
+      "https://developers.google.com/workspace/drive/api/guides/manage-sharing",
+      "https://docs.streamlit.io/develop/api-reference/caching-and-state/st.session_state",
+      "https://requests.readthedocs.io/en/latest/user/advanced/#timeouts",
+      "https://www.postgresql.org/docs/18/sql-grant.html"
+    ]
+  },
+  "fixture": {
+    "core": {
+      "schemaVersion": 2,
+      "operationId": "10000000-0000-4000-8000-000000000001",
+      "kind": "order.create",
+      "principalScope": "OWNER",
+      "capsuleFileId": "SYNTHETIC_FILE_ID",
+      "contractRelease": "SYNTHETIC_RELEASE_SHA256",
+      "effectiveAt": "2026-12-04T09:00:00.000Z",
+      "request": {
+        "customerId": "CUST-10000000-0000-4000-8000-000000000002",
+        "lines": [
+          {
+            "productId": "PRD-001",
+            "quantity": 1
+          }
+        ]
+      },
+      "effects": [
+        {
+          "step": "ORDER_HEADER",
+          "ref": "ORD-10000000-0000-4000-8000-000000000001",
+          "semanticEffect": {
+            "table": "Orders",
+            "fields": {
+              "Status": "Preparing",
+              "TotalAg": 70682
+            }
+          }
+        },
+        {
+          "step": "ORDER_RESERVED",
+          "ref": "ORD-10000000-0000-4000-8000-000000000001",
+          "semanticEffect": {
+            "table": "Orders",
+            "fields": {
+              "Status": "Reserved"
+            }
+          }
+        }
+      ]
+    },
+    "utf8Sha256": "4b6d7fae6457c7eccb470628fe4f15bcc0b53e18ef4bfbc0ec329892f1234c5f",
+    "frozenPlanV2": [
+      {
+        "step": "ORDER_HEADER",
+        "ref": "ORD-10000000-0000-4000-8000-000000000001",
+        "digest": "1533b78420dc62aafa2c64254dcfb60638e939cb3690dbc50b2ea0ace9b12055"
+      },
+      {
+        "step": "ORDER_RESERVED",
+        "ref": "ORD-10000000-0000-4000-8000-000000000001",
+        "digest": "a23eb5d3e6640d5571b32590f35a526bea9661fc1f53e3253d08998e51283934"
+      }
+    ]
+  },
+  "manualCases": [
+    [
+      false,
+      false,
+      false,
+      "exact_applied",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "exact_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "exact_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "exact_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "definite_not_applied",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "definite_not_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "definite_not_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "definite_not_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "absent",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "absent",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "absent",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "absent",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "contradictory",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "contradictory",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "contradictory",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "contradictory",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "unknown",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "unknown",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "unknown",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      false,
+      "unknown",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "exact_applied",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "exact_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "exact_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "exact_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "definite_not_applied",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "definite_not_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "definite_not_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "definite_not_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "absent",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "absent",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "absent",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "absent",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "contradictory",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "contradictory",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "contradictory",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "contradictory",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "unknown",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "unknown",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "unknown",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      false,
+      true,
+      "unknown",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "exact_applied",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "exact_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "exact_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "exact_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "definite_not_applied",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "definite_not_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "definite_not_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "definite_not_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "absent",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "absent",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "absent",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "absent",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "contradictory",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "contradictory",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "contradictory",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "contradictory",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "unknown",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "unknown",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "unknown",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      false,
+      "unknown",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "exact_applied",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "exact_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "exact_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "exact_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "definite_not_applied",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "definite_not_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "definite_not_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "definite_not_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "absent",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "absent",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "absent",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "absent",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "contradictory",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "contradictory",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "contradictory",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "contradictory",
+      "not_applied",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "unknown",
+      "none",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "unknown",
+      "intent",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "unknown",
+      "confirmed",
+      "hold"
+    ],
+    [
+      false,
+      true,
+      true,
+      "unknown",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "exact_applied",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "exact_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "exact_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "exact_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "definite_not_applied",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "definite_not_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "definite_not_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "definite_not_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "absent",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "absent",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "absent",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "absent",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "contradictory",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "contradictory",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "contradictory",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "contradictory",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "unknown",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "unknown",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "unknown",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      false,
+      "unknown",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "exact_applied",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "exact_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "exact_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "exact_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "definite_not_applied",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "definite_not_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "definite_not_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "definite_not_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "absent",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "absent",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "absent",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "absent",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "contradictory",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "contradictory",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "contradictory",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "contradictory",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "unknown",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "unknown",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "unknown",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      false,
+      true,
+      "unknown",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "exact_applied",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "exact_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "exact_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "exact_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "definite_not_applied",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "definite_not_applied",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "definite_not_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "definite_not_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "absent",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "absent",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "absent",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "absent",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "contradictory",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "contradictory",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "contradictory",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "contradictory",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "unknown",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "unknown",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "unknown",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      false,
+      "unknown",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "exact_applied",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "exact_applied",
+      "intent",
+      "confirm"
+    ],
+    [
+      true,
+      true,
+      true,
+      "exact_applied",
+      "confirmed",
+      "verify_then_skip"
+    ],
+    [
+      true,
+      true,
+      true,
+      "exact_applied",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "definite_not_applied",
+      "none",
+      "allow_next_intent"
+    ],
+    [
+      true,
+      true,
+      true,
+      "definite_not_applied",
+      "intent",
+      "record_not_applied"
+    ],
+    [
+      true,
+      true,
+      true,
+      "definite_not_applied",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "definite_not_applied",
+      "not_applied",
+      "allow_same_effect_intent"
+    ],
+    [
+      true,
+      true,
+      true,
+      "absent",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "absent",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "absent",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "absent",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "contradictory",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "contradictory",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "contradictory",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "contradictory",
+      "not_applied",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "unknown",
+      "none",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "unknown",
+      "intent",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "unknown",
+      "confirmed",
+      "hold"
+    ],
+    [
+      true,
+      true,
+      true,
+      "unknown",
+      "not_applied",
+      "hold"
+    ]
+  ],
+  "clientCases": [
+    [
+      "lost_before_acceptance",
+      false,
+      false,
+      "outcome_unknown"
+    ],
+    [
+      "lost_after_commit",
+      true,
+      true,
+      "outcome_unknown"
+    ],
+    [
+      "mismatched_id",
+      true,
+      true,
+      "outcome_unknown"
+    ],
+    [
+      "matched_ok",
+      true,
+      true,
+      "ok"
+    ],
+    [
+      "matched_busy_no_effect",
+      true,
+      false,
+      "busy"
+    ]
+  ],
+  "inputSha256": {
+    "wf_owner_reads/app_v0.3/erp_client.py": "7f34050d5c9c6a8f11faf78d3d662dd12d8935b8db14a2e0ddca5ba539952c1d",
+    "current_database_v0.7": "d98df98fa5c37b5c079826de3b3d8f739b2635df72d9d67eb44d3871df58505d"
+  },
+  "adoption": "No nativeJSON,Python application,helper,module,credential,platform or dependency changed. Existing17/20bindings and731historic offline passes unchanged. New design protocol requires separately approved adoption and appropriate regression.",
+  "limitations": [
+    "Hash formula and decision matrix are offline design models,not an implementation of n8n recovery or a SQL engine test.",
+    "Three current implementation findings remain failures under ISS-007.",
+    "Private Drive retention/operational preparation and digest-v2selection are not silently approved;existingguardsoff/currentv1exportsretained.",
+    "Manual receipt recovery depends on trusted owner procedure;does not automatically discover a forgotten receipt or guarantee cross-session exclusion.",
+    "Unprovable provider quiescence/outcome keeps lock held indefinitely;no time-basedunlock,unverifiednot_appliedorautomaticresend."
+  ],
+  "staticChecks": [
+    {
+      "id": "RC-S01",
+      "level": "Static / technical",
+      "scope": "Five SQL function bodies/two table DDL byte-identical;recovery template limited to SELECT and three existing functions;104character evidence locator fits160",
+      "result": "Pass"
+    },
+    {
+      "id": "GC-S01",
+      "level": "Static / technical",
+      "scope": "All20gateway actions mapped (12write/8read);exact expected references verified against native gateway;no endpoint/status added",
+      "result": "Pass"
+    },
+    {
+      "id": "RC-S02",
+      "level": "Static / technical",
+      "scope": "All17nativeJSON SHA1s unchanged;versioned design authority/proposal boundaries/record bounds and explicit non-adoption verified",
+      "result": "Pass"
+    }
+  ],
+  "unchangedNativeSources": [
+    {
+      "file": "WF-APP-01_v0.8.json",
+      "sha1": "133d2dbb24cba96fd0c5b61ae251291f885699a2"
+    },
+    {
+      "file": "WF-CORE-01_v0.1.json",
+      "sha1": "c7d143947ec62d344bf4e6c93a70f5b5078e29c2"
+    },
+    {
+      "file": "WF-CS-01_v0.2.json",
+      "sha1": "c03cb1290f594e70a74ce0de8b816ca4ef904f2c"
+    },
+    {
+      "file": "WF-CS-02_v0.2.json",
+      "sha1": "336221a84f20965a612893400ad584a1bfe2e469"
+    },
+    {
+      "file": "WF-CS-03_v0.2.json",
+      "sha1": "5de971cde3fe764e18d858f9c6ede1bfe36de4b1"
+    },
+    {
+      "file": "WF-CS-04_v0.2.json",
+      "sha1": "263e5b5ab8c2825427fef9ea4ad7bd1c266199f7"
+    },
+    {
+      "file": "WF-FIN-01_v0.1.json",
+      "sha1": "2ff23c7e2154c418596f8f770cdfb16b5dca6706"
+    },
+    {
+      "file": "WF-FIN-02_v0.2.json",
+      "sha1": "6dbe2f28ff4e8de74d5435ecad295ac405284fe8"
+    },
+    {
+      "file": "WF-FIN-03_v0.2.json",
+      "sha1": "1ee203b68fb9a06cdf0c3f0cf6b52e05de311970"
+    },
+    {
+      "file": "WF-MGR-01_v0.3.json",
+      "sha1": "747b56530854cd3802c53df6609b6e4d601d949f"
+    },
+    {
+      "file": "WF-MGR-02_v0.4.json",
+      "sha1": "e7ef814f2433308b5fabe2abfd461f38d1552ed2"
+    },
+    {
+      "file": "WF-MGR-03_v0.3.json",
+      "sha1": "e08a6b6b31669d9f02b87c7b9e4ca643d4b681fa"
+    },
+    {
+      "file": "WF-SAL-01_v0.4.json",
+      "sha1": "bb1944995b688dd2653effcd8464efd019144a0c"
+    },
+    {
+      "file": "WF-SAL-02_v0.2.json",
+      "sha1": "bc6b2f24467dabc66b249b76e4daadc113403e17"
+    },
+    {
+      "file": "WF-SAL-03_v0.3.json",
+      "sha1": "f019c93100723018235b757803da98f979f5a95c"
+    },
+    {
+      "file": "WF-SAL-04_v0.3.json",
+      "sha1": "7451ae20e003e51fa594c31f3628452c1ab9f19f"
+    },
+    {
+      "file": "WF-SAL-05_v0.2.json",
+      "sha1": "6c17560df6fd25432225529f898caec669387a50"
+    }
+  ],
+  "sqlReview": {
+    "functionBodies": 5,
+    "functionBodiesUnchanged": true,
+    "tableDDLUnchanged": true,
+    "change": "Commented provisioning grant template adds progress/finish to recovery role;no executed permission change",
+    "engineValidation": false
+  },
+  "counts": {
+    "newSourceRecords": 2,
+    "newStaticPassRecords": 3,
+    "newLogicalModelRecords": 3,
+    "currentImplementationFailRecords": 3,
+    "newUniqueRegisterRows": 11,
+    "newRuntimePass": 0,
+    "historicalFunctionalPassUnchanged": 731
+  },
+  "workbookValidation": {
+    "file": "Test_and_Verification_v0.35.xlsx",
+    "sha1": "a2c8e3270fb97034d6195b5ae46e99a217fbd3c0",
+    "size": 103418,
+    "uniqueRecords": 840,
+    "priorRecordsPreserved": 829,
+    "offlineFunctionalPass": 731,
+    "designModelRecordsAdded": 3,
+    "currentClientFailuresAdded": 3,
+    "targetRuntimePass": 0,
+    "formalNotRun": 30,
+    "openIssues": 6,
+    "openRisks": 10,
+    "gate": "NOT PASSED",
+    "unrelatedCellsAndStylesPreserved": true,
+    "nativeFeaturesAndCalculationMetadataPreserved": true
+  },
+  "referenceRegistryValidation": {
+    "mappedWriteActions": 12,
+    "matchedCurrentGateway": true,
+    "mapping": {
+      "customer.create": "CUST-10000000-0000-4000-8000-000000000001",
+      "customer.update": "CUST-existing",
+      "lead.register": "LEAD-10000000-0000-4000-8000-000000000001",
+      "lead.update": "LEAD-existing",
+      "lead.unsubscribe": "LEAD-existing",
+      "lead.convert": "LEAD-existing",
+      "order.create": "ORD-10000000-0000-4000-8000-000000000001",
+      "order.pay": "ORD-existing",
+      "order.cancel": "ORD-existing",
+      "inventory.replenish": "MOV-10000000-0000-4000-8000-000000000001-PRD-001",
+      "inventory.adjust": "MOV-10000000-0000-4000-8000-000000000001-PRD-001",
+      "task.update": "TASK-existing"
+    }
+  },
+  "designDocuments": [
+    {
+      "file": "AI_Agent_Design_v0.16.md",
+      "bytes": 15284,
+      "sha256": "6cea2d9d9d68d15d066a8ea06e71c8cec01b2d32d3ceaafa92d62dffe060a5ff"
+    },
+    {
+      "file": "Database_Design_v0.8.md",
+      "bytes": 45566,
+      "sha256": "74119951cce20ddf59c2405a84aa950189e8a7e21400b33a115ad131d32c121a"
+    },
+    {
+      "file": "Workflow_Design_v0.31.md",
+      "bytes": 221931,
+      "sha256": "dc0363356389362e34defbce978c3470e1faec56a1663d8635473d54e2cb6625"
+    }
+  ],
+  "verificationDate": "2026-12-04 Asia/Jerusalem",
+  "implementationFailureTreatment": "GC-GAP01..03 remain Fail under ISS-007. No issue closed on model evidence. Runtime=0;gate NOT PASSED.",
+  "freshSourceNativeCheck": {
+    "files": 17,
+    "source": "Fresh source repository workflow folder listing with SHA1/size compared against unchanged current17-file consolidation manifest",
+    "result": "Pass"
+  }
+}

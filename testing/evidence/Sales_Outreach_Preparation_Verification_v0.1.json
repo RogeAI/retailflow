@@ -1,0 +1,122 @@
+{
+  "scope": "WF-SAL-02 preparation component only",
+  "date": "2026-12-03",
+  "method": "Local V8 assertions on exact generated source with synthetic fixtures and injected non-cryptographic digest stub. No mailbox, model, n8n, or provider execution.",
+  "tests": [
+    {
+      "id": "SAL2-PREP-01",
+      "scope": "Eligible initial personalized draft uses selected public evidence and mandatory footer; no executable permission",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-02",
+      "scope": "No consent, missing evidence, future consent and unsubscribed state deny draft",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-03",
+      "scope": "Recheck current lead and catalogue; changed recipient or product evidence invalidates draft",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-04",
+      "scope": "Unknown, unprocessed, stale or mismatched mailbox evidence blocks",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-05",
+      "scope": "Unapproved evidence or model-added text/recipient cannot become message",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-06",
+      "scope": "Follow-up exactly at 72h, same subject/thread and headers; earlier and second follow-up rejected",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-07",
+      "scope": "Untrusted or mismatched prior thread/recipient blocks follow-up",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-08",
+      "scope": "Verified initial provider time yields correct state and exactly 72h due",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-09",
+      "scope": "Follow-up verified transition clears due, sets count one and preserves thread",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-10",
+      "scope": "Mismatched original digest, recipient, sender, content or message ID cannot authorize transition",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-11",
+      "scope": "Hebrew draft has correct label, unsubscribe instructions and bounded selected facts",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-12",
+      "scope": "No real recipient/sender and no header injection",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL2-PREP-13",
+      "scope": "Stable identical plan; content or state change alters corresponding mock digest",
+      "level": "functional/logical",
+      "status": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalLogical": 13,
+    "static": 0,
+    "runtime": 0
+  },
+  "sources": [
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/guides/sending",
+      "fact": "MIME raw base64url, send/get resource"
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/guides/threads",
+      "fact": "threadId, matching subject, References/In-Reply-To"
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/list",
+      "fact": "message list paging and message ID lookup; metadata scope cannot use q"
+    },
+    {
+      "url": "https://developers.google.com/workspace/gmail/api/auth/scopes",
+      "fact": "minimum required send/read scopes and OAuth review"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/",
+      "fact": "interval and workflow timezone; publication required"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/",
+      "fact": "REST method, predefined/generic credential and JSON options"
+    }
+  ],
+  "limitations": [
+    "Preparation and semantic transition only; no workflow JSON, no transport, no actual model response, no true SHA-256 or MIME encoding test. Do not count as a ninth workflow candidate.",
+    "Caller must derive complete authoritative mailbox evidence, current locked consent and approved facts; those inputs are not self-authenticating. A 30-second freshness check is a proposed safety bound, not proof of no later inbound message.",
+    "Stable operation UUID derivation, durable original effect storage/recovery, exact evidence-bound dependency check in CORE and raw Gmail send/readback normalization must be implemented and verified. Current send/transition digests use injected test stub only. Candidate refuses real email addresses by design for synthetic fixture; runtime sender/account configuration requires approval.",
+    "Current plan requires explicit product interest; when no supported interest, review rather than invent personalization. Exact target node schemas, legal requirements, provider headers/body normalization, provider clock, prior thread/reply races and actual MIME are pending."
+  ]
+}

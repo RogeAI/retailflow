@@ -1,0 +1,232 @@
+{
+  "scope": "Offline mock integration test harness using exact saved adapter and planner. Injected digest and task UUID fixtures; no CORE SQL, network or n8n runtime. Mock writes and responses are synthetic and do not prove provider behavior. Stop behavior belongs to this harness, not a production executor.",
+  "adapter": "Airtable_Transaction_Adapter_v0.1.js",
+  "planner": "Transaction_Planner_v0.1.js",
+  "harness": "function simulate(start,kind,payload,operationId,failAt=null){\n const r=clone(start),snap=f.normalize(conf,pages(r)),planned=plan({operationId,kind,payload,effectiveAt:time,snapshot:snap},taskUuid);\n const lookup=new Map(planned.effects.map((x,i)=>[f.canonical(x),(i+1).toString(16).padStart(64,\"0\")]));\n const digest=x=>lookup.get(x)??\"f\".repeat(64);\n const frozen=planned.effects.map(x=>({step:x.step,ref:x.ref,digest:digest(f.canonical(x))}));\n const trace=[];let next=1000;\n const used=new Set(Object.values(r).flatMap(rows=>rows.map(x=>x.id)));\n for(let i=0;i<planned.effects.length;i++){\n  const effect=planned.effects[i],req=f.prepare(conf,pages(r),effect,frozen[i],digest);\n  trace.push({step:effect.step,stage:\"intent\"});\n  if(effect.step===failAt){trace.push({step:effect.step,stage:\"uncertain\"});return {raw:r,trace,planned,complete:false}}\n  let row;\n  if(req.method===\"POST\"){\n   let id;do{id=\"rec\"+String(next++).padStart(14,\"0\")}while(used.has(id));used.add(id);\n   row={id,createdTime:\"2026-11-29T12:30:00.000Z\",fields:clone(req.body.fields)};r[req.table].push(row);\n  }else{\n   const idx=r[req.table].findIndex(x=>x.id===req.recordId);if(idx<0)throw Error(\"MISSING_TARGET\");\n   row={...r[req.table][idx],fields:{...r[req.table][idx].fields,...req.body.fields}};\n   r[req.table][idx]=row;\n  }\n  // Airtable may omit a cleared text field rather than returning null.\n  for(const k of Object.keys(row.fields))if(row.fields[k]===null)delete row.fields[k];\n  const confirmed=f.verify(conf,pages(r),effect,req,{statusCode:200,body:row},{request:f.get(conf,req.table,row.id),statusCode:200,body:row});\n  trace.push({step:effect.step,stage:\"confirmed\",evidence:confirmed.evidence});\n }\n return {raw:r,trace,planned,complete:true,snapshot:f.normalize(conf,pages(r))};\n}",
+  "fixtureRef": "Airtable_Transaction_Adapter_Verification_v0.1.json",
+  "checks": [
+    {
+      "id": "AT-CHAIN-01",
+      "description": "All order-create effects map, apply in mock, and read back in order",
+      "pass": true
+    },
+    {
+      "id": "AT-CHAIN-02",
+      "description": "All payment effects map and read back using captured order and linked IDs",
+      "pass": true
+    },
+    {
+      "id": "AT-CHAIN-03",
+      "description": "Alternative cancellation only changes order status; no payment or stock movement",
+      "pass": true
+    },
+    {
+      "id": "AT-CHAIN-04",
+      "description": "Low-stock adjustment creates one task and marker and resets when replenished",
+      "pass": true
+    },
+    {
+      "id": "AT-CHAIN-05",
+      "description": "Mock uncertainty stops sequence without later writes or confirmation",
+      "pass": true
+    },
+    {
+      "id": "AT-CHAIN-06",
+      "description": "Final snapshots remain valid inputs for the saved planner",
+      "pass": true
+    }
+  ],
+  "traces": {
+    "create": [
+      {
+        "step": "ORDER_HEADER",
+        "stage": "intent"
+      },
+      {
+        "step": "ORDER_HEADER",
+        "stage": "confirmed",
+        "evidence": "rec00000000001000"
+      },
+      {
+        "step": "ITEM_PRD-001",
+        "stage": "intent"
+      },
+      {
+        "step": "ITEM_PRD-001",
+        "stage": "confirmed",
+        "evidence": "rec00000000001001"
+      },
+      {
+        "step": "ITEM_PRD-002",
+        "stage": "intent"
+      },
+      {
+        "step": "ITEM_PRD-002",
+        "stage": "confirmed",
+        "evidence": "rec00000000001002"
+      },
+      {
+        "step": "INVOICE",
+        "stage": "intent"
+      },
+      {
+        "step": "INVOICE",
+        "stage": "confirmed",
+        "evidence": "rec00000000001003"
+      },
+      {
+        "step": "ORDER_RESERVED",
+        "stage": "intent"
+      },
+      {
+        "step": "ORDER_RESERVED",
+        "stage": "confirmed",
+        "evidence": "rec00000000001000"
+      }
+    ],
+    "pay": [
+      {
+        "step": "PAYMENT",
+        "stage": "intent"
+      },
+      {
+        "step": "PAYMENT",
+        "stage": "confirmed",
+        "evidence": "rec00000000001004"
+      },
+      {
+        "step": "SALE_PRD-001",
+        "stage": "intent"
+      },
+      {
+        "step": "SALE_PRD-001",
+        "stage": "confirmed",
+        "evidence": "rec00000000001005"
+      },
+      {
+        "step": "SALE_PRD-002",
+        "stage": "intent"
+      },
+      {
+        "step": "SALE_PRD-002",
+        "stage": "confirmed",
+        "evidence": "rec00000000001006"
+      },
+      {
+        "step": "TAX_INVOICE",
+        "stage": "intent"
+      },
+      {
+        "step": "TAX_INVOICE",
+        "stage": "confirmed",
+        "evidence": "rec00000000001007"
+      },
+      {
+        "step": "RECEIPT",
+        "stage": "intent"
+      },
+      {
+        "step": "RECEIPT",
+        "stage": "confirmed",
+        "evidence": "rec00000000001008"
+      },
+      {
+        "step": "ORDER_PAID",
+        "stage": "intent"
+      },
+      {
+        "step": "ORDER_PAID",
+        "stage": "confirmed",
+        "evidence": "rec00000000001000"
+      }
+    ],
+    "cancel": [
+      {
+        "step": "ORDER_CANCELLED",
+        "stage": "intent"
+      },
+      {
+        "step": "ORDER_CANCELLED",
+        "stage": "confirmed",
+        "evidence": "rec00000000001000"
+      }
+    ],
+    "low": [
+      {
+        "step": "MOVEMENT_PRD-001",
+        "stage": "intent"
+      },
+      {
+        "step": "MOVEMENT_PRD-001",
+        "stage": "confirmed",
+        "evidence": "rec00000000001000"
+      },
+      {
+        "step": "LOW_STOCK_TASK_PRD-001",
+        "stage": "intent"
+      },
+      {
+        "step": "LOW_STOCK_TASK_PRD-001",
+        "stage": "confirmed",
+        "evidence": "rec00000000001001"
+      },
+      {
+        "step": "LOW_STOCK_MARK_PRD-001",
+        "stage": "intent"
+      },
+      {
+        "step": "LOW_STOCK_MARK_PRD-001",
+        "stage": "confirmed",
+        "evidence": "rec00000000000011"
+      }
+    ],
+    "recover": [
+      {
+        "step": "MOVEMENT_PRD-001",
+        "stage": "intent"
+      },
+      {
+        "step": "MOVEMENT_PRD-001",
+        "stage": "confirmed",
+        "evidence": "rec00000000001002"
+      },
+      {
+        "step": "LOW_STOCK_CLOSE_PRD-001",
+        "stage": "intent"
+      },
+      {
+        "step": "LOW_STOCK_CLOSE_PRD-001",
+        "stage": "confirmed",
+        "evidence": "rec00000000001001"
+      },
+      {
+        "step": "LOW_STOCK_CLEAR_PRD-001",
+        "stage": "intent"
+      },
+      {
+        "step": "LOW_STOCK_CLEAR_PRD-001",
+        "stage": "confirmed",
+        "evidence": "rec00000000000011"
+      }
+    ],
+    "interrupted": [
+      {
+        "step": "ORDER_HEADER",
+        "stage": "intent"
+      },
+      {
+        "step": "ORDER_HEADER",
+        "stage": "confirmed",
+        "evidence": "rec00000000001000"
+      },
+      {
+        "step": "ITEM_PRD-001",
+        "stage": "intent"
+      },
+      {
+        "step": "ITEM_PRD-001",
+        "stage": "uncertain"
+      }
+    ]
+  }
+}

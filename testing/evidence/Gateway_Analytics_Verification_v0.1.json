@@ -1,0 +1,135 @@
+{
+  "scope": "WF-APP-01 and WF-MGR-02 v0.2, owner dashboard/inventory integration",
+  "date": "2026-12-01",
+  "method": "Exact generated JavaScript modules and gateway wrappers run in local V8 with synthetic KPI state and injected child response/clock. Not n8n or provider execution.",
+  "tests": [
+    {
+      "id": "GW-INT-01",
+      "scope": "Exact owner dashboard projection passes strict gateway schema and preserves task titles",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-02",
+      "scope": "Inventory projection returns all three typed products and stock equation",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-03",
+      "scope": "Manager projections never expose task title or owner dashboard rows",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-04",
+      "scope": "Seven bound actions; other thirteen continue to fail closed",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-05",
+      "scope": "Default-off exact ingress and analytics init dispatch no child",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-06",
+      "scope": "Gateway preserves request identity, exact dates and trusted Israel day for inventory",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-07",
+      "scope": "Wrong request identity, wrong route payload and raw internal fields rejected",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-08",
+      "scope": "Malformed currency, ratio, missing field and unexpected nested fields rejected",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-09",
+      "scope": "Negative profit and null ratios remain valid",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-10",
+      "scope": "Duplicate product ID and wrong stock equation rejected",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-11",
+      "scope": "Failure statuses map without output; contradictory data rejected",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-12",
+      "scope": "Correlation mismatch retains lock by stopping without finish/reject command",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-13",
+      "scope": "Exact serialized gateway response node returns correct UI shape",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-14",
+      "scope": "Actual generated analytics preparation wrapper fixed query and date",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-INT-15",
+      "scope": "Both graphs compile, unique IDs, inactive, no real credentials or retry, fixed child ID placeholder",
+      "level": "static",
+      "status": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalLogical": 14,
+    "static": 1,
+    "runtime": 0
+  },
+  "sources": [
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow",
+      "fact": "database ID, pass-through trigger, wait and caller restriction"
+    },
+    {
+      "url": "https://docs.n8n.io/build/work-with-data/handle-special-data-types/work-with-dates-and-times.md",
+      "fact": "Luxon DateTime and $now timezone conversion"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.respondtowebhook",
+      "fact": "JSON, HTTP response code/headers; absent response default 200"
+    },
+    {
+      "url": "https://docs.n8n.io/build/work-with-data/reference-data/link-data-items/accessing-linked-items-in-the-code-node.md",
+      "fact": "itemMatching for linked input"
+    },
+    {
+      "url": "https://support.airtable.com/docs/getting-started-with-airtables-web-api",
+      "fact": "up to 100 records per page, offset, omitted empty fields"
+    },
+    {
+      "url": "https://support.airtable.com/docs/managing-api-call-limits-in-airtable",
+      "fact": "5/s per base, 429 and wait, monthly caps"
+    }
+  ],
+  "limitations": [
+    "Exact n8n 2.49.8 tagged source not retrieved; caller settings page unavailable. No claim of schema or actual authentication/authorization proof.",
+    "Trusted workflow caller allowlist and manager wrapper must restrict model to eight existing queries; owner.dashboard/owner.inventory only from fixed gateway action mapping. Neither enabled. No actual DST or paired item test.",
+    "Python client still generic envelope validator; exact read response checked at gateway, client-side defense-in-depth pending. 13 unbound actions; document dispatch/recovery pending.",
+    "The two public read actions reuse shared ledger; no new business scope. MGR-02 v0.1 model evidence retained; tests here exercise projections and binding, not full re-run of raw nine-table fixture."
+  ],
+  "decision": "Internal owner-only projections separate task titles from manager model; fail closed on correlation mismatch; no user-facing route expansion."
+}

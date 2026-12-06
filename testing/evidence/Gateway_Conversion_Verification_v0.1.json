@@ -1,0 +1,82 @@
+{
+  "scope": "WF-SAL-04 v0.2 verified read-only replay and WF-APP-01 v0.5 conversion integration",
+  "date": "2026-12-03",
+  "method": "Exact generated JS executed in local V8, mocked controller/provider results and injected test UUID/digest. No n8n or external runtime.",
+  "tests": [
+    {
+      "id": "SAL4-R01",
+      "scope": "Original journal replay requires separate read-only lock, empty frozen plan and current verified linked customer; no business write",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-R02",
+      "scope": "Missing customer link, missing lead state, duplicate matching customer on replay cannot return success",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-R03",
+      "scope": "Later verified unsubscribe with retained customer link permits historical conversion replay without consent mutation",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "SAL4-R04",
+      "scope": "Busy snapshot, uncertain freeze, unknown finish do not emit replay success",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-CONV-01",
+      "scope": "Existing lead.convert contract routes only owner-confirmed action to fixed child, exact child input",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-CONV-02",
+      "scope": "False owner confirmation, injected scope or fields fail before child",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-CONV-03",
+      "scope": "Correlated successful result and exact lead reference; wrong request/reference/postCommit denied",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-CONV-04",
+      "scope": "Default-off child and gateway wrappers, verified status mapping",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-CONV-05",
+      "scope": "Previous ten action bindings retain routes and unbound task list remains unavailable",
+      "level": "functional/logical",
+      "status": "Pass"
+    },
+    {
+      "id": "GW-CONV-06",
+      "scope": "Exact final graphs compile and inactive, no credentials or retries, fixed child route",
+      "level": "static",
+      "status": "Pass"
+    }
+  ],
+  "counts": {
+    "functionalLogical": 9,
+    "static": 1,
+    "runtime": 0
+  },
+  "sources": [
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.executeworkflow",
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest",
+    "https://support.airtable.com/docs/getting-started-with-airtables-web-api",
+    "https://airtable.com/developers/web/api/field-model"
+  ],
+  "limitations": [
+    "Original SAL4-01..11 v0.1 functional checks preserved; replay semantics changed and targeted v0.2 regression executed. No native crypto or actual SQL/node/provider behavior exercised. Current read-only replay verifies linked record exists and unique current customer email, not a full reconstruction of original historical plan; manual original-effect recovery remains blocking.",
+    "Existing customer identity requires exact normalized name and email; mismatch requires owner review. Authentication and platform caller restrictions, source/target exact node schemas, performance, and data retention pending. No target runtime. No new scope."
+  ]
+}

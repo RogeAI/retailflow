@@ -1,0 +1,315 @@
+{
+  "name": "WF-CS-02 – Approved policy preparation and rebuild v0.2",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "309f0a05-c36d-5bcb-8661-6483a7633e1e",
+      "name": "Owner manual maintenance",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ENABLE_REBUILD = false;\nconst MAINTENANCE_CONFIRMED = false;\nconst EDITOR_ACCESS_RESTRICTED = false;\nif (!ENABLE_REBUILD || !MAINTENANCE_CONFIRMED || !EDITOR_ACCESS_RESTRICTED) throw new Error('POLICY_REBUILD_DISABLED');\n// No caller-supplied data is accepted. Operator prerequisites are not authentication.\nconst manifest = [{\"pageContent\": \"Service hours are Sunday to Thursday, 09:00–17:00 Israel local time, excluding public holidays. Enquiries outside these hours are queued for review.\", \"metadata\": {\"policyId\": \"POL-01\", \"version\": \"1.0\", \"language\": \"en\", \"section\": \"Business hours\", \"source\": \"Customer_Policy_v1.0.md\"}}, {\"pageContent\": \"שעות השירות הן בימים א׳–ה׳, 09:00–17:00 לפי שעון ישראל, למעט חגים. פניות מחוץ לשעות אלה יועברו לבדיקה.\", \"metadata\": {\"policyId\": \"POL-01\", \"version\": \"1.0\", \"language\": \"he\", \"section\": \"Business hours\", \"source\": \"Customer_Policy_v1.0.md\"}}, {\"pageContent\": \"Shipping is within Israel only in this synthetic scenario. Delivery estimate: 3–5 business days after order confirmation, subject to availability and delivery conditions. No delivery guarantee or tracking integration.\", \"metadata\": {\"policyId\": \"POL-02\", \"version\": \"1.0\", \"language\": \"en\", \"section\": \"Shipping\", \"source\": \"Customer_Policy_v1.0.md\"}}, {\"pageContent\": \"בתרחיש זה המשלוחים מיועדים לישראל בלבד. זמן האספקה המשוער הוא 3–5 ימי עסקים לאחר אישור ההזמנה, בכפוף לזמינות ולתנאי המשלוח. אין התחייבות למועד או מערכת מעקב משלוחים.\", \"metadata\": {\"policyId\": \"POL-02\", \"version\": \"1.0\", \"language\": \"he\", \"section\": \"Shipping\", \"source\": \"Customer_Policy_v1.0.md\"}}, {\"pageContent\": \"The customer may contact support to request a return or exchange. The owner reviews eligibility under the applicable policy and law. The bot cannot authorize returns, refunds or exceptions. No specific statutory deadlines or fees are represented.\", \"metadata\": {\"policyId\": \"POL-03\", \"version\": \"1.0\", \"language\": \"en\", \"section\": \"Returns and exchanges\", \"source\": \"Customer_Policy_v1.0.md\"}}, {\"pageContent\": \"ניתן לפנות לשירות הלקוחות בבקשת החזרה או החלפה. בעל העסק בודק את הזכאות בהתאם למדיניות ולדין החל. הבוט אינו מוסמך לאשר החזרות, החזרים כספיים או חריגים.\", \"metadata\": {\"policyId\": \"POL-03\", \"version\": \"1.0\", \"language\": \"he\", \"section\": \"Returns and exchanges\", \"source\": \"Customer_Policy_v1.0.md\"}}, {\"pageContent\": \"Warranty enquiries are reviewed by the owner according to the product documentation and applicable rights. The bot cannot extend warranty or invent coverage periods.\", \"metadata\": {\"policyId\": \"POL-04\", \"version\": \"1.0\", \"language\": \"en\", \"section\": \"Warranty\", \"source\": \"Customer_Policy_v1.0.md\"}}, {\"pageContent\": \"פניות בנושא אחריות נבדקות על ידי בעל העסק בהתאם למסמכי המוצר ולזכויות החלות. הבוט אינו מוסמך להאריך אחריות או לקבוע תקופת כיסוי שלא תועדה.\", \"metadata\": {\"policyId\": \"POL-04\", \"version\": \"1.0\", \"language\": \"he\", \"section\": \"Warranty\", \"source\": \"Customer_Policy_v1.0.md\"}}, {\"pageContent\": \"This educational demonstration records simulated full payments only; no real payment gateway or card details are collected. Payment and order enquiries requiring private information are escalated.\", \"metadata\": {\"policyId\": \"POL-05\", \"version\": \"1.0\", \"language\": \"en\", \"section\": \"Payment\", \"source\": \"Customer_Policy_v1.0.md\"}}, {\"pageContent\": \"בהדגמה הלימודית נרשמים תשלומים מלאים מדומים בלבד. אין סליקה אמיתית או איסוף פרטי כרטיס. פניות הדורשות מידע אישי על הזמנה או תשלום מועברות לבדיקה.\", \"metadata\": {\"policyId\": \"POL-05\", \"version\": \"1.0\", \"language\": \"he\", \"section\": \"Payment\", \"source\": \"Customer_Policy_v1.0.md\"}}];\n// Public synthetic policy validation. No provider calls or persistent readiness state.\n// Call only with the trusted manifest generated from Customer_Policy_v1.0.md.\nfunction fail(message) { throw new Error('POLICY_UNAVAILABLE: ' + message); }\nfunction identity(doc) { return doc.metadata.policyId + ':' + doc.metadata.language; }\nfunction validateDocument(doc, manifest) {\n  if (!doc || typeof doc !== 'object' || typeof doc.pageContent !== 'string' || !doc.metadata || typeof doc.metadata !== 'object' || Array.isArray(doc.metadata)) fail('Malformed document');\n  const m = doc.metadata;\n  const expected = manifest.find(x => x.metadata.policyId === m.policyId && x.metadata.language === m.language);\n  if (!expected || doc.pageContent !== expected.pageContent) fail('Unknown or altered passage');\n  for (const k of ['policyId','version','language','section','source']) if (m[k] !== expected.metadata[k]) fail('Metadata mismatch');\n  for (const k of Object.keys(m)) if (!['policyId','version','language','section','source','loc','blobType'].includes(k)) fail('Unexpected metadata');\n  if (m.blobType !== undefined && m.blobType !== 'text/plain') fail('Unexpected loader type');\n  if (m.loc !== undefined && (JSON.stringify(m.loc) !== JSON.stringify({lines:{from:1,to:1}}))) fail('Unexpected text split');\n  return expected;\n}\nfunction validateSet(docs, manifest) {\n  if (!Array.isArray(docs) || docs.length !== 10 || manifest.length !== 10) fail('Incomplete or extra batch');\n  const seen = new Set();\n  for (const doc of docs) { const expected = validateDocument(doc, manifest); const key = identity(expected); if (seen.has(key)) fail('Duplicate passage'); seen.add(key); }\n  return true;\n}\n\n\n\nvalidateSet(manifest, manifest);\nreturn manifest.map(doc => ({json:doc}));"
+      },
+      "id": "3b4fd5b5-7809-5366-a697-a491eae9ce4a",
+      "name": "Prepare approved manifest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": {
+          "__rl": true,
+          "value": "ai_erp_public_policy_v1_0",
+          "mode": "id"
+        },
+        "clearStore": true,
+        "embeddingBatchSize": 10
+      },
+      "id": "0c43cf87-cd5c-5a52-8567-cbfe26c1f211",
+      "name": "Insert approved policy",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Public synthetic policy validation. No provider calls or persistent readiness state.\n// Call only with the trusted manifest generated from Customer_Policy_v1.0.md.\nfunction fail(message) { throw new Error('POLICY_UNAVAILABLE: ' + message); }\nfunction identity(doc) { return doc.metadata.policyId + ':' + doc.metadata.language; }\nfunction validateDocument(doc, manifest) {\n  if (!doc || typeof doc !== 'object' || typeof doc.pageContent !== 'string' || !doc.metadata || typeof doc.metadata !== 'object' || Array.isArray(doc.metadata)) fail('Malformed document');\n  const m = doc.metadata;\n  const expected = manifest.find(x => x.metadata.policyId === m.policyId && x.metadata.language === m.language);\n  if (!expected || doc.pageContent !== expected.pageContent) fail('Unknown or altered passage');\n  for (const k of ['policyId','version','language','section','source']) if (m[k] !== expected.metadata[k]) fail('Metadata mismatch');\n  for (const k of Object.keys(m)) if (!['policyId','version','language','section','source','loc','blobType'].includes(k)) fail('Unexpected metadata');\n  if (m.blobType !== undefined && m.blobType !== 'text/plain') fail('Unexpected loader type');\n  if (m.loc !== undefined && (JSON.stringify(m.loc) !== JSON.stringify({lines:{from:1,to:1}}))) fail('Unexpected text split');\n  return expected;\n}\nfunction validateSet(docs, manifest) {\n  if (!Array.isArray(docs) || docs.length !== 10 || manifest.length !== 10) fail('Incomplete or extra batch');\n  const seen = new Set();\n  for (const doc of docs) { const expected = validateDocument(doc, manifest); const key = identity(expected); if (seen.has(key)) fail('Duplicate passage'); seen.add(key); }\n  return true;\n}\n\n\n\nconst manifest = $('Prepare approved manifest').all().map(x=>x.json);\nvalidateSet($input.all().map(x=>x.json), manifest);\nreturn [{json:{prompt:'Approved public policy inventory verification'}}];"
+      },
+      "id": "adfd162c-721e-5386-ba25-f10e65ae456d",
+      "name": "Verify insertion acknowledgement",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "memoryKey": {
+          "__rl": true,
+          "value": "ai_erp_public_policy_v1_0",
+          "mode": "id"
+        },
+        "prompt": "={{ $json.prompt }}",
+        "topK": 11,
+        "includeDocumentMetadata": true,
+        "useReranker": false
+      },
+      "id": "427c0904-199f-5cfa-a833-2d0166d158cf",
+      "name": "Audit complete store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        960,
+        0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Public synthetic policy validation. No provider calls or persistent readiness state.\n// Call only with the trusted manifest generated from Customer_Policy_v1.0.md.\nfunction fail(message) { throw new Error('POLICY_UNAVAILABLE: ' + message); }\nfunction identity(doc) { return doc.metadata.policyId + ':' + doc.metadata.language; }\nfunction validateDocument(doc, manifest) {\n  if (!doc || typeof doc !== 'object' || typeof doc.pageContent !== 'string' || !doc.metadata || typeof doc.metadata !== 'object' || Array.isArray(doc.metadata)) fail('Malformed document');\n  const m = doc.metadata;\n  const expected = manifest.find(x => x.metadata.policyId === m.policyId && x.metadata.language === m.language);\n  if (!expected || doc.pageContent !== expected.pageContent) fail('Unknown or altered passage');\n  for (const k of ['policyId','version','language','section','source']) if (m[k] !== expected.metadata[k]) fail('Metadata mismatch');\n  for (const k of Object.keys(m)) if (!['policyId','version','language','section','source','loc','blobType'].includes(k)) fail('Unexpected metadata');\n  if (m.blobType !== undefined && m.blobType !== 'text/plain') fail('Unexpected loader type');\n  if (m.loc !== undefined && (JSON.stringify(m.loc) !== JSON.stringify({lines:{from:1,to:1}}))) fail('Unexpected text split');\n  return expected;\n}\nfunction validateSet(docs, manifest) {\n  if (!Array.isArray(docs) || docs.length !== 10 || manifest.length !== 10) fail('Incomplete or extra batch');\n  const seen = new Set();\n  for (const doc of docs) { const expected = validateDocument(doc, manifest); const key = identity(expected); if (seen.has(key)) fail('Duplicate passage'); seen.add(key); }\n  return true;\n}\n\n\n\nconst manifest = $('Prepare approved manifest').all().map(x=>x.json);\nconst results = $input.all().map(x=>x.json);\nif (results.some(x=>!Number.isFinite(x.score))) fail('Missing inventory retrieval');\nvalidateSet(results.map(x=>x.document), manifest);\nreturn manifest.map((d,i)=>({json:{fixtureId:identity(d),prompt:d.pageContent,language:d.metadata.language,policyId:d.metadata.policyId},pairedItem:{item:0}}));"
+      },
+      "id": "2b74ac0c-790e-5425-908c-f8dfb31c8265",
+      "name": "Build retrieval fixtures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "memoryKey": {
+          "__rl": true,
+          "value": "ai_erp_public_policy_v1_0",
+          "mode": "id"
+        },
+        "prompt": "={{ $json.prompt }}",
+        "topK": 3,
+        "includeDocumentMetadata": true,
+        "useReranker": false
+      },
+      "id": "171a5f74-35f1-50e9-92bb-9979e70983da",
+      "name": "Retrieve ten fixtures",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        720,
+        240
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Public synthetic policy validation. No provider calls or persistent readiness state.\n// Call only with the trusted manifest generated from Customer_Policy_v1.0.md.\nfunction fail(message) { throw new Error('POLICY_UNAVAILABLE: ' + message); }\nfunction identity(doc) { return doc.metadata.policyId + ':' + doc.metadata.language; }\nfunction validateDocument(doc, manifest) {\n  if (!doc || typeof doc !== 'object' || typeof doc.pageContent !== 'string' || !doc.metadata || typeof doc.metadata !== 'object' || Array.isArray(doc.metadata)) fail('Malformed document');\n  const m = doc.metadata;\n  const expected = manifest.find(x => x.metadata.policyId === m.policyId && x.metadata.language === m.language);\n  if (!expected || doc.pageContent !== expected.pageContent) fail('Unknown or altered passage');\n  for (const k of ['policyId','version','language','section','source']) if (m[k] !== expected.metadata[k]) fail('Metadata mismatch');\n  for (const k of Object.keys(m)) if (!['policyId','version','language','section','source','loc','blobType'].includes(k)) fail('Unexpected metadata');\n  if (m.blobType !== undefined && m.blobType !== 'text/plain') fail('Unexpected loader type');\n  if (m.loc !== undefined && (JSON.stringify(m.loc) !== JSON.stringify({lines:{from:1,to:1}}))) fail('Unexpected text split');\n  return expected;\n}\n\nfunction validateQuery(question, language) {\n  if (!['en','he'].includes(language) || typeof question !== 'string' || !question.trim() || question.length > 2000 || /[\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]/u.test(question)) fail('Invalid query');\n  return question.trim();\n}\nfunction selectPolicyEvidence(results, manifest, question, language, requiredPolicyIds) {\n  validateQuery(question, language);\n  // Topic IDs must be assigned by a trusted relevance decision, never taken from public input.\n  if (!Array.isArray(requiredPolicyIds) || !requiredPolicyIds.length || requiredPolicyIds.length > 3 || new Set(requiredPolicyIds).size !== requiredPolicyIds.length || requiredPolicyIds.some(id => !manifest.some(d => d.metadata.policyId === id))) fail('Relevance not established');\n  if (!Array.isArray(results) || !results.length || results.length > 3) fail('No bounded retrieval');\n  const seen = new Set(), selected = [];\n  for (const item of results) {\n    if (!item || !Number.isFinite(item.score)) fail('Malformed retrieval');\n    const expected = validateDocument(item.document, manifest), key = identity(expected);\n    if (seen.has(key)) fail('Duplicate retrieval'); seen.add(key);\n    if (expected.metadata.language === language && requiredPolicyIds.includes(expected.metadata.policyId)) selected.push(expected);\n  }\n  if (requiredPolicyIds.some(id => !selected.some(d => d.metadata.policyId === id))) fail('Insufficient language-specific evidence');\n  return selected;\n}\n\nconst manifest = $('Prepare approved manifest').all().map(x=>x.json);\nconst fixtures = $('Build retrieval fixtures').all().map(x=>x.json);\nif (fixtures.length!==10) fail('Missing fixtures');\nconst groups = fixtures.map(()=>[]);\nfor (const item of $input.all()) {\n  const pair = Array.isArray(item.pairedItem) ? (item.pairedItem.length===1 ? item.pairedItem[0] : null) : item.pairedItem;\n  if (!pair || !Number.isInteger(pair.item) || pair.item<0 || pair.item>=10) fail('Unknown fixture correlation');\n  groups[pair.item].push(item.json);\n}\nfor (let i=0;i<fixtures.length;i++) {\n  const f=fixtures[i];\n  selectPolicyEvidence(groups[i],manifest,f.prompt,f.language,[f.policyId]);\n}\nreturn [{json:{workflow:'WF-CS-02',policyVersion:'1.0',maintenanceCheck:'passed',verifiedFixtureCount:10,readyForCustomerUse:false,reason:'Observation only. Consumer must validate each request; integration and target-runtime checks remain pending.'}}];"
+      },
+      "id": "3713fd4f-4b74-564a-a79f-d27da6461e79",
+      "name": "Verify retrieval observations",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "dataType": "json",
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.pageContent }}",
+        "textSplittingMode": "simple",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "policyId",
+                "value": "={{ $json.metadata.policyId }}"
+              },
+              {
+                "name": "version",
+                "value": "={{ $json.metadata.version }}"
+              },
+              {
+                "name": "language",
+                "value": "={{ $json.metadata.language }}"
+              },
+              {
+                "name": "section",
+                "value": "={{ $json.metadata.section }}"
+              },
+              {
+                "name": "source",
+                "value": "={{ $json.metadata.source }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "ad0c3494-b706-5ae5-aea8-1925d144c8bf",
+      "name": "Load exact approved text",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        -230
+      ]
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-small",
+        "options": {
+          "dimensions": 1536,
+          "batchSize": 10,
+          "stripNewLines": false,
+          "timeout": 30
+        }
+      },
+      "id": "41397b8e-735d-5d66-bb93-8ff1b0b0852d",
+      "name": "Public policy embeddings",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        -230
+      ]
+    }
+  ],
+  "connections": {
+    "Owner manual maintenance": {
+      "main": [
+        [
+          {
+            "node": "Prepare approved manifest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare approved manifest": {
+      "main": [
+        [
+          {
+            "node": "Insert approved policy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert approved policy": {
+      "main": [
+        [
+          {
+            "node": "Verify insertion acknowledgement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify insertion acknowledgement": {
+      "main": [
+        [
+          {
+            "node": "Audit complete store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audit complete store": {
+      "main": [
+        [
+          {
+            "node": "Build retrieval fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build retrieval fixtures": {
+      "main": [
+        [
+          {
+            "node": "Retrieve ten fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve ten fixtures": {
+      "main": [
+        [
+          {
+            "node": "Verify retrieval observations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load exact approved text": {
+      "ai_document": [
+        [
+          {
+            "node": "Insert approved policy",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Public policy embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Insert approved policy",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Audit complete store",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Retrieve ten fixtures",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

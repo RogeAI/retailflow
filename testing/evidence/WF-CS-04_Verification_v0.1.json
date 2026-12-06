@@ -1,0 +1,349 @@
+{
+  "workflow": "WF-CS-04",
+  "version": "0.1",
+  "date": "2026-12-03",
+  "localRuntime": "v24.22.3",
+  "counts": {
+    "functionalPass": 47,
+    "staticPass": 1,
+    "failed": 0,
+    "targetRuntimePass": 0
+  },
+  "checks": [
+    {
+      "id": "CS4-01",
+      "name": "Generated initializer default off ignores client claims",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-02",
+      "name": "Native UUIDv5 matches independent Python reference",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-03",
+      "name": "Happy task and owner alert each once with verified ordered plans",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-04",
+      "name": "Stable event replay avoids both create and send with fresh read-only lock",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-05",
+      "name": "Completed task with absent alert journal can send pending notification once",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-06",
+      "name": "Changed event input conflicts without external effects",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-07",
+      "name": "Busy task lock performs no data access or mutation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-08",
+      "name": "Unknown freeze retains lock and does not create",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-09",
+      "name": "Already recorded intent is never permission to repeat a write",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-10",
+      "name": "Unknown create outcome enters hold and never alerts",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-11",
+      "name": "Created task requires independent GET",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-12",
+      "name": "GET success from outside task table cannot confirm",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-13",
+      "name": "Altered task readback prevents commit",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-14",
+      "name": "Redacted or partial create response prevents confirm",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-15",
+      "name": "Duplicate source or stable task IDs refuse creation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-16",
+      "name": "Duplicate table records fail closed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-17",
+      "name": "Committed tasks count toward per-conversation window even when closed",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-18",
+      "name": "Old history outside rolling window does not consume budget",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-19",
+      "name": "Other opaque conversations do not consume caller budget",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-20",
+      "name": "Stale new event rejects without create",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-21",
+      "name": "Client text, scope, destinations or urgency strings rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-22",
+      "name": "Sanitized templates contain only bounded approved context",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-23",
+      "name": "Only trusted typed urgent signal changes priority",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-24",
+      "name": "Unknown task confirmation cannot claim task or send alert",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-25",
+      "name": "Unknown task finish cannot claim task or send alert",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-26",
+      "name": "Busy alert reports created task and pending notification",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-27",
+      "name": "Unknown send never claims sent or blindly resends",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-28",
+      "name": "Wrong owner chat prevents delivery confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-29",
+      "name": "Wrong sending bot prevents delivery confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-30",
+      "name": "Different sent text prevents delivery confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-31",
+      "name": "Invalid provider message ID prevents delivery confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-32",
+      "name": "Group destination prevents delivery confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-33",
+      "name": "Stale provider message date prevents delivery confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-34",
+      "name": "Markup changes displayed text prevents delivery confirmation",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-35",
+      "name": "Unknown alert confirmation retains pending delivery",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-36",
+      "name": "Unknown alert finish retains pending delivery",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-37",
+      "name": "Completed alert with wrong owner reference never resends",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-38",
+      "name": "Missing completed task blocks replay notification",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-39",
+      "name": "Closed verified task replay remains one task and no resend",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-40",
+      "name": "Task pagination is complete and encoded, cycles rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-41",
+      "name": "Mutated response association stops without speculative unlock",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-42",
+      "name": "Each task/alert ownership token is fresh and differs from stable IDs",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-43",
+      "name": "Future event and malformed transport fields rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-44",
+      "name": "Invalid operator rate limits and owner destination rejected",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-45",
+      "name": "Actual generated Code wrappers run with native crypto and item association stub",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-46",
+      "name": "Tagged native Telegram additional-fields helper preserves exact plain content",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-47",
+      "name": "Invalid calendar dates and unknown rejection cannot claim a released rate limit",
+      "level": "Functional / logical",
+      "result": "Pass"
+    },
+    {
+      "id": "CS4-S01",
+      "name": "Inactive thirteen-node graph, safe transports/credentials/native caller restriction",
+      "level": "Static",
+      "result": "Pass"
+    }
+  ],
+  "limitations": [
+    "Exact helper/state machine and generated Code wrappers exercised locally with synthetic task records and mocked controller/Airtable/Telegram responses.",
+    "itemMatching is a local stub, not n8n behavior; no actual import, ACL, provider, model, SQL/driver, locking/concurrency or credential execution.",
+    "Stable upstream event/conversation identities, approved rate settings, durable original request/evidence recovery and actual private owner/bot authentication remain required before enabling.",
+    "No Bot API idempotency guarantee assumed. Unknown send or write retains lock for manual reconciliation; no blind resend."
+  ],
+  "validationHistory": [
+    "Initial preparation: 45 functional and one static pass. Review tightened calendar-date and rejection acknowledgment handling, added two distinct checks. Final 47 functional and one static pass; replay unchanged, not counted twice."
+  ],
+  "authoritativeReview": {
+    "id": "V-62",
+    "result": "Pass",
+    "date": "2026-12-03",
+    "scope": "Limited official source/API facts; not installed target or execution",
+    "baseline": "n8n@2.49.8; prior V-61 common node sources reused",
+    "sources": [
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Telegram/Telegram.node.ts",
+        "sha256": "5c998c05ec080d90e807b1e3f17cae250bf605b9d1a61f4fe420c4662a360af9"
+      },
+      {
+        "url": "https://github.com/n8n-io/n8n/blob/n8n%402.49.8/packages/nodes-base/nodes/Telegram/GenericFunctions.ts",
+        "sha256": "3790c8d8fa3dfbc32db4e7d160956344acbf89b9faea32e3d7e62c1192f6c4e8"
+      }
+    ],
+    "urls": [
+      "https://core.telegram.org/bots/api#sendmessage",
+      "https://airtable.com/developers/web/api/create-records",
+      "https://airtable.com/developers/web/api/get-record",
+      "https://www.rfc-editor.org/rfc/rfc9562.html#section-5.5"
+    ],
+    "facts": [
+      "Telegram native 1.2 sendMessage uses chatId/text/additionalFields; default attribution/parse transformation must be overridden. Node returns API ok/result envelope.",
+      "Local source helper invocation confirms appendAttribution false plus explicit HTML mode preserves this markup-free deterministic text. No general plain-parse option claimed.",
+      "Bot API sendMessage returns Message; validate actual destination, sending bot, text, message_id and date. No provider deduplication parameter assumed.",
+      "Airtable single-record POST fields/typecast/returnFieldsByFieldId supported; createdTime/fields response and partial/redaction details considered uncertain.",
+      "Airtable GET record can search across base when table lookup misses; full Tasks-list membership is mandatory before confirming.",
+      "UUIDv5 hashes namespace bytes and name with SHA-1 and sets version/variant; Python uuid.uuid5 cross-check matches."
+    ]
+  },
+  "artifactSha256": {
+    "WF-CS-04_v0.1.json": "cf045253e990013972b1c02b03a8939bc1a60e90f91f37b85f338e881d0346d2",
+    "Escalation_v0.1.js": "27132eb15f8fdffb0f6027840c4ced77c8653473b803c9902c43cae28d308098",
+    "WF-CS-04_Offline_Verification_v0.1.js": "83552ec5d94b918ce578c33eb26a113778011bcd8b7acb11cc7594d5777e31d6",
+    "WF-CS-04_Source_Fixture_v0.1.json": "1f8c6ee739d37fb9cb7b3c1f2095498df9a74136ffa771b261700af7a9128160",
+    "WF-CS-04_Design_v0.1.svg": "db366a1fbcc3b0ae2b46e0b8b6d67ff8426b868ca91a9352728feeeeaacb7e2b"
+  }
+}

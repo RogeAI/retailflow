@@ -1,0 +1,2 @@
+Original AI-ERP screen layouts,workflow JSON and synthetic annotations. Native n8n node icon assets from n8n-io/n8n tag n8n@2.49.8,packages/frontend/@n8n/design-system/src/components/N8nIcon/nodes and native Telegram/Postgres/OpenAI node directories. Copyright respective owners;no endorsement. Upstream license retained in assets/LICENSE.md. These standard software icon assets are distinct from independent example-project screenshots. Reference example screenshots/code are not included.
+Source:https://github.com/n8n-io/n8n/tree/n8n%402.49.8

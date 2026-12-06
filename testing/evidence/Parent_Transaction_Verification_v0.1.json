@@ -1,0 +1,2488 @@
+{
+  "scope": "Exact pure state machine, saved planner/adapter and exact FIN-01 code executed in local JS isolate against synthetic controller/HTTP responses and injected hash/UUID fixtures. No n8n runtime, item pairing, native crypto, SQL, Airtable, credentials or recovery durability tested. Disabled candidate exports.",
+  "sourceVersions": [
+    "WF-CORE-01_v0.1.json",
+    "WF-FIN-01_v0.1.json",
+    "Transaction_Planner_v0.1.js",
+    "Airtable_Transaction_Adapter_v0.1.js"
+  ],
+  "checks": [
+    {
+      "id": "PARENT-01",
+      "description": "Order calls actual FIN-01, freezes, confirms five effects and finishes",
+      "pass": true
+    },
+    {
+      "id": "PARENT-02",
+      "description": "Payment confirms six effects and two pending documents",
+      "pass": true
+    },
+    {
+      "id": "PARENT-03",
+      "description": "Cancellation changes only status",
+      "pass": true
+    },
+    {
+      "id": "PARENT-04",
+      "description": "Low-stock creation and replenishment reset",
+      "pass": true
+    },
+    {
+      "id": "PARENT-05",
+      "description": "Uncertain write retains recovery path and stops later effects",
+      "pass": true
+    },
+    {
+      "id": "PARENT-06",
+      "description": "Already recorded intent blocks writes",
+      "pass": true
+    },
+    {
+      "id": "PARENT-07",
+      "description": "Already frozen response blocks new execution",
+      "pass": true
+    },
+    {
+      "id": "PARENT-08",
+      "description": "429 read fails closed",
+      "pass": true
+    },
+    {
+      "id": "PARENT-09",
+      "description": "Quote disagreement prevents freeze",
+      "pass": true
+    },
+    {
+      "id": "PARENT-10",
+      "description": "Mismatched readback blocks confirmation",
+      "pass": true
+    },
+    {
+      "id": "PARENT-11",
+      "description": "Uncertain finish reports unknown, no retry",
+      "pass": true
+    },
+    {
+      "id": "PARENT-12",
+      "description": "Busy acquisition returns without reads or writes",
+      "pass": true
+    },
+    {
+      "id": "PARENT-13",
+      "description": "Wrong full payment rejects before writes",
+      "pass": true
+    },
+    {
+      "id": "PARENT-14",
+      "description": "Disabled configuration prevents execution",
+      "pass": true
+    }
+  ],
+  "static": {
+    "sales": true,
+    "payment": true
+  },
+  "traces": {
+    "sale": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "step": null,
+        "status": "acquired",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "quote",
+        "route": 1,
+        "command": "quote",
+        "step": "ORDER_HEADER",
+        "status": "ok",
+        "errorCode": null
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "step": "ORDER_HEADER",
+        "status": "frozen",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_HEADER",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_HEADER",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "ITEM_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "ITEM_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "ITEM_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "ITEM_PRD-002",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "ITEM_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "ITEM_PRD-002",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "INVOICE",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "INVOICE",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_RESERVED",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_RESERVED",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "PATCH",
+        "step": "ORDER_RESERVED",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_RESERVED",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_RESERVED",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_RESERVED",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "finish",
+        "route": 0,
+        "command": "finish",
+        "step": null,
+        "status": "succeeded",
+        "errorCode": null
+      }
+    ],
+    "payment": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "step": null,
+        "status": "acquired",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "step": "PAYMENT",
+        "status": "frozen",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "PAYMENT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "PAYMENT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "PAYMENT",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "PAYMENT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "PAYMENT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "PAYMENT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "PAYMENT",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "SALE_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "SALE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "SALE_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "SALE_PRD-002",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "SALE_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "SALE_PRD-002",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "SALE_PRD-002",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "TAX_INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "TAX_INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "TAX_INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "TAX_INVOICE",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "TAX_INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "TAX_INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "TAX_INVOICE",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "TAX_INVOICE",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "RECEIPT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "RECEIPT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "RECEIPT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "RECEIPT",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "RECEIPT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "RECEIPT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "RECEIPT",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "RECEIPT",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_PAID",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_PAID",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "PATCH",
+        "step": "ORDER_PAID",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_PAID",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_PAID",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_PAID",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "finish",
+        "route": 0,
+        "command": "finish",
+        "step": null,
+        "status": "succeeded",
+        "errorCode": null
+      }
+    ],
+    "cancel": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "step": null,
+        "status": "acquired",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "step": "ORDER_CANCELLED",
+        "status": "frozen",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_CANCELLED",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_CANCELLED",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "PATCH",
+        "step": "ORDER_CANCELLED",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_CANCELLED",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_CANCELLED",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_CANCELLED",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "finish",
+        "route": 0,
+        "command": "finish",
+        "step": null,
+        "status": "succeeded",
+        "errorCode": null
+      }
+    ],
+    "low": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "step": null,
+        "status": "acquired",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "step": "MOVEMENT_PRD-001",
+        "status": "frozen",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "MOVEMENT_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "MOVEMENT_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_TASK_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "LOW_STOCK_TASK_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "LOW_STOCK_TASK_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_TASK_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_TASK_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "LOW_STOCK_TASK_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_MARK_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "LOW_STOCK_MARK_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "PATCH",
+        "step": "LOW_STOCK_MARK_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_MARK_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_MARK_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "LOW_STOCK_MARK_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "finish",
+        "route": 0,
+        "command": "finish",
+        "step": null,
+        "status": "succeeded",
+        "errorCode": null
+      }
+    ],
+    "reset": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "step": null,
+        "status": "acquired",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "step": "MOVEMENT_PRD-001",
+        "status": "frozen",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "MOVEMENT_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "MOVEMENT_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "MOVEMENT_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_CLOSE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "LOW_STOCK_CLOSE_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "PATCH",
+        "step": "LOW_STOCK_CLOSE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_CLOSE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_CLOSE_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "LOW_STOCK_CLOSE_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_CLEAR_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "LOW_STOCK_CLEAR_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "PATCH",
+        "step": "LOW_STOCK_CLEAR_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_CLEAR_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "LOW_STOCK_CLEAR_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "LOW_STOCK_CLEAR_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "finish",
+        "route": 0,
+        "command": "finish",
+        "step": null,
+        "status": "succeeded",
+        "errorCode": null
+      }
+    ],
+    "uncertain": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "step": null,
+        "status": "acquired",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "quote",
+        "route": 1,
+        "command": "quote",
+        "step": "ORDER_HEADER",
+        "status": "ok",
+        "errorCode": null
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "step": "ORDER_HEADER",
+        "status": "frozen",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_HEADER",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "get",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "confirm",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_HEADER",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ITEM_PRD-001",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "ITEM_PRD-001",
+        "status": "recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "write",
+        "route": 3,
+        "command": "POST",
+        "step": "ITEM_PRD-001",
+        "status": 503,
+        "errorCode": null
+      },
+      {
+        "stage": "hold",
+        "route": 0,
+        "command": "progress",
+        "step": "ITEM_PRD-001",
+        "status": "recovery_required",
+        "errorCode": null
+      }
+    ],
+    "repeatedIntent": [
+      {
+        "stage": "acquire",
+        "route": 0,
+        "command": "acquire",
+        "step": null,
+        "status": "acquired",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": null,
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "quote",
+        "route": 1,
+        "command": "quote",
+        "step": "ORDER_HEADER",
+        "status": "ok",
+        "errorCode": null
+      },
+      {
+        "stage": "freeze",
+        "route": 0,
+        "command": "freeze_plan",
+        "step": "ORDER_HEADER",
+        "status": "frozen",
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "read",
+        "route": 2,
+        "command": "GET",
+        "step": "ORDER_HEADER",
+        "status": 200,
+        "errorCode": null
+      },
+      {
+        "stage": "intent",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_HEADER",
+        "status": "already_recorded",
+        "errorCode": null
+      },
+      {
+        "stage": "hold",
+        "route": 0,
+        "command": "progress",
+        "step": "ORDER_HEADER",
+        "status": "recovery_required",
+        "errorCode": null
+      }
+    ]
+  },
+  "results": {
+    "sale": {
+      "status": "succeeded",
+      "resultRef": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "errorCode": null,
+      "postCommit": {
+        "documents": [
+          "DOC-12345678-1234-4abc-8abc-1234567890ab-INV"
+        ],
+        "alerts": []
+      }
+    },
+    "pay": {
+      "status": "succeeded",
+      "resultRef": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "errorCode": null,
+      "postCommit": {
+        "documents": [
+          "DOC-12345678-1234-4abc-8abc-1234567890ab-TAX",
+          "DOC-12345678-1234-4abc-8abc-1234567890ab-REC"
+        ],
+        "alerts": []
+      }
+    },
+    "cancel": {
+      "status": "succeeded",
+      "resultRef": "ORD-12345678-1234-4abc-8abc-1234567890ab",
+      "errorCode": null,
+      "postCommit": {
+        "documents": [],
+        "alerts": []
+      }
+    },
+    "low": {
+      "status": "succeeded",
+      "resultRef": "MOV-42345678-1234-4abc-8abc-1234567890ab-PRD-001",
+      "errorCode": null,
+      "postCommit": {
+        "documents": [],
+        "alerts": [
+          "TASK-a0000001-0000-5000-8000-000000000001"
+        ]
+      }
+    },
+    "reset": {
+      "status": "succeeded",
+      "resultRef": "MOV-52345678-1234-4abc-8abc-1234567890ab-PRD-001",
+      "errorCode": null,
+      "postCommit": {
+        "documents": [],
+        "alerts": []
+      }
+    },
+    "uncertain": {
+      "status": "recovery_required",
+      "resultRef": null,
+      "errorCode": "RECONCILE_REQUIRED",
+      "postCommit": null
+    }
+  },
+  "fixture": {
+    "initial": {
+      "Customers": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000001",
+            "query": {
+              "pageSize": 100,
+              "returnFieldsByFieldId": false
+            }
+          },
+          "statusCode": 200,
+          "body": {
+            "records": [
+              {
+                "id": "rec00000000000001",
+                "createdTime": "2026-11-29T12:30:00.000Z",
+                "fields": {
+                  "CustomerID": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+                  "Name": "Synthetic Customer",
+                  "Email": "customer@example.invalid"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "Products": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000002",
+            "query": {
+              "pageSize": 100,
+              "returnFieldsByFieldId": false
+            }
+          },
+          "statusCode": 200,
+          "body": {
+            "records": [
+              {
+                "id": "rec00000000000011",
+                "createdTime": "2026-11-29T12:30:00.000Z",
+                "fields": {
+                  "ProductID": "PRD-001",
+                  "Name": "Monitor",
+                  "Category": "Accessories",
+                  "Model": "Synthetic",
+                  "Description": "Educational catalogue",
+                  "UnitCost": 350,
+                  "SellingPrice": 599,
+                  "ReorderLevel": 10,
+                  "Status": "Active"
+                }
+              },
+              {
+                "id": "rec00000000000012",
+                "createdTime": "2026-11-29T12:30:00.000Z",
+                "fields": {
+                  "ProductID": "PRD-002",
+                  "Name": "Keyboard",
+                  "Category": "Accessories",
+                  "Model": "Synthetic",
+                  "Description": "Educational catalogue",
+                  "UnitCost": 45,
+                  "SellingPrice": 89,
+                  "ReorderLevel": 10,
+                  "Status": "Active"
+                }
+              },
+              {
+                "id": "rec00000000000013",
+                "createdTime": "2026-11-29T12:30:00.000Z",
+                "fields": {
+                  "ProductID": "PRD-003",
+                  "Name": "Mouse",
+                  "Category": "Accessories",
+                  "Model": "Synthetic",
+                  "Description": "Educational catalogue",
+                  "UnitCost": 35,
+                  "SellingPrice": 69,
+                  "ReorderLevel": 10,
+                  "Status": "Active"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "Orders": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000003",
+            "query": {
+              "pageSize": 100,
+              "returnFieldsByFieldId": false
+            }
+          },
+          "statusCode": 200,
+          "body": {
+            "records": []
+          }
+        }
+      ],
+      "OrderItems": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000004",
+            "query": {
+              "pageSize": 100,
+              "returnFieldsByFieldId": false
+            }
+          },
+          "statusCode": 200,
+          "body": {
+            "records": []
+          }
+        }
+      ],
+      "InventoryMovements": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000005",
+            "query": {
+              "pageSize": 100,
+              "returnFieldsByFieldId": false
+            }
+          },
+          "statusCode": 200,
+          "body": {
+            "records": [
+              {
+                "id": "rec00000000000021",
+                "createdTime": "2026-11-29T12:30:00.000Z",
+                "fields": {
+                  "MovementID": "INIT-PRD-001",
+                  "ProductID": [
+                    "rec00000000000011"
+                  ],
+                  "MovementType": "Initial",
+                  "QuantityChange": 100,
+                  "Date": "2026-11-29T12:30:00.000Z"
+                }
+              },
+              {
+                "id": "rec00000000000022",
+                "createdTime": "2026-11-29T12:30:00.000Z",
+                "fields": {
+                  "MovementID": "INIT-PRD-002",
+                  "ProductID": [
+                    "rec00000000000012"
+                  ],
+                  "MovementType": "Initial",
+                  "QuantityChange": 100,
+                  "Date": "2026-11-29T12:30:00.000Z"
+                }
+              },
+              {
+                "id": "rec00000000000023",
+                "createdTime": "2026-11-29T12:30:00.000Z",
+                "fields": {
+                  "MovementID": "INIT-PRD-003",
+                  "ProductID": [
+                    "rec00000000000013"
+                  ],
+                  "MovementType": "Initial",
+                  "QuantityChange": 100,
+                  "Date": "2026-11-29T12:30:00.000Z"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "FinancialDocuments": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000006",
+            "query": {
+              "pageSize": 100,
+              "returnFieldsByFieldId": false
+            }
+          },
+          "statusCode": 200,
+          "body": {
+            "records": []
+          }
+        }
+      ],
+      "Payments": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000007",
+            "query": {
+              "pageSize": 100,
+              "returnFieldsByFieldId": false
+            }
+          },
+          "statusCode": 200,
+          "body": {
+            "records": []
+          }
+        }
+      ],
+      "Tasks": [
+        {
+          "request": {
+            "method": "GET",
+            "url": "https://api.airtable.com/v0/appaaaaaaaaaaaaaa/tbl00000000000008",
+            "query": {
+              "pageSize": 100,
+              "returnFieldsByFieldId": false
+            }
+          },
+          "statusCode": 200,
+          "body": {
+            "records": []
+          }
+        }
+      ]
+    },
+    "order": {
+      "customerId": "CUST-22345678-1234-4abc-8abc-1234567890ab",
+      "lines": [
+        {
+          "productId": "PRD-001",
+          "quantity": 1
+        },
+        {
+          "productId": "PRD-002",
+          "quantity": 2
+        }
+      ]
+    },
+    "op": "12345678-1234-4abc-8abc-1234567890ab",
+    "payId": "32345678-1234-4abc-8abc-1234567890ab",
+    "adj": "42345678-1234-4abc-8abc-1234567890ab",
+    "rest": "52345678-1234-4abc-8abc-1234567890ab",
+    "effectiveAt": "2026-11-29T12:30:00.000Z"
+  },
+  "harness": "function harness(initial,kind,payload,operationId,inject=null){\n let s=M.start({operationId,kind,payload,principalScope:\"OWNER\"},{enabled:true,recoveryEvidenceVerified:true,family:kind===\"order.pay\"?\"payment\":\"sales\",airtable:config},dep),r=cp(initial),trace=[],n=1000;\n const used=new Set(Object.values(r).flatMap(x=>x.map(y=>y.id)));\n for(let i=0;i<1000;i++){\n  const d=M.dispatch(s),c=d.call,stage=s.stage;if(d.route===4)return {result:c,trace,raw:r,state:s};let response;\n  if(d.route===0)response=c.command===\"acquire\"?{status:\"acquired\",result:{status:\"acquired\",effectiveAt:time}}:{status:c.command===\"freeze_plan\"?\"frozen\":c.command===\"finish\"?c.outcome:c.action===\"hold\"?\"recovery_required\":\"recorded\",result:null};\n  else if(d.route===1)response=quoteRun({all:()=>[{json:c}]})[0].json;\n  else{const parts=c.url.split(\"/\"),id=parts[6],t=Object.keys(config.tableIds).find(x=>config.tableIds[x]===parts[5]);if(!t)throw Error(\"BAD_MOCK_URL\");if(c.method===\"GET\")response={statusCode:200,body:id?cp(r[t].find(x=>x.id===id)):{records:cp(r[t])}};\n  else if(inject&&inject({stage,s,d,when:\"before_write\"}))response={statusCode:503,body:{}};\n  else{let row;if(c.method===\"POST\"){let id;do{id=\"rec\"+String(n++).padStart(14,\"0\")}while(used.has(id));used.add(id);row={id,createdTime:time,fields:cp(c.body.fields)};r[t].push(row)}else{row=r[t].find(x=>x.id===id);Object.assign(row.fields,cp(c.body.fields))}for(const k of Object.keys(row.fields))if(row.fields[k]===null)delete row.fields[k];response={statusCode:200,body:cp(row)}}}\n  if(inject){const x=inject({stage,s,d,response,when:\"after_response\",raw:r});if(x&&typeof x===\"object\")response=x}\n  trace.push({stage,route:d.route,command:c.command??c.method??\"quote\",step:c.step??s.plan?.effects[s.i]?.step??null,status:response.status??response.statusCode??null,errorCode:response.errorCode??null});\n  s=M.advance(s,d,response,dep);\n }throw Error(\"LOOP_LIMIT\");\n}"
+}

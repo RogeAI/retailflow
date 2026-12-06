@@ -1,0 +1,715 @@
+{
+  "date": "2026-12-04",
+  "status": "Working offline consolidation candidates;not final technical approval",
+  "checks": [
+    {
+      "id": "CON-A01",
+      "level": "Source / authoritative",
+      "name": "Pinned n8n2.49.8 native registry and source hashes reused; current Code-node module limits and Babel parser documentation reviewed",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-S01",
+      "level": "Static / technical",
+      "name": "228nodes/19canonical types and selected versions, unique IDs/names and graph endpoints",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-S02",
+      "level": "Static / technical",
+      "name": "All non-code fields, guards/configuration and graph preserved;15name/version-only changes",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-S03",
+      "level": "Static / technical",
+      "name": "92Code compilation and retained business bodies unchanged;no added free identifiers",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-S04",
+      "level": "Static / technical",
+      "name": "Conservative helper export/reachability removal and idempotence",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-S05",
+      "level": "Static / technical",
+      "name": "Application3Python source modules inspected;no duplicate full function bodies;unchanged contract checks reused",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-R01",
+      "level": "Regression / differential",
+      "name": "wf_cs01 historical synthetic suite replay with 1747 matched native helper calls;no behavior difference",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-R02",
+      "level": "Regression / differential",
+      "name": "wf_cs02 historical synthetic suite replay with 25 matched native helper calls;no behavior difference",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-R03",
+      "level": "Regression / differential",
+      "name": "wf_cs03 historical synthetic suite replay with 252 matched native helper calls;no behavior difference",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-R04",
+      "level": "Regression / differential",
+      "name": "wf_cs04 historical synthetic suite replay with 914 matched native helper calls;no behavior difference",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-R05",
+      "level": "Regression / differential",
+      "name": "wf_mgr01 historical synthetic suite replay with 838 matched native helper calls;no behavior difference",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-R06",
+      "level": "Regression / differential",
+      "name": "wf_mgr03 historical synthetic suite replay with 777 matched native helper calls;no behavior difference",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-R07",
+      "level": "Regression / differential",
+      "name": "wf_owner_reads historical synthetic suite replay with 774 matched native helper calls;no behavior difference",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-R08",
+      "level": "Regression / differential",
+      "name": "Historical parent harness/fixture replay: order,payment,cancellation and6acquisition-stop cases;all9pairs equivalent",
+      "result": "Pass"
+    },
+    {
+      "id": "CON-R09",
+      "level": "Regression / differential",
+      "name": "368native wrapper input/error/default-off differential pairs across92Code nodes",
+      "result": "Pass"
+    }
+  ],
+  "metrics": {
+    "date": "2026-12-04",
+    "nodes": 228,
+    "codes": 92,
+    "changedCodeNodes": 47,
+    "beforeCharacters": 1322906,
+    "afterCharacters": 653511,
+    "removedCharacters": 669395,
+    "retainedFunctionBodies": 2200,
+    "checks": [
+      "All non-code fields and native graphs unchanged",
+      "No duplicate node IDs/names",
+      "All Code nodes compile",
+      "Retained business functions byte-identical",
+      "No new free bindings or dynamic reflection",
+      "Helper specialization idempotent",
+      "Four native-wrapper differential inputs per Code node"
+    ],
+    "wrapperDifferentialPairs": 368,
+    "records": [
+      {
+        "file": "WF-APP-01_v0.7.json",
+        "nodes": 18,
+        "codeNodes": 9,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CORE-01_v0.1.json",
+        "nodes": 9,
+        "codeNodes": 3,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CS-01_v0.1.json",
+        "nodes": 20,
+        "codeNodes": 8,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CS-02_v0.1.json",
+        "nodes": 10,
+        "codeNodes": 4,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CS-03_v0.1.json",
+        "nodes": 10,
+        "codeNodes": 5,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-CS-04_v0.1.json",
+        "nodes": 13,
+        "codeNodes": 5,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-FIN-01_v0.1.json",
+        "nodes": 2,
+        "codeNodes": 1,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-FIN-02_v0.1.json",
+        "nodes": 12,
+        "codeNodes": 5,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-FIN-03_v0.1.json",
+        "nodes": 18,
+        "codeNodes": 5,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-MGR-01_v0.2.json",
+        "nodes": 18,
+        "codeNodes": 8,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-MGR-02_v0.3.json",
+        "nodes": 10,
+        "codeNodes": 5,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-MGR-03_v0.2.json",
+        "nodes": 12,
+        "codeNodes": 6,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-01_v0.3.json",
+        "nodes": 12,
+        "codeNodes": 5,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-02_v0.1.json",
+        "nodes": 21,
+        "codeNodes": 6,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-03_v0.2.json",
+        "nodes": 17,
+        "codeNodes": 6,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-04_v0.2.json",
+        "nodes": 12,
+        "codeNodes": 5,
+        "result": "Pass"
+      },
+      {
+        "file": "WF-SAL-05_v0.1.json",
+        "nodes": 14,
+        "codeNodes": 6,
+        "result": "Pass"
+      }
+    ],
+    "limitations": "Offline JavaScript/static verification only; no native n8n engine or target services."
+  },
+  "files": [
+    {
+      "predecessor": "WF-APP-01_v0.7.json",
+      "file": "WF-APP-01_v0.8.json",
+      "changed": true,
+      "nodes": 18,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 60869,
+      "afterCharacters": 25199,
+      "sha1": "133d2dbb24cba96fd0c5b61ae251291f885699a2",
+      "size": 38022
+    },
+    {
+      "predecessor": "WF-CORE-01_v0.1.json",
+      "file": "WF-CORE-01_v0.1.json",
+      "changed": false,
+      "nodes": 9,
+      "changedCodeNodes": 0,
+      "beforeCharacters": 4471,
+      "afterCharacters": 4471,
+      "sha1": "c7d143947ec62d344bf4e6c93a70f5b5078e29c2",
+      "size": 12270
+    },
+    {
+      "predecessor": "WF-CS-01_v0.1.json",
+      "file": "WF-CS-01_v0.2.json",
+      "changed": true,
+      "nodes": 20,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 91819,
+      "afterCharacters": 49964,
+      "sha1": "c03cb1290f594e70a74ce0de8b816ca4ef904f2c",
+      "size": 69300
+    },
+    {
+      "predecessor": "WF-CS-02_v0.1.json",
+      "file": "WF-CS-02_v0.2.json",
+      "changed": true,
+      "nodes": 10,
+      "changedCodeNodes": 4,
+      "beforeCharacters": 17884,
+      "afterCharacters": 13088,
+      "sha1": "336221a84f20965a612893400ad584a1bfe2e469",
+      "size": 21231
+    },
+    {
+      "predecessor": "WF-CS-03_v0.1.json",
+      "file": "WF-CS-03_v0.2.json",
+      "changed": true,
+      "nodes": 10,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 39516,
+      "afterCharacters": 18697,
+      "sha1": "5de971cde3fe764e18d858f9c6ede1bfe36de4b1",
+      "size": 24818
+    },
+    {
+      "predecessor": "WF-CS-04_v0.1.json",
+      "file": "WF-CS-04_v0.2.json",
+      "changed": true,
+      "nodes": 13,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 45379,
+      "afterCharacters": 21566,
+      "sha1": "263e5b5ab8c2825427fef9ea4ad7bd1c266199f7",
+      "size": 30418
+    },
+    {
+      "predecessor": "WF-FIN-01_v0.1.json",
+      "file": "WF-FIN-01_v0.1.json",
+      "changed": false,
+      "nodes": 2,
+      "changedCodeNodes": 0,
+      "beforeCharacters": 3640,
+      "afterCharacters": 3640,
+      "sha1": "2ff23c7e2154c418596f8f770cdfb16b5dca6706",
+      "size": 5169
+    },
+    {
+      "predecessor": "WF-FIN-02_v0.1.json",
+      "file": "WF-FIN-02_v0.2.json",
+      "changed": true,
+      "nodes": 12,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 159350,
+      "afterCharacters": 73177,
+      "sha1": "6dbe2f28ff4e8de74d5435ecad295ac405284fe8",
+      "size": 86140
+    },
+    {
+      "predecessor": "WF-FIN-03_v0.1.json",
+      "file": "WF-FIN-03_v0.2.json",
+      "changed": true,
+      "nodes": 18,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 124240,
+      "afterCharacters": 56342,
+      "sha1": "1ee203b68fb9a06cdf0c3f0cf6b52e05de311970",
+      "size": 75765
+    },
+    {
+      "predecessor": "WF-MGR-01_v0.2.json",
+      "file": "WF-MGR-01_v0.3.json",
+      "changed": true,
+      "nodes": 18,
+      "changedCodeNodes": 4,
+      "beforeCharacters": 107129,
+      "afterCharacters": 51744,
+      "sha1": "747b56530854cd3802c53df6609b6e4d601d949f",
+      "size": 67977
+    },
+    {
+      "predecessor": "WF-MGR-02_v0.3.json",
+      "file": "WF-MGR-02_v0.4.json",
+      "changed": true,
+      "nodes": 10,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 127403,
+      "afterCharacters": 60504,
+      "sha1": "e7ef814f2433308b5fabe2abfd461f38d1552ed2",
+      "size": 70024
+    },
+    {
+      "predecessor": "WF-MGR-03_v0.2.json",
+      "file": "WF-MGR-03_v0.3.json",
+      "changed": true,
+      "nodes": 12,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 65892,
+      "afterCharacters": 27869,
+      "sha1": "e08a6b6b31669d9f02b87c7b9e4ca643d4b681fa",
+      "size": 37542
+    },
+    {
+      "predecessor": "WF-SAL-01_v0.3.json",
+      "file": "WF-SAL-01_v0.4.json",
+      "changed": true,
+      "nodes": 12,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 52066,
+      "afterCharacters": 24321,
+      "sha1": "bb1944995b688dd2653effcd8464efd019144a0c",
+      "size": 33294
+    },
+    {
+      "predecessor": "WF-SAL-02_v0.1.json",
+      "file": "WF-SAL-02_v0.2.json",
+      "changed": true,
+      "nodes": 21,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 147837,
+      "afterCharacters": 83986,
+      "sha1": "bc6b2f24467dabc66b249b76e4daadc113403e17",
+      "size": 105443
+    },
+    {
+      "predecessor": "WF-SAL-03_v0.2.json",
+      "file": "WF-SAL-03_v0.3.json",
+      "changed": true,
+      "nodes": 17,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 66617,
+      "afterCharacters": 35416,
+      "sha1": "f019c93100723018235b757803da98f979f5a95c",
+      "size": 49175
+    },
+    {
+      "predecessor": "WF-SAL-04_v0.2.json",
+      "file": "WF-SAL-04_v0.3.json",
+      "changed": true,
+      "nodes": 12,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 49326,
+      "afterCharacters": 30232,
+      "sha1": "7451ae20e003e51fa594c31f3628452c1ab9f19f",
+      "size": 39479
+    },
+    {
+      "predecessor": "WF-SAL-05_v0.1.json",
+      "file": "WF-SAL-05_v0.2.json",
+      "changed": true,
+      "nodes": 14,
+      "changedCodeNodes": 3,
+      "beforeCharacters": 159468,
+      "afterCharacters": 73295,
+      "sha1": "6c17560df6fd25432225529f898caec669387a50",
+      "size": 87637
+    }
+  ],
+  "replays": [
+    {
+      "suite": "wf_cs01",
+      "matchedCalls": 1747,
+      "comparedExceptions": 11,
+      "unmatchedFunctions": {
+        "./Conversation_v0.1.js:createConversation": 1,
+        "./Conversation_v0.1.js:createConversation:canonical": 1,
+        "./Conversation_v0.1.js:createConversation:analyse": 1,
+        "./Conversation_v0.1.js:createConversation:sensitive": 1,
+        "./Conversation_v0.1.js:createConversation:event": 1,
+        "./Conversation_v0.1.js:createConversation:publicCatalogue": 1,
+        "./Conversation_v0.1.js:createConversation:eligible": 1,
+        "./Conversation_v0.1.js:createConversation:prompt": 1,
+        "./Conversation_v0.1.js:createConversation:render": 1,
+        "./Conversation_v0.1.js:createConversation:escapeHtml": 1,
+        "./Conversation_v0.1.js:createConversation:recoveryVerified": 1
+      },
+      "functions": {
+        "WF-CS-01/Initialize conversation/validateSet": 116,
+        "WF-CS-01/Initialize conversation/uuid5": 276,
+        "WF-CS-01/Initialize conversation/start": 127,
+        "WF-CS-01/Dispatch/dispatch": 606,
+        "WF-CS-01/Apply response/advance": 605,
+        "WF-CS-01/Apply response/selectPolicyEvidence": 17
+      },
+      "failures": []
+    },
+    {
+      "suite": "wf_cs02",
+      "matchedCalls": 25,
+      "comparedExceptions": 22,
+      "unmatchedFunctions": {},
+      "functions": {
+        "WF-CS-01/Initialize conversation/validateSet": 14,
+        "WF-CS-01/Apply response/selectPolicyEvidence": 6,
+        "WF-CS-02/Verify retrieval observations/validateQuery": 5
+      },
+      "failures": []
+    },
+    {
+      "suite": "wf_cs03",
+      "matchedCalls": 252,
+      "comparedExceptions": 35,
+      "unmatchedFunctions": {},
+      "functions": {
+        "WF-CS-03/Initialize public catalogue/start": 12,
+        "WF-CS-03/Dispatch/dispatch": 38,
+        "WF-CS-03/Apply response/advance": 37,
+        "WF-CS-03/Dispatch/request": 121,
+        "WF-CS-03/Apply response/project": 29,
+        "WF-CS-03/Initialize public catalogue/query": 8,
+        "WF-CS-03/Apply response/gross": 3,
+        "WF-CS-03/Apply response/money": 4
+      },
+      "failures": []
+    },
+    {
+      "suite": "wf_cs04",
+      "matchedCalls": 914,
+      "comparedExceptions": 0,
+      "unmatchedFunctions": {
+        "./Escalation_v0.1.js:canonical": 1,
+        "./Escalation_v0.1.js:input": 1,
+        "./Escalation_v0.1.js:fields": 1,
+        "./Escalation_v0.1.js:url": 1,
+        "./Escalation_v0.1.js:row": 1,
+        "./Escalation_v0.1.js:own": 1
+      },
+      "functions": {
+        "WF-CS-04/Initialize escalation/uuid5": 112,
+        "WF-CS-04/Initialize escalation/start": 62,
+        "WF-CS-04/Dispatch/dispatch": 370,
+        "WF-CS-04/Apply response/advance": 370
+      },
+      "failures": []
+    },
+    {
+      "suite": "wf_mgr01",
+      "matchedCalls": 838,
+      "comparedExceptions": 0,
+      "unmatchedFunctions": {
+        "./Owner_Manager_v0.1.js:createOwnerManager": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:canonical": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:config": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:authorized": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:period": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:analyse": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:validateAnalytics": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:registry": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:modelPrompt": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:render": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:readback": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:money": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:ratio": 1,
+        "M.start": 1,
+        "M.advance": 1,
+        "M.project": 1,
+        "compiled:validate": 1,
+        "compiled:expectedReference": 1,
+        "compiled:reply": 1,
+        "compiled:unknown": 1,
+        "compiled:analyticsRequest": 1,
+        "compiled:readResponse": 1
+      },
+      "functions": {
+        "WF-MGR-01/Initialize Telegram/start": 159,
+        "WF-MGR-01/Dispatch/dispatch": 258,
+        "WF-MGR-02/Apply response/calculateBusinessSnapshot": 99,
+        "WF-MGR-01/Apply response/advance": 258,
+        "WF-CS-01/Initialize conversation/uuid5": 60,
+        "WF-APP-01/Validate owner request/ingress": 4
+      },
+      "failures": []
+    },
+    {
+      "suite": "wf_mgr03",
+      "matchedCalls": 777,
+      "comparedExceptions": 0,
+      "unmatchedFunctions": {
+        "./Daily_Summary_v0.1.js:createDailySummary": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:canonical": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:period": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:tick": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:prepare": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:validateAnalytics": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:registry": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:render": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:readback": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:money": 1,
+        "./Daily_Summary_v0.1.js:createDailySummary:ratio": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:canonical": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:config": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:authorized": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:period": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:analyse": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:validateAnalytics": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:registry": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:modelPrompt": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:render": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:readback": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:money": 1,
+        "./Owner_Manager_v0.1.js:createOwnerManager:ratio": 1,
+        "M.start": 1,
+        "M.advance": 1,
+        "M.project": 1,
+        "compiled:toCronExpression": 1,
+        "compiled:resolveMisfirePolicy": 1,
+        "compiled:resolveMisfireGraceSeconds": 1
+      },
+      "functions": {
+        "WF-MGR-03/Initialize daily summary/start": 82,
+        "WF-CS-01/Initialize conversation/uuid5": 104,
+        "WF-MGR-03/Dispatch/dispatch": 268,
+        "WF-MGR-02/Apply response/calculateBusinessSnapshot": 50,
+        "WF-MGR-03/Apply response/advance": 273
+      },
+      "failures": []
+    },
+    {
+      "suite": "wf_owner_reads",
+      "matchedCalls": 774,
+      "comparedExceptions": 15,
+      "unmatchedFunctions": {
+        "M.project": 1,
+        "P.obj": 1,
+        "P.exact": 1,
+        "P.uint": 1,
+        "P.day": 1,
+        "P.list": 1,
+        "P.distinct": 1,
+        "G.validate": 1,
+        "G.expectedReference": 1,
+        "G.reply": 1,
+        "G.unknown": 1
+      },
+      "functions": {
+        "WF-APP-01/Prepare analytics call/analyticsRequest": 53,
+        "WF-MGR-02/Initialize analytics/start": 47,
+        "WF-MGR-02/Dispatch/dispatch": 318,
+        "WF-MGR-02/Apply response/advance": 318,
+        "WF-APP-01/Normalize result/readResponse": 17,
+        "WF-APP-01/Normalize result/validate": 21
+      },
+      "failures": []
+    }
+  ],
+  "parentReplay": {
+    "checks": [
+      {
+        "name": "Order full synthetic acquisition/read/quote/freeze/intent/write/readback/confirmation/finish equivalence",
+        "result": "Pass"
+      },
+      {
+        "name": "Payment full synthetic state progression equivalence",
+        "result": "Pass"
+      },
+      {
+        "name": "Cancellation terminal and all provider calls equivalent",
+        "result": "Pass"
+      },
+      {
+        "name": "WF-SAL-05_v0.1.json busy stops equivalently",
+        "result": "Pass"
+      },
+      {
+        "name": "WF-SAL-05_v0.1.json conflict stops equivalently",
+        "result": "Pass"
+      },
+      {
+        "name": "WF-SAL-05_v0.1.json outcome_unknown stops equivalently",
+        "result": "Pass"
+      },
+      {
+        "name": "WF-FIN-02_v0.1.json busy stops equivalently",
+        "result": "Pass"
+      },
+      {
+        "name": "WF-FIN-02_v0.1.json conflict stops equivalently",
+        "result": "Pass"
+      },
+      {
+        "name": "WF-FIN-02_v0.1.json outcome_unknown stops equivalently",
+        "result": "Pass"
+      }
+    ],
+    "counts": {
+      "pass": 9
+    },
+    "boundary": "Historical fixture and saved harness reused. Synthetic local JavaScript transport only. No real provider/n8n/SQL."
+  },
+  "sourceSha256": {
+    "n8n_visuals/reference/Code.node.ts": "bca4313a0d5527f22a73e00d75d7f77e50784399f49e0d4cbb9d315345958b0d",
+    "wf_cs03/ExecuteWorkflow.node.ts": "314ec700fd589b2611d287a0d8cea6796ca8f097a2bae206da59e244825bd29e",
+    "wf_cs03/ExecuteWorkflowTrigger.node.ts": "33a80d36b51edcb2e7493567db2cc7b64afb4dfd3d2aa3a5e2e8d9ef557f084a",
+    "wf_cs03/HttpRequest.node.ts": "b3b8c69d8a54da7abbd451c50d2fd7dc9fc3e25d1036a960de8a7630c0066832",
+    "wf_cs03/SwitchV3.node.ts": "ceae2b44ca89753059ecd2b0c517f137a64d34d1055db4d6f10572f682db8963",
+    "wf_cs03/Wait.node.ts": "97c81fdf2a6eb35ef60f5576eda1e937a8d38a93a221743465489bf140607452",
+    "wf_mgr03/ScheduleTrigger.node.ts": "a28d7cf439b17161de7dc1fb00c994f3d4d3924212dde9f852f4452f993eba9c",
+    "n8n_visuals/reference/Webhook.node.ts": "6430a1cfc4e35384f548047de85c10f456673d23312856f7dacdd5b774d9a47d",
+    "n8n_visuals/reference/Postgres.node.ts": "a73215624082e3540276d2ae9bcd83e2d0466ff609d300728084bb9eedfe2c81",
+    "n8n_visuals/reference/RespondToWebhook.node.ts": "35832463c308f0d56b0cc3a2db29e03e0094604b3b50f7314934d96097faa929",
+    "n8n_visuals/reference/ChainLlm.node.ts": "184b649e3e49ca798c9033aad901b2cb43d1d43dbc7df589bd86177e35ce3e51",
+    "wf_cs01/LmChatOpenAi.node.ts": "e4c0d1a02ce3e6e22348a20d63d9cce0e9e8aff3c7fcd0e8cf52915a6dee3ab3",
+    "wf_cs01/OutputParserStructured.node.ts": "243ffa091b0fb005543d9c0b344124d8bcc46b83c8e6eb53e2b19318965acdbe",
+    "wf_cs02/EmbeddingsOpenAi.node.ts": "8486a771cb142a00067cd95053db3c6df72a93f17e393a69b4d66251545d67cd",
+    "wf_cs02/VectorStoreInMemory.node.ts": "4395a6de7cfa49b36f3d01c0eb11ff053050fad12ca2cab6e4c8715de7439bf7",
+    "wf_cs02/createVectorStoreNode.ts": "290c3ba662620d1c855bcd983bc0649db9237ec32fdee040271a311fc87a3a0d",
+    "wf_cs02/DocumentDefaultDataLoader.node.ts": "e78254fb555e5498ebd550f5d23137c2ee1cd89b650e2fb59062cd14be4c5ca8",
+    "wf_cs01/TelegramTrigger.node.ts": "dbd04a9d08429df1178facb2fcc3d9f59ab059d9482ff0c6aed4f42702d1a816",
+    "wf_cs04/Telegram.node.ts": "5c998c05ec080d90e807b1e3f17cae250bf605b9d1a61f4fe420c4662a360af9",
+    "wf_cs02/ManualTrigger.node.ts": "e97ec4f6c720a9f88509d155ffcafc3d9dc9a54d65bec0fbd19061b3c59885ba"
+  },
+  "authoritativeReferences": [
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/",
+    "https://babeljs.io/docs/babel-parser",
+    "https://babeljs.io/docs/babel-traverse",
+    "https://github.com/n8n-io/n8n/tree/n8n%402.49.8"
+  ],
+  "method": "Scoped AST export specialization and removal of unused pure bindings/unreachable declarations;retained business bodies and entry statements unchanged. Babel is offline preparation tooling only;not added to target workflows. Unknown/dynamic API usage conservatively keeps all exports. No minification,shared runtime package or new workflow introduced.",
+  "remainingDuplication": "Self-contained workflow exports retain helpers needed at each execution boundary. Separate start/dispatch/advance code cannot share process-local variables in n8n Cloud. Repeated guards protect separate trust boundaries. Native input/return adapters have distinct graph contracts. SAL05/FIN02 use one canonical planning specification with separate family restrictions. No node removed solely due to repeated name/code.",
+  "counts": "814prior unique records preserved;15new source/static/regression rows=829. Historical731offline functional passes unchanged;replayed cases and helper invocations are not new unique functional coverage.0target-runtime passes;30formal cases Not run.",
+  "limitations": [
+    "No native n8n engine/import/package instantiation or live account/model/provider/API/SQL execution.",
+    "Existing synthetic suite replay is targeted;not every historical case was recreated. Function/body and wrapper checks extend to all92Code nodes.",
+    "Three owner gateway mutations remain unavailable;post-commit integration/recovery design decisions,complete traceability and final academic deliverables still unresolved.",
+    "The source/native identity defect is corrected offline;import remains a deployment prerequisite,not a prepared-scope defect by itself."
+  ],
+  "screenVerification": {
+    "canvases": 17,
+    "panels": 228,
+    "pngs": 245,
+    "exactJSON": true,
+    "exactParameters": true,
+    "graphParity": true,
+    "labelsAndPNGsChecked": true,
+    "status": "Pass;simulated native format only"
+  },
+  "workbookVerification": {
+    "file": "Test_and_Verification_v0.34.xlsx",
+    "sha1": "e663ff01b34d95ed50a5cbf08198b3879e7001f4",
+    "size": 101860,
+    "uniqueRecords": 829,
+    "priorRecordsPreserved": 814,
+    "offlineFunctionalPass": 731,
+    "regressionRecordsAdded": 9,
+    "targetRuntimePass": 0,
+    "formalNotRun": 30,
+    "openIssues": 6,
+    "openRisks": 10,
+    "gate": "NOT PASSED",
+    "unrelatedCellsAndStylesPreserved": true,
+    "nativeFeaturesAndCalculationMetadataPreserved": true
+  },
+  "preparationDependencies": {
+    "dependencies": {
+      "@babel/generator": "^8.1.5",
+      "@babel/parser": "^8.1.5",
+      "@babel/traverse": "^8.1.5",
+      "@babel/types": "^8.1.5",
+      "luxon": "^3.7.2"
+    }
+  },
+  "preparationDependencyLockSha256": "b485b10e22c517516f45906d62feb984c7df0c9e42191e9bf5a57baafec3e85b"
+}
